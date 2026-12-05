@@ -674,6 +674,24 @@ h1, h2, h3 { text-wrap: balance; }
 .ld-txt { margin: 0; font-size: 13.5px; color: #9DA9AD; letter-spacing: .03em; }
 @media (prefers-reduced-motion: reduce) { .ld-head, .ld-rise, .ly, .ld-bar i { animation: none; } .ly { opacity: 1; } .ld-bar i { transform: none; } }
 /* ---- Fancy polish layer ---- */
+/* Smaller print cards */
+@media (min-width: 761px) { .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px 12px; } }
+#grid .card .img { aspect-ratio: 1 / 1; }
+#grid .card .body { padding: 10px 12px 12px; }
+#grid .card .name { font-size: 14.5px; line-height: 1.25; }
+#grid .card .price { font-size: 15px; }
+#grid .card .meta { font-size: 12.5px; }
+#grid .card .ab { font-size: 12px; padding: 7px 9px; }
+.xmas-btn { margin-top: 4px; }
+.xmas-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
+.xbox { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; min-height: 170px; padding: 18px 12px; border-radius: 20px; border: 1px solid var(--line); background: linear-gradient(170deg, var(--surface), color-mix(in srgb, #B3201B 7%, var(--surface))); box-shadow: 0 14px 30px -22px rgba(20, 40, 50, .5); animation: cardin .55s ease both; animation-delay: calc(var(--i, 0) * 60ms); transition: transform .25s ease, box-shadow .25s ease; }
+.xbox:hover { transform: translateY(-5px); box-shadow: 0 20px 34px -18px rgba(179, 32, 27, .45); }
+.xbox-ic { font-size: 38px; line-height: 1; }
+.xbox b { font-family: var(--display); font-size: 16px; line-height: 1.2; }
+.xbox span { font-size: 13px; color: var(--muted); }
+@media (max-width: 900px) { .xmas-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .xmas-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .xbox { animation: none; transition: none; } .xbox:hover { transform: none; } }
 .cd-addr { display: grid; grid-template-columns: minmax(0, 1fr) 110px; gap: 8px; margin-bottom: 6px; }
 .cd-addr label { gap: 3px; font-size: 13px; }
 .cd-addr select, .cd-addr input { padding: 8px 10px; }
@@ -837,6 +855,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
       <p class="lead hours">Open from 9AM to 8PM</p>
       <p class="greet" id="greet" hidden></p>
       <a class="btn explore" id="explore" href="#home">Explore prints &rarr;</a>
+      <a class="btn ghost xmas-btn" href="#christmas">&#127876; Christmas decor</a>
       <ol class="steps" aria-label="How it works">
         <li><i>1</i><b>Pick a print</b><span>Made to order or ready in stock.</span></li>
         <li><i>2</i><b>Choose your colour</b><span>Make it yours, then add it to the cart.</span></li>
@@ -934,6 +953,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
     <section style="margin-top:40px" aria-labelledby="shop-h">
       <div class="sechead"><h2 id="shop-h">Prints</h2><button class="btn ghost surprise-btn" type="button" id="spin-open"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="8.5" r="1.7" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.7" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.7" fill="currentColor"/></svg>Surprise me</button></div>
       <p class="shop-intro" id="shop-intro"></p>
+      <p><a class="btn ghost xmas-btn" href="#christmas">&#127876; Christmas decor</a></p>
       <div class="hv" id="findwrap">
         <input class="find" id="find" type="search" placeholder="Search prints" aria-label="Search prints" autocomplete="off">
       </div>
@@ -1524,6 +1544,14 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
   </section>
 </main>
 
+<main id="view-xmas" hidden>
+  <a class="back" href="#home">&larr; Back to prints</a>
+  <section>
+    <h2 style="margin-bottom:6px">&#127876; Christmas decor</h2>
+    <p class="lead">Ten festive pieces on their way to the shop. Check back soon.</p>
+    <div class="xmas-grid" id="xmas-grid"></div>
+  </section>
+</main>
 <main id="view-ideas" hidden>
   <a class="back" href="#home">&larr; Back to prints</a>
   <section class="page one">
@@ -3817,10 +3845,22 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
     showCheckout();
     var pu2 = payUrl(current, coSize), cp2 = $('co-pay'); cp2.classList.toggle('off', !pu2); cp2.setAttribute('aria-disabled', pu2 ? 'false' : 'true'); cp2.href = pu2 || '#'; srvPayUi(); coRefresh();
   });
+  /* Christmas decor: ten boxes named after the model files, not for sale yet (no photo, price or payment) */
+  var XMAS = ['Christmas Tree', 'Spiral Christmas Balls', 'Snowflake', 'Pixel Tree Topper Star', 'Santa Sleigh and Reindeer', 'Lockable Present Ornament', 'Christmas Gift Box', 'Articulated Christmas Toys', 'Christmas Reindeer Kit Card', 'Christmas Sock Cookie Cutter'];
+  function renderXmas() {
+    var g = $('xmas-grid'); if (g.children.length) { return; }
+    XMAS.forEach(function (n, i) {
+      var d = document.createElement('div'); d.className = 'xbox'; d.style.setProperty('--i', i);
+      var ic = document.createElement('div'); ic.className = 'xbox-ic'; ic.setAttribute('aria-hidden', 'true'); ic.textContent = ['\uD83C\uDF84', '\uD83D\uDD2E', '\u2744\uFE0F', '\u2B50', '\uD83D\uDEF7', '\uD83C\uDF81', '\uD83C\uDF81', '\uD83E\uDDF8', '\uD83E\uDD8C', '\uD83E\uDDE6'][i];
+      var nm = document.createElement('b'); nm.textContent = n;
+      var cs = document.createElement('span'); cs.textContent = 'Coming soon';
+      d.appendChild(ic); d.appendChild(nm); d.appendChild(cs); g.appendChild(d);
+    });
+  }
   function route() {
     var h = (location.hash || '').replace(/^#/, '');
     var view = 'start';
-    var key = h.indexOf('checkout-') === 0 && PRODUCTS[h.slice(9)] ? h : ((h === 'custom-print' || h === 'reviews' || h === 'ideas' || h === 'cart' || h === 'home') ? h : 'start');
+    var key = h.indexOf('checkout-') === 0 && PRODUCTS[h.slice(9)] ? h : ((h === 'custom-print' || h === 'reviews' || h === 'ideas' || h === 'cart' || h === 'home' || h === 'christmas') ? h : 'start');
     if (key !== lastKey) { resetForms(); lastKey = key; }
     current = null;
     if (h.indexOf('checkout-') === 0 && PRODUCTS[h.slice(9)]) {
@@ -3841,6 +3881,8 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
       idRefresh();    } else if (h === 'cart') {
       view = 'cart';
       caRender();
+    } else if (h === 'christmas') {
+      view = 'xmas'; renderXmas();
     } else if (h === 'settings') {
       view = 'settings';
     } else if (h === 'hearts') { view = 'hearts'; renderHearts();
@@ -3849,7 +3891,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
     } else if (h === 'orders') { view = 'orders'; renderOrders();
     }
     if (view === 'start' && !SET.welcome) { view = 'home'; }
-    ['start', 'home', 'checkout', 'custom', 'reviews', 'ideas', 'cart', 'settings', 'hearts', 'compare', 'gifts', 'orders'].forEach(function (v) { $('view-' + v).hidden = (v !== view); });
+    ['start', 'home', 'checkout', 'custom', 'reviews', 'ideas', 'cart', 'settings', 'hearts', 'compare', 'gifts', 'orders', 'xmas'].forEach(function (v) { $('view-' + v).hidden = (v !== view); });
     document.title = 'VEXO';
     $('village').classList.toggle('nowalk', view === 'start');
     $('fisher').hidden = (view !== 'home');
