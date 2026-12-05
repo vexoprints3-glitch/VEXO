@@ -1665,7 +1665,6 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
     'grabber-fidget': 'https://buy.stripe.com/bJe5kw7Ccf2V9HA9CR9IQ0b',
     'lego-speed-champions-stand-print': 'https://buy.stripe.com/fZufZa09K8Ex3jcg1f9IQ0c',
     'articulated-dragon-fidget': 'https://buy.stripe.com/8x24gse0A3kd4ngaGV9IQ0d',
-    'gear-cube': 'https://buy.stripe.com/6oUcMY09K4oh2f8bKZ9IQ0e',
     'rocktopus-print': 'https://buy.stripe.com/28EcMY09K3kdg5YeXb9IQ0f',
     '50-miniature-toilets': 'https://buy.stripe.com/28E00c3lWaMF3jc7uJ9IQ0g',
     'phone-stand': 'https://buy.stripe.com/28E3co3lW7At7zs6qF9IQ0h',
@@ -1695,10 +1694,8 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
     '50-miniature-toilets': { name: '50 miniature toilets', price: '1.50 €', value: 1.5, note: '', made: false, img: 'toilets.png', alt: 'Small white 3D printed miniature toilets in a dark bowl' },
     'phone-stand': { name: 'Phone stand', price: '1.50 €', value: 1.5, note: '', made: false, img: 'phonestand_clean.jpg', alt: 'Black 3D printed phone stand on a white table' },
     'christmas-tree-fidget-spinner': { nosale: true, name: 'Christmas tree fidget spinner', price: '50¢', value: 0.5, note: '', made: false, img: 'tree_spinner.png', alt: 'Green and red Christmas tree shaped fidget spinners' },
-    'doberman-pooper-toothpaste': { name: 'Doberman pooper toothpaste', price: '1.20 €', value: 1.2, note: '', made: false, img: 'doberman.webp', alt: 'Tan 3D printed doberman dog in a squatting pose, shown in a short animation', secret: true, contain: true },
     'rock-pigeon': { name: 'Rock pigeon', price: '4 €', value: 4, note: '', made: false, img: 'pigeon.jpg', alt: 'Grey 3D printed pigeon with a bald human head and detailed feathers', secret: true },
     'gubby-figure': { name: 'Gubby figure', price: '10¢', value: 0.1, note: '', made: false, img: GUBBY_IMG, alt: 'Small white 3D printed gubby figure with two tall ears and two short legs', secret: true },
-    'gear-cube': { name: 'Gear cube', price: '3 €', value: 3, note: '', made: false, img: 'gear.png', alt: 'White 3D printed gear cube with interlocking gear teeth on its faces' },
     '7-worry-stones': { name: '7 worry stones', price: '1.50 €', value: 1.5, note: '', made: false, img: 'worry.png', alt: 'Three oval 3D printed worry stones in yellow, coral and light pink with different textured tops' },
     'lego-speed-champions-wall-mount': { nosale: true, name: 'LEGO speed champions wall mount', price: '50¢', value: 0.5, note: '', made: false, img: 'wallmount.png', images: ['wallmount.png', 'wallmount2.png'], alts: ['Small black wall mount with a screw hole and a studded plate on the right', 'LEGO race car displayed on the wall mount'], alt: 'Small black wall mount with a screw hole and a studded plate on the right' },
     'tomato-twist-fidget': { name: 'Tomato twist fidget', price: '4.50 €', value: 4.5, note: '', made: false, img: 'tomato.png', alt: 'Red tomato-shaped 3D print next to a green twisted stem piece', parts: [['tomato', 'Tomato'], ['stem', 'Stem']] },
@@ -2604,7 +2601,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
     requestAnimationFrame(frame);
   })();
   /* Secret padlock: always starts again at 0000 and closed whenever the page is left, reopened or reset */
-  var SECRETS = { '4923': 'gubby-figure', '6769': 'doberman-pooper-toothpaste', '7683': 'rock-pigeon' };
+  var SECRETS = { '4923': 'gubby-figure', '7683': 'rock-pigeon' };
   var secretDigits = [0, 0, 0, 0];
   $('secret-fig').setAttribute('src', GUBBY_IMG);
   /* Shop numbers: count up when shown. Prints ordered comes from the owner-written stats/orders record and stays hidden until it exists */
@@ -3445,7 +3442,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
       $('hearts-lead').textContent = f.length ? 'The prints you hearted on this device.' : 'You have not hearted any print yet. Tap the heart on a print\'s page to save it here.';
       f.forEach(function (id) { box.appendChild(mcard(id)); });
     };
-    var GROUPS = [['For gamers', ['3d-crystal-ps5-controller-stand', 'red-3d-printed-ps5-controller-stand']], ['For LEGO fans', ['lego-speed-champions-stand-print', 'lego-speed-champions-wall-mount']], ['For your desk', ['phone-stand', 'gear-cube', '7-worry-stones', 'rainbow-benchy']], ['For fidgeters', ['star-piece', 'flexible-shark-fidget', 'tomato-twist-fidget', 'grabber-fidget', 'articulated-dragon-fidget', 'lizard-print', 'mystery-maze-box']], ['For Christmas', ['christmas-tree-spiral-fidget', 'christmas-tree-fidget-spinner']], ['For a laugh', ['50-miniature-toilets', 'rocktopus-print', 'movable-skeleton-hand', 'collapsible-katana']]];
+    var GROUPS = [['For gamers', ['3d-crystal-ps5-controller-stand', 'red-3d-printed-ps5-controller-stand']], ['For LEGO fans', ['lego-speed-champions-stand-print', 'lego-speed-champions-wall-mount']], ['For your desk', ['phone-stand', '7-worry-stones', 'rainbow-benchy']], ['For fidgeters', ['star-piece', 'flexible-shark-fidget', 'tomato-twist-fidget', 'grabber-fidget', 'articulated-dragon-fidget', 'lizard-print', 'mystery-maze-box']], ['For Christmas', ['christmas-tree-spiral-fidget', 'christmas-tree-fidget-spinner']], ['For a laugh', ['50-miniature-toilets', 'rocktopus-print', 'movable-skeleton-hand', 'collapsible-katana']]];
     renderGifts = function () {
       var out = $('gifts-out'); out.textContent = '';
       GROUPS.forEach(function (g) {
