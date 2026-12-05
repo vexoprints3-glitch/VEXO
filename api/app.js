@@ -37,7 +37,6 @@ const CATALOG = {
   '50-miniature-toilets': { name: '50 miniature toilets', cents: 150 },
   'phone-stand': { name: 'Phone stand', cents: 150 },
   'christmas-tree-fidget-spinner': { name: 'Christmas tree fidget spinner', cents: 50, nosale: true },
-  'gear-cube': { name: 'Gear cube', cents: 300 },
   '7-worry-stones': { name: '7 worry stones', cents: 150 },
   'lego-speed-champions-wall-mount': { name: 'LEGO speed champions wall mount', cents: 50, nosale: true },
   'tomato-twist-fidget': { name: 'Tomato twist fidget', cents: 450 },
@@ -45,7 +44,6 @@ const CATALOG = {
   'lego-speed-champions-stand-print': { name: 'LEGO speed champions stand print', cents: 400 },
   /* Secret vault prints keep their full price, no sale */
   'gubby-figure': { name: 'Gubby figure', cents: 10, secret: true },
-  'doberman-pooper-toothpaste': { name: 'Doberman pooper toothpaste', cents: 120, secret: true },
   'rock-pigeon': { name: 'Rock pigeon', cents: 400, secret: true }
 };
 module.exports = CATALOG;
