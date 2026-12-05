@@ -1,0 +1,7 @@
+{
+  "name": "vexo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "VEXO 3D prints shop",
+  "dependencies": { "stripe": "^18.0.0" }
+}

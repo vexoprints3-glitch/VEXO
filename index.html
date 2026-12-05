@@ -672,6 +672,10 @@ h1, h2, h3 { text-wrap: balance; }
 .ld-txt { margin: 0; font-size: 13.5px; color: #9DA9AD; letter-spacing: .03em; }
 @media (prefers-reduced-motion: reduce) { .ld-head, .ld-rise, .ly, .ld-bar i { animation: none; } .ly { opacity: 1; } .ld-bar i { transform: none; } }
 /* ---- Fancy polish layer ---- */
+.cd-zone { flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; margin-bottom: 4px; }
+.cd-zone select { width: auto; flex: 1; max-width: 230px; padding: 8px 10px; }
+.cd-note { margin: 0; font-size: 13px; color: var(--muted); }
+.cd-foot .err { min-height: 0; }
 .steps { list-style: none; margin: 18px 0 4px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%; max-width: 720px; }
 .steps li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 26px 14px 16px; border-radius: 18px; border: 1px solid var(--line); background: linear-gradient(170deg, var(--surface), color-mix(in srgb, var(--accent) 8%, var(--surface))); box-shadow: 0 14px 30px -20px rgba(20, 40, 50, .45); transition: transform .25s ease, box-shadow .25s ease; }
 .steps li:hover { transform: translateY(-5px); box-shadow: 0 20px 34px -18px var(--glow); }
@@ -1259,7 +1263,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
           <span class="hint">(opening in Gmail works best)</span>
         </div>
         <p class="status" id="co-status" role="status"></p>
-        <p class="hint">Delivery is 8 € per order.</p>
+        <p class="hint">Delivery depends on where you live (Spain, Europe or USA), you see the price in your cart.</p>
         <p class="mail">Send your message to <a id="co-addr" href="mailto:vexo.prints3@gmail.com">vexo.prints3@gmail.com</a> <button class="mini" type="button" data-copy="vexo.prints3@gmail.com">Copy</button></p>
       </div>
       <div class="viewrow" id="co-viewrow" hidden>
@@ -3538,7 +3542,21 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
   }
   /* Side panel: opens when something is added to the cart. VAT is always shown (rate set here, prices include VAT) */
   var VAT_RATE = 21;
-  var SHIP = 8; /* delivery in euro, once per order */
+  var SHIP = 8; /* fallback delivery in euro, once per order (used when the payment server is not there) */
+  /* On the real website the server (api/zones, api/checkout) sets delivery by zone and takes the payment */
+  var SERVER = { ok: false, zones: null }, ZONE = 'ES';
+  try { ZONE = localStorage.getItem('vexo-zone') || 'ES'; } catch (e) {}
+  function shipNow() { return (SERVER.ok && SERVER.zones && SERVER.zones[ZONE]) ? SERVER.zones[ZONE].cents / 100 : SHIP; }
+  function srvPayUi() { if (!SERVER.ok) { return; } var cp = $('co-pay'); cp.classList.remove('off'); cp.setAttribute('aria-disabled', 'false'); cp.removeAttribute('target'); cp.href = '#'; }
+  try { fetch('/api/zones', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (d) { if (d && d.zones && d.ready) { SERVER.ok = true; SERVER.zones = d.zones; if (!d.zones[ZONE]) { ZONE = 'ES'; } srvPayUi(); drawerRender(); } }).catch(function () {}); } catch (e) {}
+  function serverPay(btn, note) {
+    btn.disabled = true; btn.textContent = 'Opening the secure payment page...'; note.textContent = '';
+    var items = CART.map(function (it) { return { id: it.id, size: it.size || undefined, qty: 1, options: it.lines.join(', ') }; });
+    fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ zone: ZONE, items: items }) })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (x) { if (x.ok && x.d && x.d.url) { location.href = x.d.url; } else { throw new Error((x.d && x.d.error) || 'Could not start the payment.'); } })
+      .catch(function (e) { btn.disabled = false; btn.textContent = 'Pay by card'; note.textContent = e.message || 'Could not start the payment.'; });
+  }
   function drawerRender() {
     var body = $('cd-body'), foot = $('cd-foot');
     if (!body) { return; }
@@ -3550,22 +3568,51 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
       var nm = document.createElement('b'); nm.textContent = it.name; b.appendChild(nm);
       var pr = document.createElement('span'); pr.textContent = it.price; b.appendChild(pr);
       it.lines.forEach(function (l) { var s = document.createElement('span'); s.textContent = l; b.appendChild(s); });
+      if (!SERVER.ok) {
       var pu = payUrl(it.id, it.size);
       var pa = document.createElement('a'); pa.className = 'btn cd-pay' + (pu ? '' : ' off'); pa.href = pu ? withRef(pu, it.id + (it.size ? '_' + it.size : ''), it.lines) : '#'; pa.textContent = 'Pay by card';
       if (pu) { pa.target = '_blank'; pa.rel = 'noopener'; pa.addEventListener('click', function () { payMail(it); }); } else { pa.setAttribute('aria-disabled', 'true'); pa.addEventListener('click', function (e) { e.preventDefault(); pa.textContent = 'Not available yet, order by email'; }); }
       b.appendChild(pa);
+      }
       var rm = document.createElement('button'); rm.type = 'button'; rm.className = 'cd-rm'; rm.textContent = 'Remove'; rm.setAttribute('aria-label', 'Remove ' + it.name);
       rm.addEventListener('click', function () { CART.splice(i, 1); cartSave(); caRender(); });
       d.appendChild(b); d.appendChild(rm); body.appendChild(d);
     });
     function row(a, b2, cls) { var r = document.createElement('div'); r.className = 'cd-row' + (cls ? ' ' + cls : ''); var x = document.createElement('span'); x.textContent = a; var y = document.createElement('span'); y.textContent = b2; r.appendChild(x); r.appendChild(y); foot.appendChild(r); }
     var t = cartTotal();
+    if (t !== null && SERVER.ok) {
+      var zl = document.createElement('label'); zl.className = 'cd-zone'; zl.appendChild(document.createTextNode('Ship to'));
+      var zs = document.createElement('select'); zs.setAttribute('aria-label', 'Where should we ship to?');
+      Object.keys(SERVER.zones).forEach(function (k) { var o = document.createElement('option'); o.value = k; o.textContent = SERVER.zones[k].label + ' (' + money(SERVER.zones[k].cents / 100) + ')'; if (k === ZONE) { o.selected = true; } zs.appendChild(o); });
+      zs.addEventListener('change', function () { ZONE = zs.value; try { localStorage.setItem('vexo-zone', ZONE); } catch (e) {} drawerRender(); });
+      zl.appendChild(zs); foot.appendChild(zl);
+    }
     if (t !== null) {
       var net = Math.round(t / (1 + VAT_RATE / 100) * 100) / 100, vat = Math.round((t - net) * 100) / 100;
-      row('Price before VAT', money(net)); row('VAT / IVA (' + VAT_RATE + '%)', money(vat)); row('Items (VAT included)', money(t)); row('Delivery (once per order)', money(SHIP)); row('Total', money(t + SHIP), 'tot');
+      row('Price before VAT', money(net)); row('VAT / IVA (' + VAT_RATE + '%)', money(vat)); row('Items (VAT included)', money(t)); row('Delivery (once per order)', money(shipNow())); row('Total', money(t + shipNow()), 'tot');
     }
-    var go = document.createElement('a'); go.className = 'btn'; go.href = '#cart'; go.textContent = 'View cart'; go.addEventListener('click', drawerClose); foot.appendChild(go);
+    if (SERVER.ok && t !== null) {
+      var pb = document.createElement('button'); pb.type = 'button'; pb.className = 'btn'; pb.textContent = 'Pay by card';
+      var pn = document.createElement('p'); pn.className = 'err'; pn.setAttribute('role', 'alert');
+      pb.addEventListener('click', function () { serverPay(pb, pn); });
+      foot.appendChild(pb); foot.appendChild(pn);
+      if (ZONE === 'US') { var us = document.createElement('p'); us.className = 'cd-note'; us.textContent = 'Orders to the USA may have import fees to pay when they arrive.'; foot.appendChild(us); }
+    }
+    var go = document.createElement('a'); go.className = 'btn' + (SERVER.ok ? ' ghost' : ''); go.href = '#cart'; go.textContent = 'View cart'; go.addEventListener('click', drawerClose); foot.appendChild(go);
   }
+  /* Back from Stripe after a payment */
+  (function () {
+    if (!/[?&]paid=/.test(location.search)) { return; }
+    var no = (location.search.match(/paid=([A-Za-z0-9-]+)/) || [])[1] || '';
+    CART.splice(0); cartSave();
+    try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
+    var ov = document.createElement('div'); ov.className = 'overlay'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
+    var dl = document.createElement('div'); dl.className = 'dialog';
+    var h = document.createElement('h3'); h.textContent = 'Thank you! Payment received';
+    var p1 = document.createElement('p'); p1.textContent = 'Your order ' + no + ' is paid. Stripe is sending your receipt by email, and we will start printing your pieces.';
+    var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'btn'; bt.textContent = 'Close'; bt.addEventListener('click', function () { ov.remove(); });
+    dl.appendChild(h); dl.appendChild(p1); dl.appendChild(bt); ov.appendChild(dl); document.body.appendChild(ov); bt.focus();
+  })();
   var drawerFocus = null;
   function drawerOpen() {
     drawerRender();
@@ -3604,7 +3651,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
     $('co-page').classList.toggle('one', !buy);
     $('co-acts').hidden = buy;
     coProg(true);
-    var pu = payUrl(current, coSize), cp = $('co-pay'); cp.classList.toggle('off', !pu); cp.setAttribute('aria-disabled', pu ? 'false' : 'true'); cp.href = pu || '#';
+    var pu = payUrl(current, coSize), cp = $('co-pay'); cp.classList.toggle('off', !pu); cp.setAttribute('aria-disabled', pu ? 'false' : 'true'); cp.href = pu || '#'; srvPayUi();
     if (buy) { coRefresh(); }
   }
   /* The chosen colours travel to Stripe in the link's client_reference_id (letters, numbers, - and _ only) */
@@ -3622,8 +3669,8 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
     var t = ['Hello VEXO,', '', 'I am paying by card for: ' + it.name + ' - ' + it.price].concat(it.lines, ['', 'Thank you.']).join('\n');
     openOrderMail('mailto:' + EMAIL + '?subject=' + encodeURIComponent('VEXO order: ' + it.name) + '&body=' + encodeURIComponent(t), t, null);
   }
-  $('co-pay').addEventListener('click', function () { if (!this.classList.contains('off')) { coRefresh(); openOrderMail($('co-mail').getAttribute('href'), $('co-msg').textContent, $('co-status')); } });
-  $('co-pay').addEventListener('click', function (e) { if (this.classList.contains('off')) { e.preventDefault(); $('co-status').textContent = 'Card payment is not available for this print yet. Please send your order by email.'; } });
+  $('co-pay').addEventListener('click', function () { if (SERVER.ok) { return; } if (!this.classList.contains('off')) { coRefresh(); openOrderMail($('co-mail').getAttribute('href'), $('co-msg').textContent, $('co-status')); } });
+  $('co-pay').addEventListener('click', function (e) { if (SERVER.ok) { e.preventDefault(); $('co-addcart').click(); return; } if (this.classList.contains('off')) { e.preventDefault(); $('co-status').textContent = 'Card payment is not available for this print yet. Please send your order by email.'; } });
   $('co-buy').addEventListener('click', function () { $('co-cart-msg').textContent = ''; coMode(true); });
   $('co-addcart').addEventListener('click', function () {
     var p = eff(PRODUCTS[current]), msg = $('co-cart-msg');
@@ -3700,7 +3747,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
   $('co-size').addEventListener('click', function () {
     coSize = coSize === 'small' ? 'large' : 'small';
     showCheckout();
-    var pu2 = payUrl(current, coSize), cp2 = $('co-pay'); cp2.classList.toggle('off', !pu2); cp2.setAttribute('aria-disabled', pu2 ? 'false' : 'true'); cp2.href = pu2 || '#'; coRefresh();
+    var pu2 = payUrl(current, coSize), cp2 = $('co-pay'); cp2.classList.toggle('off', !pu2); cp2.setAttribute('aria-disabled', pu2 ? 'false' : 'true'); cp2.href = pu2 || '#'; srvPayUi(); coRefresh();
   });
   function route() {
     var h = (location.hash || '').replace(/^#/, '');
@@ -3750,7 +3797,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
   window.addEventListener('hashchange', route);
   checkSales();
   renderGrid();
-  (function () { var n = document.querySelectorAll('#grid a.card').length; $('shop-intro').textContent = n + ' prints, made to order or ready in stock. 15% off for Christmas (except the 50¢ prints). Delivery is 8 € per order.'; })();
+  (function () { var n = document.querySelectorAll('#grid a.card').length; $('shop-intro').textContent = n + ' prints, made to order or ready in stock. 15% off for Christmas (except the 50¢ prints). Delivery depends on where you live (Spain, Europe or USA), you see the price in your cart.'; })();
   route();
   tick();
   setInterval(tick, 1000);
