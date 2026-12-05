@@ -5,7 +5,7 @@ function unitCents(p, size, discount) {
   const base = size ? size.cents : p.cents;
   return (p.secret || p.nosale) ? base : Math.round(base * (100 - discount) / 100);
 }
-function computeItems(items, discount) {
+function computeItems(items, discount, removeVatRate) {
   if (!Array.isArray(items) || items.length === 0) { throw new Error('Your cart is empty.'); }
   if (items.length > 30) { throw new Error('Too many different items.'); }
   return items.map((raw) => {
@@ -16,7 +16,9 @@ function computeItems(items, discount) {
     let size = null, name = p.name;
     if (p.sizes) { size = p.sizes[raw.size || 'large']; if (!size) { throw new Error('Unknown size.'); } name += ' (' + size.label + ')'; }
     const options = (typeof raw.options === 'string' ? raw.options : '').replace(/[^\p{L}\p{N} ,.:()'\n|-]/gu, '').replace(/\n/g, ' | ').slice(0, 400);
-    return { id: raw.id, name, options, qty, unitCents: unitCents(p, size, discount) };
+    let unit = unitCents(p, size, discount);
+    if (removeVatRate > 0) { unit = Math.round(unit / (1 + removeVatRate / 100)); } /* export outside the EU VAT area: Spanish VAT does not apply */
+    return { id: raw.id, name, options, qty, unitCents: unit };
   });
 }
 module.exports = { computeItems, unitCents };

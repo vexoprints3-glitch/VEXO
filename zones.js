@@ -1,9 +1,7 @@
 'use strict';
-const { zones } = require('./_lib/shipping');
-/* The website asks this for the delivery prices, so the page and the payment always agree */
+const COUNTRIES = require('./_lib/countries.json');
+/* The website asks this first: is the payment server there and switched on, and which countries can it quote? */
 module.exports = (req, res) => {
-  const z = zones(process.env), out = {};
-  Object.keys(z).forEach((k) => { out[k] = { label: z[k].label, cents: z[k].cents }; });
   res.setHeader('Cache-Control', 'no-store');
-  res.status(200).json({ zones: out, ready: !!process.env.STRIPE_SECRET_KEY });
+  res.status(200).json({ ready: !!process.env.STRIPE_SECRET_KEY, quote: true, countries: COUNTRIES, zones: {} });
 };

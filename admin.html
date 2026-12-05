@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>VEXO admin</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+:root { --bg:#ECEFEE; --surface:#F8FAF9; --ink:#1E2226; --muted:#5C666B; --line:#D3D9D8; --accent:#2F5F57; --field:#fff; --danger:#A63A2E; --ok:#2E7D4F; --grad:linear-gradient(135deg,#2F5F57,#3E8C7E 55%,#E8A317 140%); }
+@media (prefers-color-scheme: dark) { :root { --bg:#14181A; --surface:#1C2224; --ink:#ECF1F0; --muted:#9DA9AD; --line:#2E3739; --accent:#7FC4B6; --field:#121617; --danger:#F08A7C; --ok:#7FD0A0; --grad:linear-gradient(135deg,#5FB1A2,#7FC4B6 50%,#F2C14E 140%); } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 "Nunito Sans",system-ui,sans-serif; padding:20px 16px 60px; }
+.wrap { max-width:1060px; margin:0 auto; display:flex; flex-direction:column; gap:22px; }
+h1,h2 { font-family:Fraunces,Georgia,serif; margin:0; }
+h1 { font-size:32px; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.card { background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:20px; box-shadow:0 16px 36px -24px rgba(20,40,50,.4); }
+.btn { font:inherit; font-weight:700; border:0; border-radius:12px; padding:10px 18px; color:#fff; background:var(--grad); cursor:pointer; }
+.btn.ghost { background:transparent; color:var(--ink); border:1.5px solid var(--line); }
+.btn:disabled { opacity:.5; }
+input { font:inherit; color:var(--ink); background:var(--field); border:1.5px solid var(--line); border-radius:10px; padding:8px 10px; width:100%; }
+label { display:flex; flex-direction:column; gap:4px; font-size:14px; font-weight:600; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; }
+.stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
+.stat { background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:12px; text-align:center; }
+.stat b { display:block; font:700 26px Fraunces,serif; color:var(--accent); } .stat span { color:var(--muted); font-size:13px; }
+.scroll { overflow-x:auto; } table { width:100%; border-collapse:collapse; font-size:14px; min-width:820px; }
+th,td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; } th { color:var(--muted); font-weight:600; font-size:13px; }
+td.n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.pill { display:inline-block; border-radius:99px; padding:2px 10px; font-size:12.5px; font-weight:700; border:1px solid var(--line); } .pill.ok { color:var(--ok); } .pill.no { color:var(--danger); }
+.msg { min-height:1.4em; font-size:14px; } .msg.err { color:var(--danger); } .msg.ok { color:var(--ok); }
+.muted { color:var(--muted); font-size:14px; margin:4px 0 0; }
+.row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+.tabs { display:flex; gap:8px; } .tabs .btn { padding:8px 16px; }
+</style></head><body><div class="wrap">
+<div class="row" style="justify-content:space-between"><h1>VEXO admin</h1><a href="/" class="btn ghost" style="text-decoration:none">Back to the shop</a></div>
+
+<form class="card" id="login" autocomplete="off"><label>Admin password<input id="pw" type="password" autocomplete="current-password"></label>
+<div class="row" style="margin-top:12px"><button class="btn" type="submit">Open admin</button><span class="msg" id="login-msg" role="alert"></span></div>
+<p class="muted">The password is the ADMIN_PASSWORD you set in Vercel (at least 8 characters).</p></form>
+
+<div id="app" hidden>
+  <div class="tabs"><button class="btn" id="t-orders" type="button">Orders and tax</button><button class="btn ghost" id="t-settings" type="button">Shipping settings</button></div>
+
+  <section id="orders" class="card"><h2>Paid orders</h2>
+    <div class="stats" id="totals" style="margin:14px 0"></div><p class="muted" id="onote"></p>
+    <div class="scroll"><table><thead><tr><th>Date</th><th>Order</th><th>Country</th><th>Items</th><th class="n">Products</th><th class="n">Shipping</th><th class="n">VAT</th><th>Customs</th><th class="n">Total</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p class="msg" id="omsg"></p>
+  </section>
+
+  <section id="settings" class="card" hidden><h2>Shipping settings</h2>
+    <div class="row" id="status" style="margin:12px 0"></div>
+    <h3>Where parcels leave from</h3>
+    <div class="grid"><label>Country (2 letters)<input id="s-ocountry" maxlength="2"></label><label>Postcode<input id="s-opost" maxlength="12"></label><label>City<input id="s-ocity"></label></div>
+    <h3>Prices</h3>
+    <div class="grid"><label>Packaging weight (g)<input id="s-pack" type="number" min="0"></label><label>Markup on carrier price (%)<input id="s-mark" type="number" min="0"></label><label>Handling fee (cents)<input id="s-hand" type="number" min="0"></label></div>
+    <h3>Flat delivery prices (used when live prices are not available), in cents</h3>
+    <div class="grid"><label>Spain<input id="s-fes" type="number" min="0"></label><label>Western Europe and UK<input id="s-feu" type="number" min="0"></label><label>USA<input id="s-fus" type="number" min="0"></label></div>
+    <h3>Product weight and size</h3><p class="muted">Needed for live carrier prices. Weight in grams, size in cm (of the print in its box). Leave a row empty if you do not know it yet. Nothing is guessed.</p>
+    <div class="scroll"><table><thead><tr><th>Print</th><th>Weight (g)</th><th>Length</th><th>Width</th><th>Height</th></tr></thead><tbody id="prows"></tbody></table></div>
+    <div class="row" style="margin-top:14px"><button class="btn" id="save" type="button">Save settings</button><span class="msg" id="smsg" role="status"></span></div>
+  </section>
+</div></div>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); }, TOKEN = '';
+  try { TOKEN = sessionStorage.getItem('vexo-admin') || ''; } catch (e) {}
+  function eur(c) { return (c / 100).toFixed(2) + ' €'; }
+  function api(path, opt) { opt = opt || {}; opt.headers = Object.assign({ 'x-admin-token': TOKEN, 'Content-Type': 'application/json' }, opt.headers || {}); return fetch(path, opt).then(function (r) { return r.json().then(function (d) { if (!r.ok) { throw new Error(d.error || 'Error'); } return d; }); }); }
+  function td(tr, text, cls) { var c = document.createElement('td'); c.textContent = text; if (cls) { c.className = cls; } tr.appendChild(c); return c; }
+  function show(tab) { $('orders').hidden = tab !== 'orders'; $('settings').hidden = tab !== 'settings'; $('t-orders').className = 'btn' + (tab === 'orders' ? '' : ' ghost'); $('t-settings').className = 'btn' + (tab === 'settings' ? '' : ' ghost'); }
+  $('t-orders').onclick = function () { show('orders'); }; $('t-settings').onclick = function () { show('settings'); };
+  function loadOrders() {
+    $('omsg').textContent = 'Loading...'; $('omsg').className = 'msg';
+    return api('/api/admin/orders').then(function (d) {
+      $('omsg').textContent = '';
+      var t = d.totals, box = $('totals'); box.textContent = '';
+      [[t.count, 'Paid orders'], [eur(t.totalCents), 'Total collected'], [eur(t.vatCents), 'VAT collected (included)'], [eur(t.shippingCents), 'Delivery charged'], [eur(t.customsCents), 'Customs charged at checkout']].forEach(function (x) { var s = document.createElement('div'); s.className = 'stat'; var b = document.createElement('b'); b.textContent = x[0]; var sp = document.createElement('span'); sp.textContent = x[1]; s.appendChild(b); s.appendChild(sp); box.appendChild(s); });
+      $('onote').textContent = d.note || '';
+      var tb = $('rows'); tb.textContent = '';
+      d.orders.forEach(function (o) {
+        var tr = document.createElement('tr');
+        td(tr, new Date(o.created * 1000).toLocaleString()); td(tr, o.order + (o.email ? ' · ' + o.email : '')); td(tr, o.country + (o.postcode ? ' ' + o.postcode : ''));
+        td(tr, o.items); td(tr, eur(o.subtotalCents), 'n'); td(tr, eur(o.shippingCents) + (o.shippingName ? ' (' + o.shippingName + ')' : ''), 'n'); td(tr, eur(o.vatCents), 'n');
+        var c = td(tr, ''); var pill = document.createElement('span'); pill.className = 'pill ' + (o.customsStatus === 'none' ? 'ok' : 'no'); pill.textContent = o.customsStatus === 'none' ? 'None (EU)' : (o.customsStatus ? 'Paid by customer on delivery' : '-'); c.appendChild(pill);
+        td(tr, eur(o.totalCents), 'n'); tb.appendChild(tr);
+      });
+      if (!d.orders.length) { $('omsg').textContent = 'No paid orders yet.'; }
+    });
+  }
+  var PRODUCTS = [];
+  function loadSettings() {
+    return api('/api/admin/settings').then(function (d) {
+      var s = d.settings; PRODUCTS = d.products;
+      $('s-ocountry').value = s.origin.country; $('s-opost').value = s.origin.postcode; $('s-ocity').value = s.origin.city;
+      $('s-pack').value = s.packagingGrams; $('s-mark').value = s.markupPercent; $('s-hand').value = s.handlingCents;
+      $('s-fes').value = s.flat.ES; $('s-feu').value = s.flat.EU; $('s-fus').value = s.flat.US;
+      var st = $('status'); st.textContent = '';
+      [['Stripe', d.status.stripe], ['Stripe Tax', d.status.stripeTax], ['Sendcloud', d.status.sendcloud], ['Settings database', d.status.settingsDatabase]].forEach(function (x) { var p = document.createElement('span'); p.className = 'pill ' + (x[1] ? 'ok' : 'no'); p.textContent = x[0] + ': ' + (x[1] ? 'connected' : 'not connected'); st.appendChild(p); });
+      var tb = $('prows'); tb.textContent = '';
+      PRODUCTS.forEach(function (p) {
+        var v = s.products[p.id] || {}, tr = document.createElement('tr'); td(tr, p.name);
+        ['grams', 'length', 'width', 'height'].forEach(function (k) { var c = document.createElement('td'), i = document.createElement('input'); i.type = 'number'; i.min = '0'; i.step = 'any'; i.dataset.id = p.id; i.dataset.k = k; i.value = v[k] || ''; c.appendChild(i); tr.appendChild(c); });
+        tb.appendChild(tr);
+      });
+    });
+  }
+  $('save').onclick = function () {
+    var products = {}; Array.prototype.forEach.call(document.querySelectorAll('#prows input'), function (i) { if (i.value !== '') { (products[i.dataset.id] = products[i.dataset.id] || {})[i.dataset.k] = Number(i.value); } });
+    var body = { origin: { country: $('s-ocountry').value, postcode: $('s-opost').value, city: $('s-ocity').value }, packagingGrams: Number($('s-pack').value), markupPercent: Number($('s-mark').value), handlingCents: Number($('s-hand').value), flat: { ES: Number($('s-fes').value), EU: Number($('s-feu').value), US: Number($('s-fus').value) }, products: products };
+    $('smsg').textContent = 'Saving...'; $('smsg').className = 'msg';
+    api('/api/admin/settings', { method: 'POST', body: JSON.stringify(body) }).then(function () { $('smsg').textContent = 'Saved. New prices are used straight away.'; $('smsg').className = 'msg ok'; return loadSettings(); }).catch(function (e) { $('smsg').textContent = e.message; $('smsg').className = 'msg err'; });
+  };
+  function enter() { $('login').hidden = true; $('app').hidden = false; show('orders'); loadOrders().catch(function (e) { $('omsg').textContent = e.message; $('omsg').className = 'msg err'; }); loadSettings().catch(function (e) { $('smsg').textContent = e.message; $('smsg').className = 'msg err'; }); }
+  $('login').addEventListener('submit', function (e) {
+    e.preventDefault(); TOKEN = $('pw').value; $('login-msg').textContent = 'Checking...'; $('login-msg').className = 'msg';
+    api('/api/admin/settings').then(function () { try { sessionStorage.setItem('vexo-admin', TOKEN); } catch (x) {} $('login-msg').textContent = ''; enter(); }).catch(function (x) { TOKEN = ''; $('login-msg').textContent = x.message; $('login-msg').className = 'msg err'; });
+  });
+  if (TOKEN) { api('/api/admin/settings').then(enter).catch(function () { TOKEN = ''; }); }
+})();
+</script></body></html>

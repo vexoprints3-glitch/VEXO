@@ -1,3 +1,5 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>
 <title>VEXO</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%3E%3Crect%20width=%2232%22%20height=%2232%22%20rx=%227%22%20fill=%22%232F5F57%22/%3E%3Cpath%20d=%22M6.5%205.5h19%22%20stroke=%22%23fff%22%20stroke-width=%222.6%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M7.5%205.5v19M24.5%205.5v19%22%20stroke=%22%23fff%22%20stroke-width=%222.4%22%20stroke-linecap=%22round%22/%3E%3Crect%20x=%2210.5%22%20y=%228.5%22%20width=%2211%22%20height=%223.4%22%20rx=%221.2%22%20fill=%22%23E8A317%22/%3E%3Cpath%20d=%22M14.2%2012h3.6L16%2015z%22%20fill=%22%23E8A317%22/%3E%3Crect%20x=%2213.5%22%20y=%2217%22%20width=%225%22%20height=%222.2%22%20rx=%22.6%22%20fill=%22%23fff%22/%3E%3Crect%20x=%2212%22%20y=%2219.4%22%20width=%228%22%20height=%222.2%22%20rx=%22.6%22%20fill=%22%23fff%22/%3E%3Crect%20x=%2210.5%22%20y=%2221.8%22%20width=%2211%22%20height=%222%22%20rx=%22.6%22%20fill=%22%23fff%22/%3E%3Crect%20x=%225%22%20y=%2224.6%22%20width=%2222%22%20height=%223%22%20rx=%221.2%22%20fill=%22%23fff%22/%3E%3C/svg%3E">
@@ -672,6 +674,16 @@ h1, h2, h3 { text-wrap: balance; }
 .ld-txt { margin: 0; font-size: 13.5px; color: #9DA9AD; letter-spacing: .03em; }
 @media (prefers-reduced-motion: reduce) { .ld-head, .ld-rise, .ly, .ld-bar i { animation: none; } .ly { opacity: 1; } .ld-bar i { transform: none; } }
 /* ---- Fancy polish layer ---- */
+.cd-addr { display: grid; grid-template-columns: minmax(0, 1fr) 110px; gap: 8px; margin-bottom: 6px; }
+.cd-addr label { gap: 3px; font-size: 13px; }
+.cd-addr select, .cd-addr input { padding: 8px 10px; }
+.cd-opts { border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; margin: 4px 0; display: flex; flex-direction: column; gap: 6px; }
+.cd-opts legend { font-size: 13px; font-weight: 600; padding: 0 4px; }
+.cd-opt { flex-direction: row; align-items: center; gap: 8px; font-weight: 400; font-size: 13.5px; cursor: pointer; }
+.cd-opt input { width: auto; flex: none; }
+.cd-opt span { flex: 1; }
+.cd-opt b { font-variant-numeric: tabular-nums; }
+.cd-row { white-space: pre-wrap; }
 .cd-zone { flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; margin-bottom: 4px; }
 .cd-zone select { width: auto; flex: 1; max-width: 230px; padding: 8px 10px; }
 .cd-note { margin: 0; font-size: 13px; color: var(--muted); }
@@ -1263,7 +1275,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
           <span class="hint">(opening in Gmail works best)</span>
         </div>
         <p class="status" id="co-status" role="status"></p>
-        <p class="hint">Delivery depends on where you live (Spain, Europe or USA), you see the price in your cart.</p>
+        <p class="hint">Delivery and VAT depend on your country, you see them in your cart.</p>
         <p class="mail">Send your message to <a id="co-addr" href="mailto:vexo.prints3@gmail.com">vexo.prints3@gmail.com</a> <button class="mini" type="button" data-copy="vexo.prints3@gmail.com">Copy</button></p>
       </div>
       <div class="viewrow" id="co-viewrow" hidden>
@@ -3548,11 +3560,61 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
   try { ZONE = localStorage.getItem('vexo-zone') || 'ES'; } catch (e) {}
   function shipNow() { return (SERVER.ok && SERVER.zones && SERVER.zones[ZONE]) ? SERVER.zones[ZONE].cents / 100 : SHIP; }
   function srvPayUi() { if (!SERVER.ok) { return; } var cp = $('co-pay'); cp.classList.remove('off'); cp.setAttribute('aria-disabled', 'false'); cp.removeAttribute('target'); cp.href = '#'; }
-  try { fetch('/api/zones', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (d) { if (d && d.zones && d.ready) { SERVER.ok = true; SERVER.zones = d.zones; if (!d.zones[ZONE]) { ZONE = 'ES'; } srvPayUi(); drawerRender(); } }).catch(function () {}); } catch (e) {}
+  try { fetch('/api/zones', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (d) { if (d && d.zones && d.ready) { SERVER.ok = true; SERVER.zones = d.zones; SERVER.countries = d.countries || []; if (!ADDR.country) { try { var rg = (navigator.language || '').split('-')[1]; rg = rg ? rg.toUpperCase() : ''; if (SERVER.countries.indexOf(rg) >= 0) { ADDR.country = rg; } } catch (e) {} } srvPayUi(); drawerRender(); } }).catch(function () {}); } catch (e) {}
+  /* Delivery, VAT and customs are worked out on the server for the chosen country and postcode (api/quote); the browser only shows them */
+  var ADDR = { country: '', postcode: '', option: '' }, QUOTE = null, quoteBusy = false, quoteTimer = null, quoteSeq = 0, quoteErr = '';
+  try { var sa = JSON.parse(localStorage.getItem('vexo-addr') || '{}'); ADDR.country = String(sa.country || ''); ADDR.postcode = String(sa.postcode || ''); } catch (e) {}
+  function addrSave() { try { localStorage.setItem('vexo-addr', JSON.stringify({ country: ADDR.country, postcode: ADDR.postcode })); } catch (e) {} }
+  function cartItemsForServer() { return CART.map(function (it) { return { id: it.id, size: it.size || undefined, qty: 1, options: it.lines.join(', ') }; }); }
+  function quoteFetch(wait) {
+    clearTimeout(quoteTimer); QUOTE = null; quoteErr = ''; quoteRender();
+    if (!ADDR.country || !CART.length) { return; }
+    quoteBusy = true; quoteRender();
+    var seq = ++quoteSeq;
+    quoteTimer = setTimeout(function () {
+      fetch('/api/quote', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: cartItemsForServer(), country: ADDR.country, postcode: ADDR.postcode, option: ADDR.option || undefined }) })
+        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (x) { if (seq !== quoteSeq) { return; } quoteBusy = false; if (x.ok) { QUOTE = x.d; ADDR.option = x.d.selected; } else { QUOTE = null; quoteErr = (x.d && x.d.error) || 'Could not work out your prices.'; if (/no longer available/.test(quoteErr)) { ADDR.option = ''; } } quoteRender(); })
+        .catch(function () { if (seq !== quoteSeq) { return; } quoteBusy = false; QUOTE = null; quoteErr = 'Could not reach the price service. Please try again.'; quoteRender(); });
+    }, wait ? 450 : 0);
+  }
+  function quoteRender() {
+    var box = $('cd-quote'), pb = $('cd-paybtn');
+    if (!box) { return; }
+    box.textContent = '';
+    function row(a, b2, cls) { var r = document.createElement('div'); r.className = 'cd-row' + (cls ? ' ' + cls : ''); var x = document.createElement('span'); x.textContent = a; var y = document.createElement('span'); y.textContent = b2; r.appendChild(x); r.appendChild(y); box.appendChild(r); }
+    function note(t, cls) { var n = document.createElement('p'); n.className = cls || 'cd-note'; n.textContent = t; box.appendChild(n); }
+    if (pb) { pb.disabled = !QUOTE || quoteBusy; }
+    if (!ADDR.country) { note('Choose your country to see delivery, VAT and your total.'); return; }
+    if (quoteBusy) { note('Working out your prices...'); return; }
+    if (quoteErr) { note(quoteErr, 'err'); return; }
+    if (!QUOTE) { return; }
+    var q = QUOTE;
+    if (q.options.length > 1) {
+      var fs = document.createElement('fieldset'); fs.className = 'cd-opts'; var lg = document.createElement('legend'); lg.textContent = 'Delivery method'; fs.appendChild(lg);
+      q.options.forEach(function (o) {
+        var lb = document.createElement('label'); lb.className = 'cd-opt';
+        var rd = document.createElement('input'); rd.type = 'radio'; rd.name = 'cd-opt'; rd.value = o.code; rd.checked = o.code === q.selected;
+        rd.addEventListener('change', function () { ADDR.option = o.code; quoteFetch(false); });
+        var tx = document.createElement('span'); tx.textContent = ((o.carrier ? o.carrier + ' ' : '') + o.name + (o.days ? ' (about ' + o.days + (o.days === 1 ? ' day' : ' days') + ')' : ''));
+        var pr = document.createElement('b'); pr.textContent = money(o.priceCents / 100);
+        lb.appendChild(rd); lb.appendChild(tx); lb.appendChild(pr); fs.appendChild(lb);
+      });
+      box.appendChild(fs);
+    }
+    row(q.exportNoVat ? 'Product subtotal (no Spanish VAT on exports)' : 'Product subtotal (VAT included)', money(q.subtotalCents / 100));
+    row('Delivery', money(q.shippingCents / 100));
+    row(q.vatArea ? 'VAT included in the total' : 'VAT', money(q.taxCents / 100));
+    (q.taxBreakdown || []).forEach(function (b) { if (q.taxBreakdown.length > 1) { row('   ' + b.jurisdiction, money(b.cents / 100)); } });
+    row('Import duties', q.duties.status === 'none' ? 'None (stays in the EU)' : 'Not included, paid on delivery');
+    row('Total to pay now', money(q.totalCents / 100), 'tot');
+    if (q.duties.status !== 'none') { note(q.duties.message); }
+    (q.notes || []).forEach(function (n) { note(n); });
+  }
   function serverPay(btn, note) {
+    if (!QUOTE) { return; }
     btn.disabled = true; btn.textContent = 'Opening the secure payment page...'; note.textContent = '';
-    var items = CART.map(function (it) { return { id: it.id, size: it.size || undefined, qty: 1, options: it.lines.join(', ') }; });
-    fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ zone: ZONE, items: items }) })
+    fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: cartItemsForServer(), country: ADDR.country, postcode: ADDR.postcode, option: ADDR.option }) })
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (x) { if (x.ok && x.d && x.d.url) { location.href = x.d.url; } else { throw new Error((x.d && x.d.error) || 'Could not start the payment.'); } })
       .catch(function (e) { btn.disabled = false; btn.textContent = 'Pay by card'; note.textContent = e.message || 'Could not start the payment.'; });
@@ -3581,22 +3643,31 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
     function row(a, b2, cls) { var r = document.createElement('div'); r.className = 'cd-row' + (cls ? ' ' + cls : ''); var x = document.createElement('span'); x.textContent = a; var y = document.createElement('span'); y.textContent = b2; r.appendChild(x); r.appendChild(y); foot.appendChild(r); }
     var t = cartTotal();
     if (t !== null && SERVER.ok) {
-      var zl = document.createElement('label'); zl.className = 'cd-zone'; zl.appendChild(document.createTextNode('Ship to'));
-      var zs = document.createElement('select'); zs.setAttribute('aria-label', 'Where should we ship to?');
-      Object.keys(SERVER.zones).forEach(function (k) { var o = document.createElement('option'); o.value = k; o.textContent = SERVER.zones[k].label + ' (' + money(SERVER.zones[k].cents / 100) + ')'; if (k === ZONE) { o.selected = true; } zs.appendChild(o); });
-      zs.addEventListener('change', function () { ZONE = zs.value; try { localStorage.setItem('vexo-zone', ZONE); } catch (e) {} drawerRender(); });
-      zl.appendChild(zs); foot.appendChild(zl);
+      var af = document.createElement('div'); af.className = 'cd-addr';
+      var cl = document.createElement('label'); cl.appendChild(document.createTextNode('Deliver to (country)'));
+      var cs = document.createElement('select'); cs.setAttribute('aria-label', 'Delivery country');
+      var ph = document.createElement('option'); ph.value = ''; ph.textContent = 'Choose a country...'; cs.appendChild(ph);
+      var dn = null; try { dn = new Intl.DisplayNames(['en'], { type: 'region' }); } catch (e) {}
+      SERVER.countries.map(function (c) { var nm = c; try { nm = dn ? dn.of(c) : c; } catch (e) {} return [c, nm]; }).sort(function (a, b) { return a[1] < b[1] ? -1 : 1; }).forEach(function (c) { var o = document.createElement('option'); o.value = c[0]; o.textContent = c[1]; if (c[0] === ADDR.country) { o.selected = true; } cs.appendChild(o); });
+      cs.addEventListener('change', function () { ADDR.country = cs.value; ADDR.option = ''; addrSave(); quoteFetch(false); });
+      cl.appendChild(cs);
+      var pl = document.createElement('label'); pl.appendChild(document.createTextNode('Postcode'));
+      var pi = document.createElement('input'); pi.type = 'text'; pi.maxLength = 12; pi.autocomplete = 'postal-code'; pi.value = ADDR.postcode; pi.setAttribute('aria-label', 'Postcode');
+      pi.addEventListener('input', function () { ADDR.postcode = pi.value.trim(); ADDR.option = ''; addrSave(); quoteFetch(true); });
+      pl.appendChild(pi);
+      af.appendChild(cl); af.appendChild(pl); foot.appendChild(af);
+      var qb = document.createElement('div'); qb.id = 'cd-quote'; qb.setAttribute('aria-live', 'polite'); foot.appendChild(qb);
     }
-    if (t !== null) {
+    if (t !== null && !SERVER.ok) {
       var net = Math.round(t / (1 + VAT_RATE / 100) * 100) / 100, vat = Math.round((t - net) * 100) / 100;
       row('Price before VAT', money(net)); row('VAT / IVA (' + VAT_RATE + '%)', money(vat)); row('Items (VAT included)', money(t)); row('Delivery (once per order)', money(shipNow())); row('Total', money(t + shipNow()), 'tot');
     }
     if (SERVER.ok && t !== null) {
-      var pb = document.createElement('button'); pb.type = 'button'; pb.className = 'btn'; pb.textContent = 'Pay by card';
+      var pb = document.createElement('button'); pb.type = 'button'; pb.className = 'btn'; pb.id = 'cd-paybtn'; pb.textContent = 'Pay by card'; pb.disabled = true;
       var pn = document.createElement('p'); pn.className = 'err'; pn.setAttribute('role', 'alert');
       pb.addEventListener('click', function () { serverPay(pb, pn); });
       foot.appendChild(pb); foot.appendChild(pn);
-      if (ZONE === 'US') { var us = document.createElement('p'); us.className = 'cd-note'; us.textContent = 'Orders to the USA may have import fees to pay when they arrive.'; foot.appendChild(us); }
+      quoteFetch(false);
     }
     var go = document.createElement('a'); go.className = 'btn' + (SERVER.ok ? ' ghost' : ''); go.href = '#cart'; go.textContent = 'View cart'; go.addEventListener('click', drawerClose); foot.appendChild(go);
   }
@@ -3797,7 +3868,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
   window.addEventListener('hashchange', route);
   checkSales();
   renderGrid();
-  (function () { var n = document.querySelectorAll('#grid a.card').length; $('shop-intro').textContent = n + ' prints, made to order or ready in stock. 15% off for Christmas (except the 50¢ prints). Delivery depends on where you live (Spain, Europe or USA), you see the price in your cart.'; })();
+  (function () { var n = document.querySelectorAll('#grid a.card').length; $('shop-intro').textContent = n + ' prints, made to order or ready in stock. 15% off for Christmas (except the 50¢ prints). Delivery and VAT depend on your country, you see them in your cart.'; })();
   route();
   tick();
   setInterval(tick, 1000);
@@ -3829,3 +3900,5 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
 
 </script>
 
+
+</body></html>

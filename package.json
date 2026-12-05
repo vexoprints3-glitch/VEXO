@@ -3,5 +3,6 @@
   "version": "1.0.0",
   "private": true,
   "description": "VEXO 3D prints shop",
+  "scripts": { "test": "node --test test/api.test.js" },
   "dependencies": { "stripe": "^18.0.0" }
 }
