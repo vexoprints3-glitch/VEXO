@@ -42,6 +42,8 @@ const CATALOG = {
   'tomato-twist-fidget': { name: 'Tomato twist fidget', cents: 450 },
   'grabber-fidget': { name: 'Grabber fidget', cents: 450 },
   'lego-speed-champions-stand-print': { name: 'LEGO speed champions stand print', cents: 400 },
+  'five-keys-clicker': { name: 'Five keys clicker', cents: 500 },
+  'single-clicker': { name: 'Single clicker', cents: 100 },
   'name-ornament': { name: 'Name ornament', cents: 400, sizes: { large: { label: 'Forest', cents: 400 }, small: { label: 'Paw', cents: 400 } } },
   /* Secret vault prints keep their full price, no sale */
   'gubby-figure': { name: 'Gubby figure', cents: 10, secret: true },
