@@ -1300,6 +1300,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
               <label class="chip"><input type="radio" name="co-tip" value="Own">Type your own</label>
               <span class="tipown" id="co-tip-own" hidden><input id="co-tip-amt" type="number" min="0" step="5" inputmode="numeric" autocomplete="off" placeholder="e.g. 35" aria-label="Your tip in cents"><span aria-hidden="true">¢</span></span>
           </fieldset>
+          <div class="buyrow" id="co-tip-add"><button class="btn" type="button" id="co-rest-add">Add to cart</button></div>
           </div>
         </form>
       </div>
@@ -3820,6 +3821,11 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
     var ok = boxes.every(function (f) { return f.querySelector('input[type=radio]:checked'); }) && (!p.engrave || !!$('co-orn').value.trim());
     $('co-final').disabled = !ok;
   }
+  /* Add to cart from under the tip: adds straight away, or says what is still missing */
+  $('co-rest-add').addEventListener('click', function () {
+    coCfg = true; $('co-addcart').click();
+    if (location.hash.indexOf('#checkout-') === 0) { coCfg = false; }
+  });
   $('co-final').addEventListener('click', function () { if (!this.disabled) { $('co-addcart').click(); } });
   $('co-addcart').addEventListener('click', function () {
     if (!coCfg) { coCfgSet(true); var fm = $('coForm'); if (fm.scrollIntoView) { fm.scrollIntoView({ block: 'start', behavior: 'smooth' }); } return; }
