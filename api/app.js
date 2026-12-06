@@ -42,6 +42,7 @@ const CATALOG = {
   'tomato-twist-fidget': { name: 'Tomato twist fidget', cents: 450 },
   'grabber-fidget': { name: 'Grabber fidget', cents: 450 },
   'lego-speed-champions-stand-print': { name: 'LEGO speed champions stand print', cents: 400 },
+  'name-ornament': { name: 'Name ornament', cents: 400, sizes: { large: { label: 'Forest', cents: 400 }, small: { label: 'Paw', cents: 400 } } },
   /* Secret vault prints keep their full price, no sale */
   'gubby-figure': { name: 'Gubby figure', cents: 10, secret: true },
   'rock-pigeon': { name: 'Rock pigeon', cents: 400, secret: true }
@@ -428,7 +429,7 @@ async function handler(req, res) {
       custom_text: q.duties.status !== 'none' ? { shipping_address: { message: 'Customs duties and import VAT, if any, are paid by you on delivery and are not in this total.' } } : undefined,
       client_reference_id: number,
       metadata: meta,
-      payment_intent_data: { description: 'VEXO order ' + number + ': ' + summary.slice(0, 300), metadata: meta },
+      payment_intent_data: { description: 'Pixo order ' + number + ': ' + summary.slice(0, 300), metadata: meta },
       success_url: origin + '/?paid=' + number,
       cancel_url: origin + '/#cart'
     };
