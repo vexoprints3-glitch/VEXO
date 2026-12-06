@@ -412,7 +412,7 @@ async function handler(req, res) {
     const origin = env.BASE_URL || ('https://' + req.headers.host);
     const summary = q.lines.map((l) => l.qty + 'x ' + l.name + (l.options ? ' [' + l.options + ']' : '')).join(' ; ');
     const meta = {
-      orderNumber: number, items: summary.slice(0, 480), country: q.country, postcode: q.postcode,
+      orderNumber: number, customer_name: String(body.name || '').trim().slice(0, 100), items: summary.slice(0, 480), country: q.country, postcode: q.postcode,
       subtotal_cents: String(q.subtotalCents), shipping_cents: String(q.shippingCents), shipping_option: q.selected.code, shipping_name: (q.selected.carrier + ' ' + q.selected.name).trim().slice(0, 120), shipping_source: q.shippingSource,
       vat_cents: String(q.taxCents), vat_source: q.taxSource, vat_breakdown: JSON.stringify(q.taxBreakdown).slice(0, 480),
       customs_status: q.duties.status, customs_cents: String(q.duties.amountCents), vat_area: String(q.vatArea), total_cents: String(q.totalCents)
