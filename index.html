@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>
-<title>VEXO</title>
+<title>Pixo</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%3E%3Crect%20width=%2232%22%20height=%2232%22%20rx=%227%22%20fill=%22%232F5F57%22/%3E%3Cpath%20d=%22M6.5%205.5h19%22%20stroke=%22%23fff%22%20stroke-width=%222.6%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M7.5%205.5v19M24.5%205.5v19%22%20stroke=%22%23fff%22%20stroke-width=%222.4%22%20stroke-linecap=%22round%22/%3E%3Crect%20x=%2210.5%22%20y=%228.5%22%20width=%2211%22%20height=%223.4%22%20rx=%221.2%22%20fill=%22%23E8A317%22/%3E%3Cpath%20d=%22M14.2%2012h3.6L16%2015z%22%20fill=%22%23E8A317%22/%3E%3Crect%20x=%2213.5%22%20y=%2217%22%20width=%225%22%20height=%222.2%22%20rx=%22.6%22%20fill=%22%23fff%22/%3E%3Crect%20x=%2212%22%20y=%2219.4%22%20width=%228%22%20height=%222.2%22%20rx=%22.6%22%20fill=%22%23fff%22/%3E%3Crect%20x=%2210.5%22%20y=%2221.8%22%20width=%2211%22%20height=%222%22%20rx=%22.6%22%20fill=%22%23fff%22/%3E%3Crect%20x=%225%22%20y=%2224.6%22%20width=%2222%22%20height=%223%22%20rx=%221.2%22%20fill=%22%23fff%22/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700;800;900&family=Nunito+Sans:wght@400;500;600;700&display=swap">
@@ -635,6 +635,7 @@ footer { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line)
 .sechead h2::after { content: ""; display: block; width: 38px; height: 4px; border-radius: 4px; background: var(--accent); margin-top: 9px; }
 h2 { letter-spacing: -.015em; }
 .shop-intro { margin: -4px 0 16px; color: var(--muted); max-width: 60ch; }
+.shop-note { margin: -10px 0 14px; color: var(--muted); font-size: 12px; }
 .find, #find { border-radius: 999px !important; padding-left: 20px !important; box-shadow: 0 2px 8px rgba(20, 40, 40, .06); }
 .grid { gap: 20px; }
 .card { border-radius: 24px; border-color: transparent; box-shadow: 0 1px 2px rgba(20, 40, 40, .05), 0 10px 24px rgba(20, 40, 40, .07); }
@@ -674,7 +675,7 @@ h1, h2, h3 { text-wrap: balance; }
 .ld-txt { margin: 0; font-size: 13.5px; color: #9DA9AD; letter-spacing: .03em; }
 @media (prefers-reduced-motion: reduce) { .ld-head, .ld-rise, .ly, .ld-bar i { animation: none; } .ly { opacity: 1; } .ld-bar i { transform: none; } }
 /* ---- Fancy polish layer ---- */
-/* Smaller print cards */
+/* Smaller product cards */
 @media (min-width: 761px) { .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px 12px; } }
 #grid .card .img { aspect-ratio: 1 / 1; }
 #grid .card .body { padding: 10px 12px 12px; }
@@ -777,8 +778,8 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .hero::before, .hero::after, .explore::after { animation: none; } .about, .stats, .village, .sechead { animation: none; } }
 </style>
 
-<div class="loader" id="loader" role="status" aria-live="polite" aria-label="Loading VEXO">
-  <img class="ld-logo" src="logo.png" alt="VEXO">
+<div class="loader" id="loader" role="status" aria-live="polite" aria-label="Loading Pixo">
+  <img class="ld-logo" src="logo.png" alt="Pixo">
   <svg class="ld-svg" viewBox="0 0 120 100" aria-hidden="true"><rect x="14" y="86" width="92" height="6" rx="3" fill="#2E3739"/><rect x="18" y="14" width="6" height="74" rx="2" fill="#4B585B"/><rect x="96" y="14" width="6" height="74" rx="2" fill="#4B585B"/><rect x="18" y="12" width="84" height="6" rx="3" fill="#4B585B"/><rect class="ly l1" x="40" y="80" width="40" height="6" rx="1" fill="#7FC4B6"/><rect class="ly l2" x="40" y="74" width="40" height="6" rx="1" fill="#7FC4B6"/><rect class="ly l3" x="40" y="68" width="40" height="6" rx="1" fill="#7FC4B6"/><rect class="ly l4" x="40" y="62" width="40" height="6" rx="1" fill="#7FC4B6"/><rect class="ly l5" x="40" y="56" width="40" height="6" rx="1" fill="#7FC4B6"/><g class="ld-rise"><g class="ld-head"><rect x="46" y="22" width="28" height="12" rx="3" fill="#F2C94C"/><path d="M56 34h8l-4 8z" fill="#E8A317"/></g></g></svg>
   <div class="ld-bar" aria-hidden="true"><i></i></div>
   <p class="ld-txt">Warming up the printer&hellip;</p>
@@ -794,11 +795,11 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
   setTimeout(hide, 9000);
 })();
 </script>
-<a class="skip" href="#home" id="skip">Skip to the prints</a>
+<a class="skip" href="#home" id="skip">Skip to the products</a>
 <div class="wrap">
   <header>
     <div class="lights" id="lights" aria-hidden="true"></div>
-    <a class="brand" href="#start" aria-label="VEXO home"><img src="logo.png" alt="VEXO"></a>
+    <a class="brand" href="#start" aria-label="Pixo home"><img src="logo.png" alt="Pixo"></a>
     <div class="xb" role="img" aria-label="Christmas discount: 15% off"><div class="xb-in"><div class="xb-f"><small>CHRISTMAS</small><b>15%</b><i>OFF</i></div><div class="xb-f bk"><small>CHRISTMAS</small><b>15%</b><i>OFF</i></div></div></div>
     <button class="langbtn" type="button" id="langbtn" aria-label="Cambiar a español">ES</button>
     <a class="setgear" href="#settings" id="setgear" aria-label="Settings"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="6.6"/><circle cx="12" cy="12" r="2.6"/><path d="M12 2.6V5.4" transform="rotate(0 12 12)"/><path d="M12 2.6V5.4" transform="rotate(45 12 12)"/><path d="M12 2.6V5.4" transform="rotate(90 12 12)"/><path d="M12 2.6V5.4" transform="rotate(135 12 12)"/><path d="M12 2.6V5.4" transform="rotate(180 12 12)"/><path d="M12 2.6V5.4" transform="rotate(225 12 12)"/><path d="M12 2.6V5.4" transform="rotate(270 12 12)"/><path d="M12 2.6V5.4" transform="rotate(315 12 12)"/></g></svg></a>
@@ -851,13 +852,13 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
     <section class="hero">
       <h1>Custom 3D prints</h1>
       <p class="motto">From digital to physical</p>
-      <p class="lead">Pick a print, or ask for your own.</p>
+      <p class="lead">Pick a product, or ask for your own.</p>
       <p class="lead hours">Open from 9AM to 8PM</p>
       <p class="greet" id="greet" hidden></p>
-      <a class="btn explore" id="explore" href="#home">Explore prints &rarr;</a>
+      <a class="btn explore" id="explore" href="#home">Explore products &rarr;</a>
       <a class="btn ghost xmas-btn" href="#christmas">&#127876; Christmas decor</a>
       <ol class="steps" aria-label="How it works">
-        <li><i>1</i><b>Pick a print</b><span>Made to order or ready in stock.</span></li>
+        <li><i>1</i><b>Pick a product</b><span>Made to order or ready in stock.</span></li>
         <li><i>2</i><b>Choose your colour</b><span>Make it yours, then add it to the cart.</span></li>
         <li><i>3</i><b>Pay by card</b><span>Quick and safe, delivery is 8 € per order.</span></li>
       </ol>
@@ -888,7 +889,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
       </div>
       <div class="swatches" id="pr-sw" role="radiogroup" aria-label="Preview colour for the printer"></div>
       <p class="sw-name" id="pr-swname">Pick a colour to preview</p>
-      <a class="btn" href="#custom-print">Custom print</a>
+      <a class="btn" href="#custom-print">Custom product products</a>
       <div class="xmas" aria-hidden="true">
         <svg viewBox="0 0 300 210" width="300" height="210" id="xmas-svg">
           <defs>
@@ -949,25 +950,26 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
   <main id="view-home">
     <a class="back" href="#start">&larr; Home</a>
 
-    <div class="stats" id="stats" aria-label="Shop numbers"><div class="stat"><b id="st-prints-n">0</b><span>Prints in the shop</span></div><div class="stat"><b>3</b><span>Workshops in M&aacute;laga</span></div></div>
+    <div class="stats" id="stats" aria-label="Shop numbers"><div class="stat"><b id="st-prints-n">0</b><span>Products in the shop</span></div><div class="stat"><b>3</b><span>Workshops in M&aacute;laga</span></div></div>
     <section style="margin-top:40px" aria-labelledby="shop-h">
-      <div class="sechead"><h2 id="shop-h">Prints</h2><button class="btn ghost surprise-btn" type="button" id="spin-open"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="8.5" r="1.7" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.7" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.7" fill="currentColor"/></svg>Surprise me</button></div>
+      <div class="sechead"><h2 id="shop-h">Products</h2><button class="btn ghost surprise-btn" type="button" id="spin-open"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="8.5" r="1.7" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.7" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.7" fill="currentColor"/></svg>Surprise me</button></div>
       <p class="shop-intro" id="shop-intro"></p>
+      <p class="shop-note">(all products are 3D printed)</p>
       <p><a class="btn ghost xmas-btn" href="#christmas">&#127876; Christmas decor</a></p>
       <div class="hv" id="findwrap">
-        <input class="find" id="find" type="search" placeholder="Search prints" aria-label="Search prints" autocomplete="off">
+        <input class="find" id="find" type="search" placeholder="Search products" aria-label="Search products" autocomplete="off">
       </div>
-      <p class="none" id="find-none" hidden>No prints match that. Try another word, or ask for a custom print.</p>
+      <p class="none" id="find-none" hidden>No products match that. Try another word, or ask for a custom print.</p>
       <div class="pfilters" id="pfilters" role="group" aria-label="Filter and sort">
         <button type="button" class="fchip" data-f="under" aria-pressed="false">Under 3 €</button>
         <button type="button" class="fchip" data-f="order" aria-pressed="false">Made to order</button>
-        <label class="fsort">Sort <select id="fsort" aria-label="Sort prints"><option value="">Price: high to low</option><option value="low">Price: low to high</option><option value="az">A to Z</option></select></label>
+        <label class="fsort">Sort <select id="fsort" aria-label="Sort products"><option value="">Price: high to low</option><option value="low">Price: low to high</option><option value="az">A to Z</option></select></label>
       </div>
       <a class="potw" id="potw" href="#home" hidden></a>
       <div class="grid" id="grid">
         <div class="card empty" aria-hidden="true">
           <div class="img">+</div>
-          <div class="body"><span class="name">Next print</span><span class="meta">Coming soon</span></div>
+          <div class="body"><span class="name">Next product</span><span class="meta">Coming soon</span></div>
         </div>
       </div>
     </section>
@@ -1022,7 +1024,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
 
   <!-- CHECKOUT -->
   <main id="view-checkout" hidden>
-    <a class="back" href="#home">&larr; Back to prints</a>
+    <a class="back" href="#home">&larr; Back to products</a>
     <section class="page one" id="co-page">
       <div>
         <h2 style="margin-bottom:44px">Checkout</h2>
@@ -1034,7 +1036,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
             <div class="h2-fl"><div class="h2-tilt" id="h2-tilt"><img id="h2-img" src="" alt=""><span class="h2-gloss" aria-hidden="true"></span><span class="h2-sweep" id="h2-sweep" aria-hidden="true"></span></div></div>
             <div class="h2-loupe" id="h2-loupe" aria-hidden="true"></div>
           </div>
-          <p class="h2-hint" id="h2-hint">Tap the print to see every picture</p>
+          <p class="h2-hint" id="h2-hint">Tap the product to see every picture</p>
           <div class="h2-thumbs" id="h2-thumbs" role="group" aria-label="Pictures"></div>
           <div class="h2-buy">
             <div class="h2-sizes" id="h2-sizes" role="group" aria-label="Size" hidden></div>
@@ -1044,7 +1046,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
               <button class="btn ghost" type="button" id="h2-buy">Buy now</button>
               <button class="btn ghost" type="button" id="h2-share">Share</button>
               <a class="btn ghost tt" id="h2-tt" href="https://www.tiktok.com/@vexoprints" target="_blank" rel="noopener">Watch on TikTok</a>
-              <button class="h2-heart" type="button" id="h2-heart" aria-pressed="false" aria-label="Save this print"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.7 5 6 5c2.1 0 3.4 1.2 4 2.2C10.6 6.2 11.9 5 14 5c3.3 0 5.1 3.4 3.6 6.8C19.5 16.4 12 21 12 21z" transform="translate(1 0)"/></svg></button>
+              <button class="h2-heart" type="button" id="h2-heart" aria-pressed="false" aria-label="Save this product"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.7 5 6 5c2.1 0 3.4 1.2 4 2.2C10.6 6.2 11.9 5 14 5c3.3 0 5.1 3.4 3.6 6.8C19.5 16.4 12 21 12 21z" transform="translate(1 0)"/></svg></button>
             </div>
             <p class="h2-saved" id="h2-saved" role="status"></p>
           </div>
@@ -1253,6 +1255,9 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
               <label class="chip"><input type="radio" name="co-body" value="Black"><span class="dot" style="background:#111111"></span>Black</label>
               <label class="chip"><input type="radio" name="co-body" value="Rainbow"><span class="dot" style="background:linear-gradient(135deg,#E5393B,#F28C28,#F2D13A,#3FAE5A,#3A6FD8,#7B4FA3)"></span>Rainbow</label>
           </fieldset>
+          <label for="co-orn" id="co-orn-wrap" hidden>Name on the ornament
+            <input id="co-orn" autocomplete="off" type="text" maxlength="20" placeholder="For example: Lucia">
+          </label>
           <div class="buyrow" id="co-acts">
             <button class="btn" type="button" id="co-addcart">Add to cart</button>
             <button class="btn ghost" type="button" id="co-buy">Buy now</button>
@@ -1307,11 +1312,11 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
 
   <!-- CART -->
   <main id="view-cart" hidden>
-    <a class="back" href="#home">&larr; Back to prints</a>
+    <a class="back" href="#home">&larr; Back to products</a>
     <section class="page one" id="ca-page">
       <div>
         <h2 style="margin-bottom:12px">Your cart</h2>
-        <p class="lead" id="ca-empty">Your cart is empty. Add a print and it will show up here.</p>
+        <p class="lead" id="ca-empty">Your cart is empty. Add a product and it will show up here.</p>
         <ul class="cart-list" id="ca-list"></ul>
         <p class="cart-total" id="ca-total" hidden></p>
         <div class="wcard-host" id="ca-wc"></div>
@@ -1361,10 +1366,10 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
 
   <!-- CUSTOM PRINT -->
   <main id="view-custom" hidden>
-    <a class="back" href="#home">&larr; Back to prints</a>
+    <a class="back" href="#home">&larr; Back to products</a>
     <section class="page">
       <div>
-        <h2 style="margin-bottom:6px">Custom print</h2>
+        <h2 style="margin-bottom:6px">Custom product products</h2>
         <p class="lead" style="margin-bottom:18px">Tell us what you need. The largest size is 22 x 22 x 22 cm.</p>
         <form id="cuForm" autocomplete="off">
           <label for="cu-yourname">Your name
@@ -1449,35 +1454,35 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
   </main>
 
 <main id="view-settings" hidden>
-  <a class="back" href="#home">&larr; Back to prints</a>
+  <a class="back" href="#home">&larr; Back to products</a>
   <section class="page one">
     <div>
       <h2 style="margin-bottom:6px">Settings</h2>
-      <p class="lead">Switch things on or off. Your logo, dark mode, the prints, Add to cart and Buy now always stay.</p>
+      <p class="lead">Switch things on or off. Your logo, dark mode, the products, Add to cart and Buy now always stay.</p>
     </div>
     <div class="more-row" style="margin:0">
       <button class="btn" type="button" id="set-strip">Strip it all</button>
       <button class="btn ghost" type="button" id="set-all">Bring it all back</button>
     </div>
     <div class="setlist" id="setlist">
-        <label class="setrow"><span class="st"><b>Welcome page</b><small>The start page with the printer, the tree and the Explore button. Off: the site opens straight on the prints.</small></span><input type="checkbox" role="switch" data-set="welcome"><span class="sw" aria-hidden="true"></span></label>
+        <label class="setrow"><span class="st"><b>Welcome page</b><small>The start page with the printer, the tree and the Explore button. Off: the site opens straight on the products.</small></span><input type="checkbox" role="switch" data-set="welcome"><span class="sw" aria-hidden="true"></span></label>
         <label class="setrow"><span class="st"><b>String lights</b><small>The twinkling lights over the logo.</small></span><input type="checkbox" role="switch" data-set="lights"><span class="sw" aria-hidden="true"></span></label>
         <label class="setrow"><span class="st"><b>Christmas ribbon</b><small>The moving red banner with the countdown.</small></span><input type="checkbox" role="switch" data-set="ribbon"><span class="sw" aria-hidden="true"></span></label>
         <label class="setrow"><span class="st"><b>Christmas discount badge</b><small>The spinning 15% badge on the logo.</small></span><input type="checkbox" role="switch" data-set="badge"><span class="sw" aria-hidden="true"></span></label>
-        <label class="setrow"><span class="st"><b>Snowflake badges</b><small>The little snowflakes on the prints. The 15% off prices stay.</small></span><input type="checkbox" role="switch" data-set="flakes"><span class="sw" aria-hidden="true"></span></label>
+        <label class="setrow"><span class="st"><b>Snowflake badges</b><small>The little snowflakes on the products. The 15% off prices stay.</small></span><input type="checkbox" role="switch" data-set="flakes"><span class="sw" aria-hidden="true"></span></label>
         <label class="setrow"><span class="st"><b>Santas</b><small>The peeking Santas and the fishing Santa.</small></span><input type="checkbox" role="switch" data-set="santas"><span class="sw" aria-hidden="true"></span></label>
         <label class="setrow"><span class="st"><b>Winter village</b><small>The snowy village at the bottom of the page.</small></span><input type="checkbox" role="switch" data-set="village"><span class="sw" aria-hidden="true"></span></label>
         <label class="setrow"><span class="st"><b>Flying sleigh</b><small>Santa and his reindeer flying around the page.</small></span><input type="checkbox" role="switch" data-set="sleigh"><span class="sw" aria-hidden="true"></span></label>
         <label class="setrow"><span class="st"><b>Falling snow</b><small>The snow over the page.</small></span><input type="checkbox" role="switch" data-set="snow"><span class="sw" aria-hidden="true"></span></label>
         <label class="setrow"><span class="st"><b>Larger text</b><small>Makes the text bigger and easier to read. Off by default.</small></span><input type="checkbox" role="switch" data-set="big"><span class="sw" aria-hidden="true"></span></label>
-        <label class="setrow"><span class="st"><b>Sounds</b><small>A soft chime when you add to cart or heart a print. Off by default.</small></span><input type="checkbox" role="switch" data-set="sound"><span class="sw" aria-hidden="true"></span></label>
-        <label class="setrow"><span class="st"><b>Print showcase</b><small>The big floating print with pictures, size, heart and buttons at the top of checkout.</small></span><input type="checkbox" role="switch" data-set="hero"><span class="sw" aria-hidden="true"></span></label>
+        <label class="setrow"><span class="st"><b>Sounds</b><small>A soft chime when you add to cart or heart a product. Off by default.</small></span><input type="checkbox" role="switch" data-set="sound"><span class="sw" aria-hidden="true"></span></label>
+        <label class="setrow"><span class="st"><b>Product showcase</b><small>The big floating product with pictures, size, heart and buttons at the top of checkout.</small></span><input type="checkbox" role="switch" data-set="hero"><span class="sw" aria-hidden="true"></span></label>
         <label class="setrow"><span class="st"><b>Water card</b><small>The decorative liquid-glass card on checkout and cart.</small></span><input type="checkbox" role="switch" data-set="watercard"><span class="sw" aria-hidden="true"></span></label>
         <label class="setrow"><span class="st"><b>Sparkles</b><small>The snowflake trail and the burst when you add to cart.</small></span><input type="checkbox" role="switch" data-set="sparkle"><span class="sw" aria-hidden="true"></span></label>
-        <label class="setrow"><span class="st"><b>Card and logo effects</b><small>Hover lift, picture zoom, button shine, logo glint and the fade-in of the prints.</small></span><input type="checkbox" role="switch" data-set="fx"><span class="sw" aria-hidden="true"></span></label>
+        <label class="setrow"><span class="st"><b>Card and logo effects</b><small>Hover lift, picture zoom, button shine, logo glint and the fade-in of the products.</small></span><input type="checkbox" role="switch" data-set="fx"><span class="sw" aria-hidden="true"></span></label>
         <label class="setrow"><span class="st"><b>Moving background</b><small>The slow dark background slide.</small></span><input type="checkbox" role="switch" data-set="bg"><span class="sw" aria-hidden="true"></span></label>
         <label class="setrow"><span class="st"><b>Search and Surprise me</b><small>The search box and the Surprise me button.</small></span><input type="checkbox" role="switch" data-set="tools"><span class="sw" aria-hidden="true"></span></label>
-        <label class="setrow"><span class="st"><b>Extras on the prints page</b><small>The reviews and ideas buttons, the tower and the secret.</small></span><input type="checkbox" role="switch" data-set="extras"><span class="sw" aria-hidden="true"></span></label>
+        <label class="setrow"><span class="st"><b>Extras on the products page</b><small>The reviews and ideas buttons, the tower and the secret.</small></span><input type="checkbox" role="switch" data-set="extras"><span class="sw" aria-hidden="true"></span></label>
         <label class="setrow"><span class="st"><b>About us</b><small>The About us box at the bottom.</small></span><input type="checkbox" role="switch" data-set="about"><span class="sw" aria-hidden="true"></span></label>
         <label class="setrow"><span class="st"><b>Footer</b><small>Contact, social links and the footer line.</small></span><input type="checkbox" role="switch" data-set="footer"><span class="sw" aria-hidden="true"></span></label>
         <label class="setrow"><span class="st"><b>Back to top button</b><small>The snowflake button that scrolls you up.</small></span><input type="checkbox" role="switch" data-set="totop"><span class="sw" aria-hidden="true"></span></label>
@@ -1487,26 +1492,26 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
 </main>
 
 <main id="view-hearts" hidden>
-  <a class="back" href="#home">&larr; Back to prints</a>
+  <a class="back" href="#home">&larr; Back to products</a>
   <section class="page one"><div><h2 style="margin-bottom:6px">My hearts</h2><p class="lead" id="hearts-lead"></p></div><div class="mcards" id="hearts-list"></div></section>
 </main>
 <main id="view-compare" hidden>
-  <a class="back" href="#home">&larr; Back to prints</a>
-  <section class="page one"><div><h2 style="margin-bottom:6px">Compare</h2><p class="lead">Pick two prints to see them side by side.</p></div>
-    <div class="cmp-pick"><select id="cmp-a" aria-label="First print"></select><select id="cmp-b" aria-label="Second print"></select></div>
+  <a class="back" href="#home">&larr; Back to products</a>
+  <section class="page one"><div><h2 style="margin-bottom:6px">Compare</h2><p class="lead">Pick two products to see them side by side.</p></div>
+    <div class="cmp-pick"><select id="cmp-a" aria-label="First product"></select><select id="cmp-b" aria-label="Second product"></select></div>
     <div class="cmp" id="cmp-out"></div></section>
 </main>
 <main id="view-gifts" hidden>
-  <a class="back" href="#home">&larr; Back to prints</a>
-  <section class="page one"><div><h2 style="margin-bottom:6px">Gift ideas</h2><p class="lead">Prints grouped by who they could be for.</p></div><div id="gifts-out"></div></section>
+  <a class="back" href="#home">&larr; Back to products</a>
+  <section class="page one"><div><h2 style="margin-bottom:6px">Gift ideas</h2><p class="lead">Products grouped by who they could be for.</p></div><div id="gifts-out"></div></section>
 </main>
 <main id="view-orders" hidden>
-  <a class="back" href="#home">&larr; Back to prints</a>
+  <a class="back" href="#home">&larr; Back to products</a>
   <section class="page one"><div><h2 style="margin-bottom:6px">My orders</h2><p class="lead">The order messages you prepared on this device. Nothing is stored anywhere else.</p></div><ul class="olist" id="orders-list"></ul><div class="more-row" style="margin:0"><button class="btn ghost" type="button" id="orders-clear">Clear history</button></div></section>
 </main>
 
 <main id="view-reviews" hidden>
-  <a class="back" href="#home">&larr; Back to prints</a>
+  <a class="back" href="#home">&larr; Back to products</a>
   <section class="page one">
     <div>
       <h2 style="margin-bottom:6px">Reviews</h2>
@@ -1528,7 +1533,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
         </div>
       </fieldset>
       <label for="rv-text">Your review
-        <textarea id="rv-text" rows="4" maxlength="400" autocomplete="off" placeholder="What did you think of your print?"></textarea>
+        <textarea id="rv-text" rows="4" maxlength="400" autocomplete="off" placeholder="What did you think of your product?"></textarea>
       </label>
       <p class="count" id="rv-count">0/400</p>
       <p class="err" id="rv-err"></p>
@@ -1545,7 +1550,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
 </main>
 
 <main id="view-xmas" hidden>
-  <a class="back" href="#home">&larr; Back to prints</a>
+  <a class="back" href="#home">&larr; Back to products</a>
   <section>
     <h2 style="margin-bottom:6px">&#127876; Christmas decor</h2>
     <p class="lead">Ten festive pieces on their way to the shop. Check back soon.</p>
@@ -1553,11 +1558,11 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
   </section>
 </main>
 <main id="view-ideas" hidden>
-  <a class="back" href="#home">&larr; Back to prints</a>
+  <a class="back" href="#home">&larr; Back to products</a>
   <section class="page one">
     <div>
       <h2 style="margin-bottom:6px">What should we add?</h2>
-      <p class="lead">Tell us a print, a colour or anything else you would like to see.</p>
+      <p class="lead">Tell us a product, a colour or anything else you would like to see.</p>
     </div>
     <form id="idForm" autocomplete="off" novalidate>
       <label for="id-name">Your name <small>(optional)</small>
@@ -1603,12 +1608,12 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
 
   <section class="about" id="about" aria-labelledby="about-h">
     <h2 id="about-h">About us</h2>
-    <p class="about-lead">VEXO was founded in M&aacute;laga, Spain, and is run by two young entrepreneurs who love turning digital designs into real things you can hold. We make custom 3D prints, and we work in two ways. Some pieces are made to order, so you can ask for something that is just yours and we print it for you. Other pieces are ready-made and waiting in stock, so you can pick one and get it right away. Our prints are for everyone, all ages and all genders, from fun fidgets and little gadgets to stands and figures. We add new pieces all the time, and you can follow every new print and see how it is made on TikTok, Instagram, Facebook and YouTube. Thank you for being here, and if you have an idea, we would love to bring it to life.</p>
+    <p class="about-lead">Pixo was founded in M&aacute;laga, Spain, and is run by two young entrepreneurs who love turning digital designs into real things you can hold. We make custom 3D prints, and we work in two ways. Some pieces are made to order, so you can ask for something that is just yours and we print it for you. Other pieces are ready-made and waiting in stock, so you can pick one and get it right away. Our products are for everyone, all ages and all genders, from fun fidgets and little gadgets to stands and figures. We add new pieces all the time, and you can follow every new product and see how it is made on TikTok, Instagram, Facebook and YouTube. Thank you for being here, and if you have an idea, we would love to bring it to life.</p>
     <div class="about-parts">
-      <div class="ap"><h3>&#128205; Where we are</h3><p>VEXO was founded in M&aacute;laga, Spain, by two young entrepreneurs.</p></div>
+      <div class="ap"><h3>&#128205; Where we are</h3><p>Pixo was founded in M&aacute;laga, Spain, by two young entrepreneurs.</p></div>
       <div class="ap"><h3>&#128424; What we make</h3><p>Custom 3D prints for all ages and all genders: fidgets, gadgets, stands, figures and new pieces as we make them.</p></div>
-      <div class="ap"><h3>&#127873; Two ways to get a print</h3><p>Made to order, designed around what you ask for, or ready-made in stock and ready to go.</p></div>
-      <div class="ap"><h3>&#10024; From digital to physical</h3><p>Every VEXO piece starts as a digital design and ends up as something real you can hold.</p></div>
+      <div class="ap"><h3>&#127873; Two ways to get a product</h3><p>Made to order, designed around what you ask for, or ready-made in stock and ready to go.</p></div>
+      <div class="ap"><h3>&#10024; From digital to physical</h3><p>Every Pixo piece starts as a digital design and ends up as something real you can hold.</p></div>
       <div class="ap"><h3>&#127876; New pieces</h3><p>We keep adding new pieces, and you can watch them come to life on TikTok, our main place, and on our other pages.</p></div>
       <div class="ap"><h3>&#128172; Say hello</h3><p>Write to <a class="addr" href="mailto:vexo.prints3@gmail.com">vexo.prints3@gmail.com</a> or find us on TikTok, Instagram, Facebook and YouTube.</p></div>
     </div>
@@ -1616,7 +1621,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
   </section>
 
   <footer>
-    <span>VEXO. From digital to physical.</span>
+    <span>Pixo. From digital to physical.</span>
     <span>Contact: <a class="addr" href="mailto:vexo.prints3@gmail.com">vexo.prints3@gmail.com</a> <button class="mini" type="button" data-copy="vexo.prints3@gmail.com">Copy</button></span>
     <span><button class="mini" type="button" id="motion-btn" aria-pressed="false">Pause festive motion</button></span>
     <span class="social">
@@ -1627,7 +1632,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
 
 <button class="totop" type="button" id="totop" aria-label="Back to top">&#10052;</button>
 <script>
-/* Light spotlight that follows the mouse over print cards */
+/* Light spotlight that follows the mouse over product cards */
 (function () { document.addEventListener('pointermove', function (e) { var c = e.target.closest && e.target.closest('.card .img'); if (!c) { return; } var r = c.getBoundingClientRect(); c.style.setProperty('--gx', ((e.clientX - r.left) / r.width * 100) + '%'); c.style.setProperty('--gy', ((e.clientY - r.top) / r.height * 100) + '%'); }, { passive: true }); })();
 </script>
 </div>
@@ -1635,13 +1640,13 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
 <div class="overlay" id="thanks" role="dialog" aria-modal="true" aria-labelledby="th-h" hidden>
   <div class="dialog spin-dialog">
     <h3 id="th-h">Thank you!</h3>
-    <p id="th-p">Your message is ready. Send it from your email app and we will see it. Thank you for choosing VEXO.</p>
+    <p id="th-p">Your message is ready. Send it from your email app and we will see it. Thank you for choosing Pixo.</p>
     <div class="spin-row"><a class="btn" href="https://www.tiktok.com/@vexoprints" target="_blank" rel="noopener">Follow us on TikTok</a><button class="btn ghost" type="button" id="th-close">Close</button></div>
   </div>
 </div>
 <div class="overlay" id="surprise" role="dialog" aria-modal="true" aria-labelledby="sp-h" hidden>
   <div class="dialog spin-dialog">
-    <h3 id="sp-h">Your surprise print</h3>
+    <h3 id="sp-h">Your surprise product</h3>
     <img id="sp-img" src="" alt="" width="220" height="220">
     <b id="sp-name" class="sp-name">&nbsp;</b>
     <span id="sp-price" class="sp-price">&nbsp;</span>
@@ -1681,7 +1686,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
   var EMAIL = 'vexo.prints3@gmail.com';
   var MAX = 22;
   var GUBBY_IMG = 'gubby.png';
-  /* Stripe Payment Links: print id -> link made in the Stripe Dashboard. A print with no link shows no Pay by card button. */
+  /* Stripe Payment Links: product id -> link made in the Stripe Dashboard. A product with no link shows no Pay by card button. */
   var PAYLINKS = {
     'star-piece': 'https://buy.stripe.com/5kQ3co3lW081bPI2ap9IQ05',
     'collapsible-katana': 'https://buy.stripe.com/9B65kw09K6wp5rk02h9IQ04',
@@ -1728,7 +1733,8 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
     'lego-speed-champions-wall-mount': { nosale: true, name: 'LEGO speed champions wall mount', price: '50¢', value: 0.5, note: '', made: false, img: 'wallmount.png', images: ['wallmount.png', 'wallmount2.png'], alts: ['Small black wall mount with a screw hole and a studded plate on the right', 'LEGO race car displayed on the wall mount'], alt: 'Small black wall mount with a screw hole and a studded plate on the right' },
     'tomato-twist-fidget': { name: 'Tomato twist fidget', price: '4.50 €', value: 4.5, note: '', made: false, img: 'tomato.png', alt: 'Red tomato-shaped 3D print next to a green twisted stem piece', parts: [['tomato', 'Tomato'], ['stem', 'Stem']] },
     'grabber-fidget': { name: 'Grabber fidget', price: '4.50 €', value: 4.5, note: '', made: false, img: 'grabber.png', alt: 'Black 3D printed grabber fidget with two hexagon handles', neon: true },
-    'lego-speed-champions-stand-print': { name: 'LEGO speed champions stand print', price: '4 €', value: 4, note: '', made: false, img: 'stand.png', alt: 'Black stand with a small studded brick plate on the front' }
+    'lego-speed-champions-stand-print': { name: 'LEGO speed champions stand print', price: '4 €', value: 4, note: '', made: false, img: 'stand.png', alt: 'Black stand with a small studded brick plate on the front' },
+    'name-ornament': { name: 'Name ornament', price: '4 €', value: 4, note: '', made: true, engrave: true, img: 'ornament.png', alt: 'Blue round forest Christmas tree ornament with a bell, pine branches and little trees, next to a paw ornament', sizes: { large: { label: 'Forest', price: '4 €', value: 4, img: 'ornament.png', alt: 'Blue round forest Christmas tree ornament with a bell, pine branches and little trees' }, small: { label: 'Paw', price: '4 €', value: 4, img: 'ornament.png', alt: 'Blue paw-shaped Christmas tree ornament with a small tree and star' } } }
   };
   /* Christmas sale: everything is 15% off (vault items keep their secret prices) */
   (function () {
@@ -1814,8 +1820,8 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
     dots.setAttribute('aria-label', 'Image 1 of ' + slides.length);
     wrap.appendChild(dots);
   }
-  /* Home grid: prints on sale first, then everything sorted from most to least expensive */
-  /* The print of the day changes every day, the same for everyone */
+  /* Home grid: products on sale first, then everything sorted from most to least expensive */
+  /* The product of the day changes every day, the same for everyone */
   function pickOfDay() {
     var ids = Object.keys(PRODUCTS).filter(function (id) { return !PRODUCTS[id].secret; }).sort();
     var d = new Date();
@@ -1925,7 +1931,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
     });
     applyFind();
   }
-  /* Sale timers: when a sale ends, the print goes back to its full price */
+  /* Sale timers: when a sale ends, the product goes back to its full price */
   function checkSales() {
     var changed = false;
     Object.keys(PRODUCTS).forEach(function (id) {
@@ -2014,7 +2020,8 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
     var p = eff(PRODUCTS[current]);
     var name = $('co-yourname').value.trim();
     var note = $('co-note').value.trim();
-    var lines = ['Hello VEXO,', '', 'I will pay ' + p.price + ' for the ' + p.name + (function () { var d = []; if (p.made) { d.push('made to order'); } if (p.note) { d.push(p.note); } return d.length ? ' (' + d.join(', ') + ')' : ''; })() + '.', '', 'Name: ' + (name || '[your name]'),].concat(p.parts ? p.parts.map(function (pt) { return pt[1] + ': ' + pick('co-' + pt[0]); }) : ['Colour: ' + pick('co-colour')]);
+    var lines = ['Hello Pixo,', '', 'I will pay ' + p.price + ' for the ' + p.name + (function () { var d = []; if (p.made) { d.push('made to order'); } if (p.note) { d.push(p.note); } return d.length ? ' (' + d.join(', ') + ')' : ''; })() + '.', '', 'Name: ' + (name || '[your name]'),].concat(p.parts ? p.parts.map(function (pt) { return pt[1] + ': ' + pick('co-' + pt[0]); }) : ['Colour: ' + pick('co-colour')]);
+    if (p.engrave && $('co-orn').value.trim()) { lines.push('Name on ornament: ' + $('co-orn').value.trim()); }
     if (note) { lines.push('Note: ' + note); }
     if (tipLine('co-tip')) { lines.push('', tipLine('co-tip')); }
     lines.push('', 'Thank you.');
@@ -2024,23 +2031,24 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
     if (!current) { return; }
     var t = coText();
     $('co-msg').textContent = t;
-    setMail($('co-mail'), 'VEXO order: ' + eff(PRODUCTS[current]).name, t);
-    setMail($('co-addr'), 'VEXO order: ' + eff(PRODUCTS[current]).name, t);
+    setMail($('co-mail'), 'Pixo order: ' + eff(PRODUCTS[current]).name, t);
+    setMail($('co-addr'), 'Pixo order: ' + eff(PRODUCTS[current]).name, t);
     var pbase = payUrl(current, coSize);
     if (pbase) {
       var pp = eff(PRODUCTS[current]);
       var pl = pp.parts ? pp.parts.map(function (pt) { return pt[1] + ': ' + pick('co-' + pt[0]); }) : ['Colour: ' + pick('co-colour')];
+      if (pp.engrave && $('co-orn').value.trim()) { pl.push('Name on ornament: ' + $('co-orn').value.trim()); }
       if ($('co-note').value.trim()) { pl.push('Note: ' + $('co-note').value.trim()); }
       $('co-pay').href = withRef(pbase, current + (pp.sizes || coSize === 'small' ? '' : ''), pl);
     }
   }
-  ['co-yourname', 'co-note', 'co-tip-amt'].forEach(function (id) { $(id).addEventListener('input', coRefresh); });
+  ['co-yourname', 'co-note', 'co-orn', 'co-tip-amt'].forEach(function (id) { $(id).addEventListener('input', coRefresh); });
   $('coForm').addEventListener('submit', function (e) { e.preventDefault(); });
   $('co-copy').addEventListener('click', function () {
     copyText(coText, $('co-msg'), $('co-status'), $('co-copy'), 'Copied. Paste it into an email and send it.');
   });
 
-  /* Custom print */
+  /* Custom product products */
   function sizeState() {
     var ids = ['cu-w', 'cu-d', 'cu-h'];
     var vals = ids.map(function (id) { return $(id).value.trim(); });
@@ -2067,7 +2075,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
     var f = $('cu-file').files && $('cu-file').files[0];
     var any = s.vals.some(function (v) { return v !== ''; });
     var size = any ? s.vals.map(function (v) { return v || 'default'; }).join(' x ') + ' cm' : 'default';
-    var lines = ['Hello VEXO,', '', 'I will pay ' + ($('cu-pay').value.trim() ? $('cu-pay').value.trim() + ' €' : '[amount] €') + ' for a custom print.', '',
+    var lines = ['Hello Pixo,', '', 'I will pay ' + ($('cu-pay').value.trim() ? $('cu-pay').value.trim() + ' €' : '[amount] €') + ' for a custom print.', '',
       'Name: ' + (name || '[your name]'),
       cuColourText(),
       'Size (width x depth x height): ' + size,
@@ -2088,8 +2096,8 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
     $('cu-err').textContent = err;
     var t = cuText(s);
     $('cu-msg').textContent = t;
-    setMail($('cu-mail'), 'VEXO custom print', t);
-    setMail($('cu-addr'), 'VEXO custom print', t);
+    setMail($('cu-mail'), 'Pixo custom print', t);
+    setMail($('cu-addr'), 'Pixo custom print', t);
     var off = !!err;
     $('cu-copy').disabled = off;
     $('cu-mail').setAttribute('aria-disabled', off ? 'true' : 'false');
@@ -2159,7 +2167,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
     if (letters < 2) { return { ok: false, msg: 'Please use at least 2 letters.' }; }
     if (v.split(' ').length > 3) { return { ok: false, msg: 'Please use just your first name, or first name and initial.' }; }
     if (/(\p{L})\1\1/u.test(v)) { return { ok: false, msg: 'That does not look like a name. Please check it.' }; }
-    if (/^(vexo|vexo prints|owner|admin|test|asdf|qwerty|anonymous|nobody|none|name)$/i.test(v)) { return { ok: false, msg: 'Please use your real first name.' }; }
+    if (/^(vexo|vexo products|owner|admin|test|asdf|qwerty|anonymous|nobody|none|name)$/i.test(v)) { return { ok: false, msg: 'Please use your real first name.' }; }
     return { ok: true, msg: '✓ Looks good', name: v };
   }
   function showCheck(el, res, touched) {
@@ -2362,7 +2370,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
     var text = $('id-text').value.trim();
     var nameBad = $('id-name').value.trim() !== '' && !nameRes.ok;
     var err = text && badText(text) ? 'links' : '';
-    var lines = ['Hello VEXO,', '', 'Idea: ' + (text || '[your idea]'), '', 'From: ' + (nameRes.ok ? nameRes.name : '[your name]'), '', 'Thank you.'];
+    var lines = ['Hello Pixo,', '', 'Idea: ' + (text || '[your idea]'), '', 'From: ' + (nameRes.ok ? nameRes.name : '[your name]'), '', 'Thank you.'];
     return { nameRes: nameRes, nameBad: nameBad, text: text, ok: text.length >= 3 && !nameBad, msg: lines.join('\n') };
   }
   function idRefresh() {
@@ -2370,8 +2378,8 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
     showCheck($('id-name-check'), s.nameRes, s.nameBad && $('id-name').value.trim().length >= 2);
     $('id-count').textContent = $('id-text').value.length + '/500';
     $('id-msg').textContent = s.msg;
-    setMail($('id-mail'), 'VEXO idea', s.msg);
-    setMail($('id-addr'), 'VEXO idea', s.msg);
+    setMail($('id-mail'), 'Pixo idea', s.msg);
+    setMail($('id-addr'), 'Pixo idea', s.msg);
     $('id-mail').setAttribute('aria-disabled', s.ok ? 'false' : 'true');
     $('id-copy').disabled = !s.ok;
   }
@@ -2382,7 +2390,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
     copyText(function () { return idState().msg; }, $('id-msg'), $('id-status'), $('id-copy'), 'Copied. Paste it into an email and send it.');
   });
 
-  /* Surprise me: shuffles through the prints, slows down and lands on one */
+  /* Surprise me: shuffles through the products, slows down and lands on one */
   var spinTimer = null;
   function spinIds() { return Object.keys(PRODUCTS).filter(function (id) { return !PRODUCTS[id].secret; }); }
   function showPick(id) {
@@ -2506,7 +2514,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
   });
 
   /* Routing on the hash: #home, #checkout-<product>, #custom-print */
-  /* Details are never kept: leaving an order page (or switching print) wipes everything typed or picked */
+  /* Details are never kept: leaving an order page (or switching product) wipes everything typed or picked */
   var lastKey = null;
   /* Logo tilts in 3D toward your finger or mouse, with a moving shine */
   (function () {
@@ -2557,7 +2565,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
     sync();
   })();
   $('find').addEventListener('input', applyFind);
-  /* Little printer on the home page: prints a vase layer by layer, holds, clears, repeats */
+  /* Little printer on the home page: products a vase layer by layer, holds, clears, repeats */
   (function () {
     var NS = 'http://www.w3.org/2000/svg', N = 12, LH = 6, BED = 124;
     var cols = ['#F080BE', '#A682F0', '#6096FA', '#4CC4AE'];
@@ -2632,7 +2640,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
   var SECRETS = { '4923': 'gubby-figure', '7683': 'rock-pigeon' };
   var secretDigits = [0, 0, 0, 0];
   $('secret-fig').setAttribute('src', GUBBY_IMG);
-  /* Shop numbers: count up when shown. Prints ordered comes from the owner-written stats/orders record and stays hidden until it exists */
+  /* Shop numbers: count up when shown. Products ordered comes from the owner-written stats/orders record and stays hidden until it exists */
   function statCount(el, to) {
     var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (calm || !window.requestAnimationFrame) { el.textContent = to; return; }
@@ -2762,7 +2770,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
     $('co-view').textContent = (p.images && p.images.length > 1) ? 'View pictures' : 'View picture';
     $('co-size').hidden = !p.sizes;
     if (p.sizes) {
-      $('co-size').textContent = coSize === 'small' ? 'Large (' + p.sizes.large.price + ')' : 'Small (' + p.sizes.small.price + ')';
+      $('co-size').textContent = coSize === 'small' ? p.sizes.large.label + ' (' + p.sizes.large.price + ')' : p.sizes.small.label + ' (' + p.sizes.small.price + ')';
       $('co-size').setAttribute('aria-pressed', coSize === 'small' ? 'true' : 'false');
     }
     $('co-single').hidden = !!p.parts;
@@ -2770,6 +2778,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
       $('co-part-' + k).hidden = !(p.parts && p.parts.some(function (pt) { return pt[0] === k; }));
     });
     $('co-neon').hidden = !p.neon;
+    $('co-orn-wrap').hidden = !p.engrave;
     if (!p.neon) { $('co-neon').querySelector('input').checked = false; }
     $('co-img').setAttribute('src', p.img);
     coRefresh();
@@ -2900,7 +2909,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
     var el = document.createElement('div'); el.className = 'wk ' + (kind === 'santa' ? 'l' : 'r'); el.setAttribute('aria-hidden', 'true');
     var svg = kind === 'santa'
       ? '<svg viewBox="0 0 100 84"><rect x="8" y="30" width="84" height="46" fill="#B5533C"/><path d="M8 40H92M8 50H92M8 60H92M8 70H92" stroke="#8F3E2B" stroke-width=".8"/><path d="M0 33L50 5L100 33Z" fill="#2E7D4F"/><path d="M0 33L50 5L100 33" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/><rect x="72" y="8" width="9" height="16" fill="#7A3B2E"/><rect x="70" y="5" width="13" height="5" fill="#FFFFFF"/><circle class="smk" cx="77" cy="3" r="3" fill="#C9D3DA"/><path d="M38 76V58a12 12 0 0 1 24 0V76z" fill="#5A3A22"/><path d="M50 46V76" stroke="#3E2615" stroke-width="1"/><circle cx="56" cy="64" r="1.6" fill="#F2C94C"/><rect class="win" x="14" y="46" width="14" height="14" rx="1.5" fill="#F8D56B" stroke="#7A5A20" stroke-width=".9"/><path d="M21 46V60M14 53H28" stroke="#7A5A20" stroke-width=".9"/><rect class="win" style="animation-delay:-1.4s" x="72" y="46" width="14" height="14" rx="1.5" fill="#F8D56B" stroke="#7A5A20" stroke-width=".9"/><path d="M79 46V60M72 53H86" stroke="#7A5A20" stroke-width=".9"/><path d="M10 76V62" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/><path d="M10 76V62" stroke="#D0312D" stroke-width="3.4" stroke-dasharray="3 3.2" stroke-linecap="round"/></svg><span class="wl">Santa\'s Workshop</span>'
-      : '<svg viewBox="0 0 100 84"><rect x="6" y="26" width="88" height="50" fill="#3B4750"/><rect x="2" y="16" width="96" height="12" rx="2" fill="#2F5F57"/><path d="M2 17H98" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/><rect class="win" x="12" y="36" width="34" height="24" rx="2" fill="#14181A" stroke="#7FC4B6" stroke-width="1.4"/><path d="M19 56V41M39 56V41M19 41H39" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" fill="none"/><rect x="24" y="43" width="10" height="3" rx="1" fill="#E8A317"/><path d="M27 46h4l-2 3z" fill="#E8A317"/><rect x="26" y="52" width="6" height="2" fill="#FFFFFF"/><rect x="24" y="54" width="10" height="2" fill="#FFFFFF"/><rect x="56" y="42" width="30" height="34" rx="3" fill="#E8A317" stroke="#B8860B" stroke-width="1"/><path d="M56 50H86M56 58H86M56 66H86" stroke="#B8860B" stroke-width="1"/><circle cx="71" cy="8" r="0" fill="none"/><path d="M62 8h16" stroke="#7FC4B6" stroke-width="3" stroke-linecap="round" class="win"/></svg><span class="wl">VEXO\'s Workshop</span>';
+      : '<svg viewBox="0 0 100 84"><rect x="6" y="26" width="88" height="50" fill="#3B4750"/><rect x="2" y="16" width="96" height="12" rx="2" fill="#2F5F57"/><path d="M2 17H98" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/><rect class="win" x="12" y="36" width="34" height="24" rx="2" fill="#14181A" stroke="#7FC4B6" stroke-width="1.4"/><path d="M19 56V41M39 56V41M19 41H39" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" fill="none"/><rect x="24" y="43" width="10" height="3" rx="1" fill="#E8A317"/><path d="M27 46h4l-2 3z" fill="#E8A317"/><rect x="26" y="52" width="6" height="2" fill="#FFFFFF"/><rect x="24" y="54" width="10" height="2" fill="#FFFFFF"/><rect x="56" y="42" width="30" height="34" rx="3" fill="#E8A317" stroke="#B8860B" stroke-width="1"/><path d="M56 50H86M56 58H86M56 66H86" stroke="#B8860B" stroke-width="1"/><circle cx="71" cy="8" r="0" fill="none"/><path d="M62 8h16" stroke="#7FC4B6" stroke-width="3" stroke-linecap="round" class="win"/></svg><span class="wl">Pixo\'s Workshop</span>';
     el.innerHTML = svg;
     return el;
   }
@@ -2952,7 +2961,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
     var vw = v.querySelector('.vwalk');
   })();
 
-  /* Santas who roam the page: they walk along the gaps between blocks, including between the print rows */
+  /* Santas who roam the page: they walk along the gaps between blocks, including between the product rows */
   var ROAM_KINDS = ['shop', 'sweep', 'read', 'water', 'bake', 'write', 'shovel', 'wrap'];
   function layoutLanes() {
     var roam = $('roam'); if (!roam) { return; }
@@ -3158,7 +3167,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
   (function () {
     var now = new Date(), xm = new Date(now.getFullYear(), 11, 25), days = Math.ceil((xm - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
     var left = days > 1 ? days + ' days until Christmas' : (days === 1 ? '1 day until Christmas' : (days === 0 ? 'Merry Christmas!' : ''));
-    var msg = '❄ Christmas sale: 15% off (not the 50¢ prints) ❄' + (left ? '  🎄 ' + left + ' 🎄' : '');
+    var msg = '❄ Christmas sale: 15% off (not the 50¢ products) ❄' + (left ? '  🎄 ' + left + ' 🎄' : '');
     var t = $('rb-track'), k, sp;
     for (k = 0; k < 8; k++) { sp = document.createElement('span'); sp.textContent = msg; t.appendChild(sp); }
     $('rb-sr').textContent = msg.replace(/[❄🎄]/g, '').trim();
@@ -3175,7 +3184,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
     });
   })();
 
-  /* Settings: every extra can be switched off; the logo, dark mode, prints, cart and Buy now always stay */
+  /* Settings: every extra can be switched off; the logo, dark mode, products, cart and Buy now always stay */
   var SET = {}, SETKEYS = [];
   (function () {
     var rows = document.querySelectorAll('#setlist input[data-set]'), i, saved = {};
@@ -3192,7 +3201,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
       var k = e.target.getAttribute && e.target.getAttribute('data-set'); if (!k) { return; }
       SET[k] = e.target.checked; window.applySettings(true); $('set-msg').textContent = '';
     });
-    $('set-strip').addEventListener('click', function () { SETKEYS.forEach(function (k) { SET[k] = false; }); window.applySettings(true); $('set-msg').textContent = 'Everything is switched off. Only the logo, dark mode and the prints are left.'; });
+    $('set-strip').addEventListener('click', function () { SETKEYS.forEach(function (k) { SET[k] = false; }); window.applySettings(true); $('set-msg').textContent = 'Everything is switched off. Only the logo, dark mode and the products are left.'; });
     $('set-all').addEventListener('click', function () { SETKEYS.forEach(function (k) { SET[k] = OFFDEF.indexOf(k) < 0; }); window.applySettings(true); $('set-msg').textContent = 'Everything is back on.'; });
     window.applySettings(false);
   })();
@@ -3204,7 +3213,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
     function build(host) {
       var el = document.createElement('div'); el.className = 'wcard'; el.setAttribute('aria-hidden', 'true');
       var bubs = '', k; for (k = 0; k < 6; k++) { bubs += '<i class="bub" style="left:' + (12 + k * 15) + '%;animation-delay:-' + (k * 0.9).toFixed(1) + 's;animation-duration:' + (4 + k * 0.6).toFixed(1) + 's"></i>'; }
-      el.innerHTML = '<div class="wt"><div class="wbody b"></div><div class="wv b">' + wave.replace('%s', 'rgba(160,232,255,.5)') + '</div><div class="wbody"></div><div class="wv">' + wave.replace('%s', 'rgba(122,214,255,.75)') + '</div>' + bubs + '</div><div class="sh"></div><div class="wc-in"><div class="wc-top"><span>VEXO</span><small>YOUR ORDER</small></div><div><div class="wc-tot" data-t>&nbsp;</div><div class="wc-sub" data-s></div></div></div>';
+      el.innerHTML = '<div class="wt"><div class="wbody b"></div><div class="wv b">' + wave.replace('%s', 'rgba(160,232,255,.5)') + '</div><div class="wbody"></div><div class="wv">' + wave.replace('%s', 'rgba(122,214,255,.75)') + '</div>' + bubs + '</div><div class="sh"></div><div class="wc-in"><div class="wc-top"><span>Pixo</span><small>YOUR ORDER</small></div><div><div class="wc-tot" data-t>&nbsp;</div><div class="wc-sub" data-s></div></div></div>';
       host.appendChild(el);
       var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (!calm) {
@@ -3224,7 +3233,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
     };
   })();
 
-  /* Print showcase on checkout (the print floats, tilts, swaps pictures, re-prices by size, can be hearted) */
+  /* Product showcase on checkout (the product floats, tilts, swaps pictures, re-prices by size, can be hearted) */
   var heroRender = function () {};
   (function () {
     var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -3278,7 +3287,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
       var sz = $('h2-sizes'); sz.textContent = ''; sz.hidden = !p.sizes;
       if (p.sizes) {
         ['small', 'large'].forEach(function (k) {
-          var b = document.createElement('button'); b.type = 'button'; b.textContent = k === 'small' ? 'Small' : 'Large';
+          var b = document.createElement('button'); b.type = 'button'; b.textContent = p.sizes[k].label;
           b.setAttribute('aria-pressed', coSize === k ? 'true' : 'false');
           b.addEventListener('click', function () { if (coSize !== k) { $('co-size').click(); } });
           sz.appendChild(b);
@@ -3347,7 +3356,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
 
   /* Spanish version + share */
   (function () {
-    var X = {"D": {"My hearts": "Mis favoritos", "Compare": "Comparar", "Gift ideas": "Ideas de regalo", "My orders": "Mis pedidos", "Under 3 €": "Menos de 3 €", "Sort": "Ordenar", "Price: high to low": "Precio: de mayor a menor", "Price: low to high": "Precio: de menor a mayor", "A to Z": "De la A a la Z", "Filter and sort": "Filtrar y ordenar", "Sort prints": "Ordenar piezas", "Print of the week": "Pieza de la semana", "The prints you hearted on this device.": "Las piezas que marcaste con corazón en este dispositivo.", "You have not hearted any print yet. Tap the heart on a print's page to save it here.": "Aún no has marcado ninguna pieza. Toca el corazón en la página de una pieza para guardarla aquí.", "Pick two prints to see them side by side.": "Elige dos piezas para verlas lado a lado.", "First print": "Primera pieza", "Second print": "Segunda pieza", "Prints grouped by who they could be for.": "Piezas agrupadas según para quién podrían ser.", "For gamers": "Para jugadores", "For LEGO fans": "Para fans de LEGO", "For your desk": "Para tu escritorio", "For fidgeters": "Para inquietos", "For Christmas": "Para Navidad", "For a laugh": "Para reír", "Price": "Precio", "Yes": "Sí", "No": "No", "Sizes": "Tamaños", "Small and Large": "Pequeño y grande", "One size": "Un solo tamaño", "Pictures": "Fotos", "See this print": "Ver esta pieza", "The order messages you prepared on this device. Nothing is stored anywhere else.": "Los mensajes de pedido que preparaste en este dispositivo. No se guarda nada en ningún otro sitio.", "Clear history": "Borrar historial", "No orders yet.": "Aún no hay pedidos.", "Thank you!": "¡Gracias!", "Your message is ready. Send it from your email app and we will see it. Thank you for choosing VEXO.": "Tu mensaje está listo. Envíalo desde tu app de correo y lo veremos. Gracias por elegir VEXO.", "Follow us on TikTok": "Síguenos en TikTok", "Close": "Cerrar", "Skip to the prints": "Saltar a las piezas", "Is it a gift?": "¿Es un regalo?", "A short note for the card": "Una nota corta para la tarjeta", "Larger text": "Texto más grande", "Makes the text bigger and easier to read. Off by default.": "Hace el texto más grande y fácil de leer. Desactivado por defecto.", "Sounds": "Sonidos", "A soft chime when you add to cart or heart a print. Off by default.": "Un sonido suave al añadir al carrito o marcar una pieza. Desactivado por defecto.", "Warming up the printer…": "Calentando la impresora…", "View cart": "Ver carrito", "Custom 3D prints": "Impresiones 3D personalizadas", "From digital to physical": "De lo digital a lo físico", "Pick a print, or ask for your own.": "Elige una pieza o pide la tuya.", "Open from 9AM to 8PM": "Abierto de 9:00 a 20:00", "Explore prints →": "Ver las piezas →", "Make it yours": "Hazlo tuyo", "Disable snowing": "Quitar la nieve", "Enable snowing": "Activar la nieve", "Your first name": "Tu nombre", "(optional)": "(opcional)", "Forest green": "Verde bosque", "Ocean blue": "Azul océano", "Sunset orange": "Naranja atardecer", "Violet": "Violeta", "Ruby red": "Rojo rubí", "Gold": "Dorado", "Save": "Guardar", "Reset": "Restablecer", "Saved on this device only.": "Guardado solo en este dispositivo.", "Pick a colour to preview": "Elige un color para verlo", "Custom print": "Pieza personalizada", "← Home": "← Inicio", "Prints": "Piezas", "Surprise me": "Sorpréndeme", "No prints match that. Try another word, or ask for a custom print.": "Ninguna pieza coincide. Prueba otra palabra o pide una pieza personalizada.", "Made to order": "Hecho por encargo", "Add to cart": "Añadir al carrito", "Buy now": "Comprar ya", "Today's pick": "Elección de hoy", "Next print": "Próxima pieza", "Coming soon": "Muy pronto", "Reviews": "Reseñas", "What should we add?": "¿Qué deberíamos añadir?", "Print your own tower": "Imprime tu propia torre", "Print a layer": "Imprimir una capa", "Start again": "Empezar de nuevo", "Secret": "Secreto", "Gubby figure": "Figura Gubby", "Order it": "Pedirlo", "← Back to prints": "← Volver a las piezas", "Checkout": "Pedido", "Tap the print to see every picture": "Toca la pieza para ver todas las fotos", "YOUR ORDER": "TU PEDIDO", "View picture": "Ver foto", "Small": "Pequeño", "Large": "Grande", "Colours done. Add to cart or buy now.": "Colores listos. Añade al carrito o compra ya.", "Surprise colours": "Colores sorpresa", "Colour": "Color", "Purple": "Morado", "Dark green": "Verde oscuro", "Peach": "Melocotón", "Tan": "Beige", "Yellow": "Amarillo", "Honey yellow": "Amarillo miel", "Transparent": "Transparente", "White": "Blanco", "Bone white": "Blanco hueso", "Green": "Verde", "Brown": "Marrón", "Blue": "Azul", "Gray": "Gris", "Red": "Rojo", "Orange": "Naranja", "Black": "Negro", "Rainbow": "Arcoíris", "Neon green": "Verde neón", "(only one available)": "(solo uno disponible)", "Belly colour": "Color de la barriga", "Inside colour": "Color del interior", "Outside colour": "Color del exterior", "Tomato colour": "Color del tomate", "Stem colour": "Color del tallo", "Base colour": "Color de la base", "Bow colour": "Color del lazo", "Pupil colour": "Color de la pupila", "Body colour": "Color del cuerpo", "Your name": "Tu nombre", "What year and class are you in": "¿En qué curso y clase estás?", "Other": "Otro", "Which playground": "¿Qué patio?", "Basketball court": "Pista de baloncesto", "Volleyball court": "Pista de voleibol", "Lower playground": "Patio de abajo", "Shaded playground": "Patio con sombra", "When": "¿Cuándo?", "Start of day": "Inicio del día", "First break": "Primer recreo", "Lunch break": "Hora de comer", "End of day": "Fin del día", "Which gate": "¿Qué puerta?", "Lower gate": "Puerta de abajo", "Main gate": "Puerta principal", "Shaded playground gate": "Puerta del patio con sombra", "Anything else": "¿Algo más?", "Add tip": "Añadir propina", "No tip": "Sin propina", "Type your own": "Escribe la tuya", "Your order message": "Tu mensaje de pedido", "Copy message": "Copiar mensaje", "Open in email app": "Abrir en la app de correo", "(opening in Gmail works best)": "(abrir en Gmail funciona mejor)", "Send your message to": "Envía tu mensaje a", "Copy": "Copiar", "Doesn't go to Sunnyview?": "¿No vas a Sunnyview?", "my vinted": "mi Vinted", "Your cart": "Tu carrito", "Your cart is empty. Add a print and it will show up here.": "Tu carrito está vacío. Añade una pieza y aparecerá aquí.", "Almost done. Tell us where and when to meet.": "Casi listo. Dinos dónde y cuándo quedar.", "Tell us what you need. The largest size is 22 x 22 x 22 cm.": "Cuéntanos qué necesitas. El tamaño máximo es 22 x 22 x 22 cm.", "How many colours": "Cuántos colores", "Colour 1": "Color 1", "Colour 2": "Color 2", "Colour 3": "Color 3", "Colour 4": "Color 4", "Size in cm": "Tamaño en cm", "Maximum 22 x 22 x 22 (leave blank for default)": "Máximo 22 x 22 x 22 (déjalo en blanco para el tamaño por defecto)", "Width": "Ancho", "Depth": "Fondo", "Height": "Alto", "Your file": "Tu archivo", "STL or 3MF. Attach the same file to your email.": "STL o 3MF. Adjunta el mismo archivo a tu correo.", "I will pay (€)": "Pagaré (€)", "The final price can be discussed after you send your order.": "El precio final se puede hablar después de enviar tu pedido.", "This page cannot send your file. Attach your file to the email and send it to": "Esta página no puede enviar tu archivo. Adjúntalo al correo y envíalo a", "Settings": "Ajustes", "Switch things on or off. Your logo, dark mode, the prints, Add to cart and Buy now always stay.": "Activa o desactiva cosas. El logo, el modo oscuro, las piezas, Añadir al carrito y Comprar ya siempre se quedan.", "Strip it all": "Quitarlo todo", "Bring it all back": "Devolverlo todo", "Welcome page": "Página de bienvenida", "The start page with the printer, the tree and the Explore button. Off: the site opens straight on the prints.": "La página de inicio con la impresora, el árbol y el botón de explorar. Desactivada: la web abre directamente en las piezas.", "String lights": "Luces de Navidad", "The twinkling lights over the logo.": "Las luces parpadeantes sobre el logo.", "Christmas ribbon": "Cinta de Navidad", "The moving red banner with the countdown.": "La cinta roja en movimiento con la cuenta atrás.", "Christmas discount badge": "Insignia de descuento navideño", "The spinning 15% badge on the logo.": "La insignia giratoria del 15% en el logo.", "Snowflake badges": "Copos de nieve", "The little snowflakes on the prints. The 15% off prices stay.": "Los copitos de las piezas. Los precios con 15% de descuento se mantienen.", "Santas": "Papás Noel", "The peeking Santas and the fishing Santa.": "Los Papás Noel asomados y el Papá Noel pescador.", "Winter village": "Pueblo de invierno", "The snowy village at the bottom of the page.": "El pueblo nevado al final de la página.", "Flying sleigh": "Trineo volador", "Santa and his reindeer flying around the page.": "Papá Noel y sus renos volando por la página.", "Falling snow": "Nieve cayendo", "The snow over the page.": "La nieve sobre la página.", "Print showcase": "Escaparate de la pieza", "The big floating print with pictures, size, heart and buttons at the top of checkout.": "La pieza grande flotante con fotos, tamaño, corazón y botones arriba del pedido.", "Water card": "Tarjeta de agua", "The decorative liquid-glass card on checkout and cart.": "La tarjeta decorativa de cristal líquido en el pedido y el carrito.", "Sparkles": "Destellos", "The snowflake trail and the burst when you add to cart.": "La estela de copos y la explosión al añadir al carrito.", "Card and logo effects": "Efectos de tarjetas y logo", "Hover lift, picture zoom, button shine, logo glint and the fade-in of the prints.": "Elevación al pasar el ratón, zoom de la foto, brillo de botones, destello del logo y aparición de las piezas.", "Moving background": "Fondo en movimiento", "The slow dark background slide.": "El fondo oscuro que se desliza despacio.", "Search and Surprise me": "Buscar y Sorpréndeme", "The search box and the Surprise me button.": "El buscador y el botón Sorpréndeme.", "Extras on the prints page": "Extras en la página de piezas", "The reviews and ideas buttons, the tower and the secret.": "Los botones de reseñas e ideas, la torre y el secreto.", "About us": "Sobre nosotros", "The About us box at the bottom.": "La caja Sobre nosotros al final.", "Footer": "Pie de página", "Contact, social links and the footer line.": "Contacto, redes sociales y la línea del pie.", "Back to top button": "Botón de volver arriba", "The snowflake button that scrolls you up.": "El botón de copo que te sube.", "No reviews yet. Be the first to write one.": "Aún no hay reseñas. Sé el primero en escribir una.", "Your rating": "Tu valoración", "1 star": "1 estrella", "2 stars": "2 estrellas", "3 stars": "3 estrellas", "4 stars": "4 estrellas", "5 stars": "5 estrellas", "Your review": "Tu reseña", "Post review": "Publicar reseña", "What people say": "Lo que dice la gente", "Tell us a print, a colour or anything else you would like to see.": "Cuéntanos una pieza, un color o cualquier otra cosa que te gustaría ver.", "Your idea": "Tu idea", "Your message": "Tu mensaje", "VEXO was founded in Málaga, Spain, and is run by two young entrepreneurs who love turning digital designs into real things you can hold. We make custom 3D prints, and we work in two ways. Some pieces are made to order, so you can ask for something that is just yours and we print it for you. Other pieces are ready-made and waiting in stock, so you can pick one and get it right away. Our prints are for everyone, all ages and all genders, from fun fidgets and little gadgets to stands and figures. We add new pieces all the time, and you can follow every new print and see how it is made on TikTok, Instagram, Facebook and YouTube. Thank you for being here, and if you have an idea, we would love to bring it to life.": "VEXO se fundó en Málaga, España, y lo llevan dos jóvenes emprendedores a quienes les encanta convertir diseños digitales en cosas reales que puedes tocar. Hacemos impresiones 3D personalizadas y trabajamos de dos maneras. Algunas piezas se hacen por encargo, así que puedes pedir algo que sea solo tuyo y lo imprimimos para ti. Otras piezas ya están hechas y esperan en stock, así que puedes elegir una y tenerla enseguida. Nuestras piezas son para todo el mundo, de todas las edades y géneros, desde divertidos fidgets y pequeños gadgets hasta soportes y figuras. Añadimos piezas nuevas todo el tiempo, y puedes seguir cada pieza nueva y ver cómo se hace en TikTok, Instagram, Facebook y YouTube. Gracias por estar aquí, y si tienes una idea, nos encantaría hacerla realidad.", "📍 Where we are": "📍 Dónde estamos", "VEXO was founded in Málaga, Spain, by two young entrepreneurs.": "VEXO fue fundado en Málaga, España, por dos jóvenes emprendedores.", "🖨 What we make": "🖨 Qué hacemos", "Custom 3D prints for all ages and all genders: fidgets, gadgets, stands, figures and new pieces as we make them.": "Impresiones 3D personalizadas para todas las edades y géneros: fidgets, gadgets, soportes, figuras y piezas nuevas según las vamos haciendo.", "🎁 Two ways to get a print": "🎁 Dos formas de conseguir una pieza", "Made to order, designed around what you ask for, or ready-made in stock and ready to go.": "Por encargo, hecha según lo que pidas, o ya hecha en stock y lista para llevar.", "✨ From digital to physical": "✨ De lo digital a lo físico", "Every VEXO piece starts as a digital design and ends up as something real you can hold.": "Cada pieza de VEXO empieza como un diseño digital y acaba como algo real que puedes sostener.", "🎄 New pieces": "🎄 Piezas nuevas", "We keep adding new pieces, and you can watch them come to life on TikTok, our main place, and on our other pages.": "Seguimos añadiendo piezas nuevas, y puedes verlas cobrar vida en TikTok, nuestro sitio principal, y en nuestras otras páginas.", "💬 Say hello": "💬 Di hola", "Write to": "Escribe a", "or find us on TikTok, Instagram, Facebook and YouTube.": "o búscanos en TikTok, Instagram, Facebook y YouTube.", "Want something made? Send us your idea and we will print it.": "¿Quieres que hagamos algo? Envíanos tu idea y la imprimiremos.", "VEXO. From digital to physical.": "VEXO. De lo digital a lo físico.", "Contact:": "Contacto:", "Pause festive motion": "Pausar el movimiento navideño", "Your surprise print": "Tu pieza sorpresa", "Spin again": "Girar otra vez", "Close": "Cerrar", "Remember your file": "Recuerda tu archivo", "Please attach your STL or 3MF file to your email before you send it.": "Adjunta tu archivo STL o 3MF al correo antes de enviarlo.", "OK": "Vale", "Share": "Compartir", "Watch on TikTok": "Ver en TikTok", "Link copied.": "Enlace copiado.", "Saved on this device.": "Guardado en este dispositivo.", "Removed.": "Quitado.", "Pick your colours, then tap Add to cart.": "Elige tus colores y toca Añadir al carrito.", "3D print": "Impresión 3D", "Made to order · 3D print": "Hecho por encargo · impresión 3D", "Everything is switched off. Only the logo, dark mode and the prints are left.": "Todo está desactivado. Solo quedan el logo, el modo oscuro y las piezas.", "Everything is back on.": "Todo está activado de nuevo.", "(only one)": "(solo uno)", "Loading VEXO": "Cargando VEXO", "VEXO home": "Inicio de VEXO", "Christmas discount: 15% off everything": "Descuento de Navidad: 15% en todo", "Switch to dark mode": "Cambiar a modo oscuro", "Switch to light mode": "Cambiar a modo claro", "Dark mode": "Modo oscuro", "Accent colour": "Color de acento", "Preview colour for the printer": "Color de vista previa de la impresora", "Search prints": "Buscar piezas", "Previous image": "Imagen anterior", "Next image": "Imagen siguiente", "Previous picture": "Foto anterior", "Next picture": "Foto siguiente", "Reviews and ideas": "Reseñas e ideas", "Print a tower": "Imprimir una torre", "Close the secret and reset": "Cerrar el secreto y restablecer", "Open the pictures": "Abrir las fotos", "Pictures": "Fotos", "Size": "Tamaño", "Save this print": "Guardar esta pieza", "Back to top": "Volver arriba", "Rating from 1 to 5 stars": "Valoración de 1 a 5 estrellas", "Your tip in cents": "Tu propina en céntimos", "Feel free to tell us your year and class": "Cuéntanos tu curso y clase", "Feel free to tell us which playground": "Cuéntanos qué patio", "Tell us more": "Cuéntanos más", "What is this colour for? (e.g. body, base, eyes)": "¿Para qué es este color? (p. ej. cuerpo, base, ojos)", "Amount in euros": "Cantidad en euros", "Tell us more about your idea": "Cuéntanos más sobre tu idea", "What did you think of your print?": "¿Qué te pareció tu pieza?", "I would love to see...": "Me encantaría ver...", "e.g. Sam": "p. ej. Sam"}, "P": [["^(\\d+) prints, made to order or ready in stock\\. Everything is 15% off for Christmas\\.$", "{1} piezas, por encargo o listas en stock. Todo tiene un 15% de descuento por Navidad."], ["^(\\d+) days until Christmas$", "{1} días hasta Navidad"], ["^1 day until Christmas$", "1 día hasta Navidad"], ["^Merry Christmas!$", "¡Feliz Navidad!"], ["^Christmas sale: 15% off every print$", "Rebajas de Navidad: 15% de descuento en todas las piezas"], ["^(\\d+) layers?$", "{1} capas"], ["^(\\d+) of (\\d+) done$", "{1} de {2} hechos"], ["^(\\d+) prints?$", "{1} piezas"], ["^Add to cart: (.+)$", "Añadir al carrito: {1}"], ["^Buy now: (.+)$", "Comprar ya: {1}"], ["^View cart, (\\d+) items?$", "Ver carrito, {1} artículos"], ["^Small \\((.+)\\)$", "Pequeño ({1})"], ["^Image (\\d+) of (\\d+)$", "Imagen {1} de {2}"], ["^(.+) \\(only one\\)$", "{1} (solo uno)"], ["^Show picture (\\d+) of (\\d+)$", "Mostrar foto {1} de {2}"]], "S": [["❄ Christmas sale: 15% off (not the 50¢ prints) ❄", "❄ Rebajas de Navidad: 15% en todas las piezas ❄"], ["days until Christmas", "días hasta Navidad"], ["Christmas sale: 15% off every print", "Rebajas de Navidad: 15% en todas las piezas"]]};
+    var X = {"D": {"Forest": "Bosque", "Paw": "Pata", "(all products are 3D printed)": "(todos los productos están impresos en 3D)", "My hearts": "Mis favoritos", "Compare": "Comparar", "Gift ideas": "Ideas de regalo", "My orders": "Mis pedidos", "Under 3 €": "Menos de 3 €", "Sort": "Ordenar", "Price: high to low": "Precio: de mayor a menor", "Price: low to high": "Precio: de menor a mayor", "A to Z": "De la A a la Z", "Filter and sort": "Filtrar y ordenar", "Sort products": "Ordenar piezas", "Product of the week": "Pieza de la semana", "The products you hearted on this device.": "Las piezas que marcaste con corazón en este dispositivo.", "You have not hearted any product yet. Tap the heart on a product's page to save it here.": "Aún no has marcado ninguna pieza. Toca el corazón en la página de una pieza para guardarla aquí.", "Pick two products to see them side by side.": "Elige dos piezas para verlas lado a lado.", "First product": "Primera pieza", "Second product": "Segunda pieza", "Products grouped by who they could be for.": "Piezas agrupadas según para quién podrían ser.", "For gamers": "Para jugadores", "For LEGO fans": "Para fans de LEGO", "For your desk": "Para tu escritorio", "For fidgeters": "Para inquietos", "For Christmas": "Para Navidad", "For a laugh": "Para reír", "Price": "Precio", "Yes": "Sí", "No": "No", "Sizes": "Tamaños", "Small and Large": "Pequeño y grande", "One size": "Un solo tamaño", "Pictures": "Fotos", "See this product": "Ver esta pieza", "The order messages you prepared on this device. Nothing is stored anywhere else.": "Los mensajes de pedido que preparaste en este dispositivo. No se guarda nada en ningún otro sitio.", "Clear history": "Borrar historial", "No orders yet.": "Aún no hay pedidos.", "Thank you!": "¡Gracias!", "Your message is ready. Send it from your email app and we will see it. Thank you for choosing Pixo.": "Tu mensaje está listo. Envíalo desde tu app de correo y lo veremos. Gracias por elegir Pixo.", "Follow us on TikTok": "Síguenos en TikTok", "Close": "Cerrar", "Skip to the products": "Saltar a las piezas", "Is it a gift?": "¿Es un regalo?", "A short note for the card": "Una nota corta para la tarjeta", "Larger text": "Texto más grande", "Makes the text bigger and easier to read. Off by default.": "Hace el texto más grande y fácil de leer. Desactivado por defecto.", "Sounds": "Sonidos", "A soft chime when you add to cart or heart a product. Off by default.": "Un sonido suave al añadir al carrito o marcar una pieza. Desactivado por defecto.", "Warming up the printer…": "Calentando la impresora…", "View cart": "Ver carrito", "Custom 3D prints": "Impresiones 3D personalizadas", "From digital to physical": "De lo digital a lo físico", "Pick a product, or ask for your own.": "Elige una pieza o pide la tuya.", "Open from 9AM to 8PM": "Abierto de 9:00 a 20:00", "Explore products →": "Ver las piezas →", "Make it yours": "Hazlo tuyo", "Disable snowing": "Quitar la nieve", "Enable snowing": "Activar la nieve", "Your first name": "Tu nombre", "(optional)": "(opcional)", "Forest green": "Verde bosque", "Ocean blue": "Azul océano", "Sunset orange": "Naranja atardecer", "Violet": "Violeta", "Ruby red": "Rojo rubí", "Gold": "Dorado", "Save": "Guardar", "Reset": "Restablecer", "Saved on this device only.": "Guardado solo en este dispositivo.", "Pick a colour to preview": "Elige un color para verlo", "Custom product products": "Pieza personalizada", "← Home": "← Inicio", "Products": "Piezas", "Surprise me": "Sorpréndeme", "No products match that. Try another word, or ask for a custom print.": "Ninguna pieza coincide. Prueba otra palabra o pide una pieza personalizada.", "Made to order": "Hecho por encargo", "Add to cart": "Añadir al carrito", "Buy now": "Comprar ya", "Today's pick": "Elección de hoy", "Next product": "Próxima pieza", "Coming soon": "Muy pronto", "Reviews": "Reseñas", "What should we add?": "¿Qué deberíamos añadir?", "Print your own tower": "Imprime tu propia torre", "Print a layer": "Imprimir una capa", "Start again": "Empezar de nuevo", "Secret": "Secreto", "Gubby figure": "Figura Gubby", "Order it": "Pedirlo", "← Back to products": "← Volver a las piezas", "Checkout": "Pedido", "Tap the product to see every picture": "Toca la pieza para ver todas las fotos", "YOUR ORDER": "TU PEDIDO", "View picture": "Ver foto", "Small": "Pequeño", "Large": "Grande", "Colours done. Add to cart or buy now.": "Colores listos. Añade al carrito o compra ya.", "Surprise colours": "Colores sorpresa", "Colour": "Color", "Purple": "Morado", "Dark green": "Verde oscuro", "Peach": "Melocotón", "Tan": "Beige", "Yellow": "Amarillo", "Honey yellow": "Amarillo miel", "Transparent": "Transparente", "White": "Blanco", "Bone white": "Blanco hueso", "Green": "Verde", "Brown": "Marrón", "Blue": "Azul", "Gray": "Gris", "Red": "Rojo", "Orange": "Naranja", "Black": "Negro", "Rainbow": "Arcoíris", "Neon green": "Verde neón", "(only one available)": "(solo uno disponible)", "Belly colour": "Color de la barriga", "Inside colour": "Color del interior", "Outside colour": "Color del exterior", "Tomato colour": "Color del tomate", "Stem colour": "Color del tallo", "Base colour": "Color de la base", "Bow colour": "Color del lazo", "Pupil colour": "Color de la pupila", "Body colour": "Color del cuerpo", "Your name": "Tu nombre", "What year and class are you in": "¿En qué curso y clase estás?", "Other": "Otro", "Which playground": "¿Qué patio?", "Basketball court": "Pista de baloncesto", "Volleyball court": "Pista de voleibol", "Lower playground": "Patio de abajo", "Shaded playground": "Patio con sombra", "When": "¿Cuándo?", "Start of day": "Inicio del día", "First break": "Primer recreo", "Lunch break": "Hora de comer", "End of day": "Fin del día", "Which gate": "¿Qué puerta?", "Lower gate": "Puerta de abajo", "Main gate": "Puerta principal", "Shaded playground gate": "Puerta del patio con sombra", "Anything else": "¿Algo más?", "Add tip": "Añadir propina", "No tip": "Sin propina", "Type your own": "Escribe la tuya", "Your order message": "Tu mensaje de pedido", "Copy message": "Copiar mensaje", "Open in email app": "Abrir en la app de correo", "(opening in Gmail works best)": "(abrir en Gmail funciona mejor)", "Send your message to": "Envía tu mensaje a", "Copy": "Copiar", "Doesn't go to Sunnyview?": "¿No vas a Sunnyview?", "my vinted": "mi Vinted", "Your cart": "Tu carrito", "Your cart is empty. Add a product and it will show up here.": "Tu carrito está vacío. Añade una pieza y aparecerá aquí.", "Almost done. Tell us where and when to meet.": "Casi listo. Dinos dónde y cuándo quedar.", "Tell us what you need. The largest size is 22 x 22 x 22 cm.": "Cuéntanos qué necesitas. El tamaño máximo es 22 x 22 x 22 cm.", "How many colours": "Cuántos colores", "Colour 1": "Color 1", "Colour 2": "Color 2", "Colour 3": "Color 3", "Colour 4": "Color 4", "Size in cm": "Tamaño en cm", "Maximum 22 x 22 x 22 (leave blank for default)": "Máximo 22 x 22 x 22 (déjalo en blanco para el tamaño por defecto)", "Width": "Ancho", "Depth": "Fondo", "Height": "Alto", "Your file": "Tu archivo", "STL or 3MF. Attach the same file to your email.": "STL o 3MF. Adjunta el mismo archivo a tu correo.", "I will pay (€)": "Pagaré (€)", "The final price can be discussed after you send your order.": "El precio final se puede hablar después de enviar tu pedido.", "This page cannot send your file. Attach your file to the email and send it to": "Esta página no puede enviar tu archivo. Adjúntalo al correo y envíalo a", "Settings": "Ajustes", "Switch things on or off. Your logo, dark mode, the products, Add to cart and Buy now always stay.": "Activa o desactiva cosas. El logo, el modo oscuro, las piezas, Añadir al carrito y Comprar ya siempre se quedan.", "Strip it all": "Quitarlo todo", "Bring it all back": "Devolverlo todo", "Welcome page": "Página de bienvenida", "The start page with the printer, the tree and the Explore button. Off: the site opens straight on the products.": "La página de inicio con la impresora, el árbol y el botón de explorar. Desactivada: la web abre directamente en las piezas.", "String lights": "Luces de Navidad", "The twinkling lights over the logo.": "Las luces parpadeantes sobre el logo.", "Christmas ribbon": "Cinta de Navidad", "The moving red banner with the countdown.": "La cinta roja en movimiento con la cuenta atrás.", "Christmas discount badge": "Insignia de descuento navideño", "The spinning 15% badge on the logo.": "La insignia giratoria del 15% en el logo.", "Snowflake badges": "Copos de nieve", "The little snowflakes on the products. The 15% off prices stay.": "Los copitos de las piezas. Los precios con 15% de descuento se mantienen.", "Santas": "Papás Noel", "The peeking Santas and the fishing Santa.": "Los Papás Noel asomados y el Papá Noel pescador.", "Winter village": "Pueblo de invierno", "The snowy village at the bottom of the page.": "El pueblo nevado al final de la página.", "Flying sleigh": "Trineo volador", "Santa and his reindeer flying around the page.": "Papá Noel y sus renos volando por la página.", "Falling snow": "Nieve cayendo", "The snow over the page.": "La nieve sobre la página.", "Product showcase": "Escaparate de la pieza", "The big floating product with pictures, size, heart and buttons at the top of checkout.": "La pieza grande flotante con fotos, tamaño, corazón y botones arriba del pedido.", "Water card": "Tarjeta de agua", "The decorative liquid-glass card on checkout and cart.": "La tarjeta decorativa de cristal líquido en el pedido y el carrito.", "Sparkles": "Destellos", "The snowflake trail and the burst when you add to cart.": "La estela de copos y la explosión al añadir al carrito.", "Card and logo effects": "Efectos de tarjetas y logo", "Hover lift, picture zoom, button shine, logo glint and the fade-in of the products.": "Elevación al pasar el ratón, zoom de la foto, brillo de botones, destello del logo y aparición de las piezas.", "Moving background": "Fondo en movimiento", "The slow dark background slide.": "El fondo oscuro que se desliza despacio.", "Search and Surprise me": "Buscar y Sorpréndeme", "The search box and the Surprise me button.": "El buscador y el botón Sorpréndeme.", "Extras on the products page": "Extras en la página de piezas", "The reviews and ideas buttons, the tower and the secret.": "Los botones de reseñas e ideas, la torre y el secreto.", "About us": "Sobre nosotros", "The About us box at the bottom.": "La caja Sobre nosotros al final.", "Footer": "Pie de página", "Contact, social links and the footer line.": "Contacto, redes sociales y la línea del pie.", "Back to top button": "Botón de volver arriba", "The snowflake button that scrolls you up.": "El botón de copo que te sube.", "No reviews yet. Be the first to write one.": "Aún no hay reseñas. Sé el primero en escribir una.", "Your rating": "Tu valoración", "1 star": "1 estrella", "2 stars": "2 estrellas", "3 stars": "3 estrellas", "4 stars": "4 estrellas", "5 stars": "5 estrellas", "Your review": "Tu reseña", "Post review": "Publicar reseña", "What people say": "Lo que dice la gente", "Tell us a product, a colour or anything else you would like to see.": "Cuéntanos una pieza, un color o cualquier otra cosa que te gustaría ver.", "Your idea": "Tu idea", "Your message": "Tu mensaje", "Pixo was founded in Málaga, Spain, and is run by two young entrepreneurs who love turning digital designs into real things you can hold. We make custom 3D prints, and we work in two ways. Some pieces are made to order, so you can ask for something that is just yours and we print it for you. Other pieces are ready-made and waiting in stock, so you can pick one and get it right away. Our products are for everyone, all ages and all genders, from fun fidgets and little gadgets to stands and figures. We add new pieces all the time, and you can follow every new product and see how it is made on TikTok, Instagram, Facebook and YouTube. Thank you for being here, and if you have an idea, we would love to bring it to life.": "Pixo se fundó en Málaga, España, y lo llevan dos jóvenes emprendedores a quienes les encanta convertir diseños digitales en cosas reales que puedes tocar. Hacemos impresiones 3D personalizadas y trabajamos de dos maneras. Algunas piezas se hacen por encargo, así que puedes pedir algo que sea solo tuyo y lo imprimimos para ti. Otras piezas ya están hechas y esperan en stock, así que puedes elegir una y tenerla enseguida. Nuestras piezas son para todo el mundo, de todas las edades y géneros, desde divertidos fidgets y pequeños gadgets hasta soportes y figuras. Añadimos piezas nuevas todo el tiempo, y puedes seguir cada pieza nueva y ver cómo se hace en TikTok, Instagram, Facebook y YouTube. Gracias por estar aquí, y si tienes una idea, nos encantaría hacerla realidad.", "📍 Where we are": "📍 Dónde estamos", "Pixo was founded in Málaga, Spain, by two young entrepreneurs.": "Pixo fue fundado en Málaga, España, por dos jóvenes emprendedores.", "🖨 What we make": "🖨 Qué hacemos", "Custom 3D prints for all ages and all genders: fidgets, gadgets, stands, figures and new pieces as we make them.": "Impresiones 3D personalizadas para todas las edades y géneros: fidgets, gadgets, soportes, figuras y piezas nuevas según las vamos haciendo.", "🎁 Two ways to get a product": "🎁 Dos formas de conseguir una pieza", "Made to order, designed around what you ask for, or ready-made in stock and ready to go.": "Por encargo, hecha según lo que pidas, o ya hecha en stock y lista para llevar.", "✨ From digital to physical": "✨ De lo digital a lo físico", "Every Pixo piece starts as a digital design and ends up as something real you can hold.": "Cada pieza de Pixo empieza como un diseño digital y acaba como algo real que puedes sostener.", "🎄 New pieces": "🎄 Piezas nuevas", "We keep adding new pieces, and you can watch them come to life on TikTok, our main place, and on our other pages.": "Seguimos añadiendo piezas nuevas, y puedes verlas cobrar vida en TikTok, nuestro sitio principal, y en nuestras otras páginas.", "💬 Say hello": "💬 Di hola", "Write to": "Escribe a", "or find us on TikTok, Instagram, Facebook and YouTube.": "o búscanos en TikTok, Instagram, Facebook y YouTube.", "Want something made? Send us your idea and we will print it.": "¿Quieres que hagamos algo? Envíanos tu idea y la imprimiremos.", "Pixo. From digital to physical.": "Pixo. De lo digital a lo físico.", "Contact:": "Contacto:", "Pause festive motion": "Pausar el movimiento navideño", "Your surprise product": "Tu pieza sorpresa", "Spin again": "Girar otra vez", "Close": "Cerrar", "Remember your file": "Recuerda tu archivo", "Please attach your STL or 3MF file to your email before you send it.": "Adjunta tu archivo STL o 3MF al correo antes de enviarlo.", "OK": "Vale", "Share": "Compartir", "Watch on TikTok": "Ver en TikTok", "Link copied.": "Enlace copiado.", "Saved on this device.": "Guardado en este dispositivo.", "Removed.": "Quitado.", "Pick your colours, then tap Add to cart.": "Elige tus colores y toca Añadir al carrito.", "3D print": "Impresión 3D", "Made to order · 3D print": "Hecho por encargo · impresión 3D", "Everything is switched off. Only the logo, dark mode and the products are left.": "Todo está desactivado. Solo quedan el logo, el modo oscuro y las piezas.", "Everything is back on.": "Todo está activado de nuevo.", "(only one)": "(solo uno)", "Loading Pixo": "Cargando Pixo", "Pixo home": "Inicio de Pixo", "Christmas discount: 15% off everything": "Descuento de Navidad: 15% en todo", "Switch to dark mode": "Cambiar a modo oscuro", "Switch to light mode": "Cambiar a modo claro", "Dark mode": "Modo oscuro", "Accent colour": "Color de acento", "Preview colour for the printer": "Color de vista previa de la impresora", "Search products": "Buscar piezas", "Previous image": "Imagen anterior", "Next image": "Imagen siguiente", "Previous picture": "Foto anterior", "Next picture": "Foto siguiente", "Reviews and ideas": "Reseñas e ideas", "Print a tower": "Imprimir una torre", "Close the secret and reset": "Cerrar el secreto y restablecer", "Open the pictures": "Abrir las fotos", "Pictures": "Fotos", "Size": "Tamaño", "Save this product": "Guardar esta pieza", "Back to top": "Volver arriba", "Rating from 1 to 5 stars": "Valoración de 1 a 5 estrellas", "Your tip in cents": "Tu propina en céntimos", "Feel free to tell us your year and class": "Cuéntanos tu curso y clase", "Feel free to tell us which playground": "Cuéntanos qué patio", "Tell us more": "Cuéntanos más", "What is this colour for? (e.g. body, base, eyes)": "¿Para qué es este color? (p. ej. cuerpo, base, ojos)", "Amount in euros": "Cantidad en euros", "Tell us more about your idea": "Cuéntanos más sobre tu idea", "What did you think of your product?": "¿Qué te pareció tu pieza?", "I would love to see...": "Me encantaría ver...", "e.g. Sam": "p. ej. Sam"}, "P": [["^(\\d+) products, made to order or ready in stock\\. Everything is 15% off for Christmas\\.$", "{1} piezas, por encargo o listas en stock. Todo tiene un 15% de descuento por Navidad."], ["^(\\d+) days until Christmas$", "{1} días hasta Navidad"], ["^1 day until Christmas$", "1 día hasta Navidad"], ["^Merry Christmas!$", "¡Feliz Navidad!"], ["^Christmas sale: 15% off every product$", "Rebajas de Navidad: 15% de descuento en todas las piezas"], ["^(\\d+) layers?$", "{1} capas"], ["^(\\d+) of (\\d+) done$", "{1} de {2} hechos"], ["^(\\d+) products?$", "{1} piezas"], ["^Add to cart: (.+)$", "Añadir al carrito: {1}"], ["^Buy now: (.+)$", "Comprar ya: {1}"], ["^View cart, (\\d+) items?$", "Ver carrito, {1} artículos"], ["^Small \\((.+)\\)$", "Pequeño ({1})"], ["^Image (\\d+) of (\\d+)$", "Imagen {1} de {2}"], ["^(.+) \\(only one\\)$", "{1} (solo uno)"], ["^Show picture (\\d+) of (\\d+)$", "Mostrar foto {1} de {2}"]], "S": [["❄ Christmas sale: 15% off (not the 50¢ products) ❄", "❄ Rebajas de Navidad: 15% en todas las piezas ❄"], ["days until Christmas", "días hasta Navidad"], ["Christmas sale: 15% off every product", "Rebajas de Navidad: 15% en todas las piezas"]]};
     var D = X.D, P = X.P.map(function (p) { return [new RegExp(p[0]), p[1]]; }), SU = X.S;
     var lang = 'en';
     try { lang = localStorage.getItem('vexo-lang') || (((navigator.language || '').toLowerCase().indexOf('es') === 0) ? 'es' : 'en'); } catch (e) { lang = 'en'; }
@@ -3413,13 +3422,13 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
     setLang(lang, false);
     $('h2-share').addEventListener('click', function () {
       var url = location.href, msg = $('h2-saved');
-      if (navigator.share) { navigator.share({ title: $('h2-name').textContent + ' · VEXO', url: url }).catch(function () {}); return; }
+      if (navigator.share) { navigator.share({ title: $('h2-name').textContent + ' · Pixo', url: url }).catch(function () {}); return; }
       var done = function () { msg.textContent = 'Link copied.'; };
       if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(url).then(done, done); } else { done(); }
     });
   })();
 
-  /* More pages and helpers: filters and sort, print of the week, hearts, compare, gifts, orders, thank you, sounds */
+  /* More pages and helpers: filters and sort, product of the week, hearts, compare, gifts, orders, thank you, sounds */
   var renderHearts = function () {}, renderCompare = function () {}, renderGifts = function () {}, renderOrders = function () {};
   (function () {
     function shown() { return Object.keys(PRODUCTS).filter(function (id) { return !PRODUCTS[id].secret; }); }
@@ -3457,7 +3466,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
       a.href = '#checkout-' + id; a.textContent = '';
       var im = document.createElement('img'); im.src = p.img; im.alt = ''; a.appendChild(im);
       var t = document.createElement('span'); t.className = 'pt';
-      var sm = document.createElement('small'); sm.textContent = 'Print of the week';
+      var sm = document.createElement('small'); sm.textContent = 'Product of the week';
       var b = document.createElement('b'); b.textContent = p.name;
       var pr = document.createElement('span'); pr.textContent = p.price;
       if (p.oldPrice) { var s2 = document.createElement('s'); s2.textContent = p.oldPrice; pr.appendChild(s2); }
@@ -3467,7 +3476,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
       var f = []; try { f = JSON.parse(localStorage.getItem('vexo-fav') || '[]') || []; } catch (e) { f = []; }
       f = f.filter(function (id) { return PRODUCTS[id] && !PRODUCTS[id].secret; });
       var box = $('hearts-list'); box.textContent = '';
-      $('hearts-lead').textContent = f.length ? 'The prints you hearted on this device.' : 'You have not hearted any print yet. Tap the heart on a print\'s page to save it here.';
+      $('hearts-lead').textContent = f.length ? 'The products you hearted on this device.' : 'You have not hearted any product yet. Tap the heart on a product\'s page to save it here.';
       f.forEach(function (id) { box.appendChild(mcard(id)); });
     };
     var GROUPS = [['For gamers', ['3d-crystal-ps5-controller-stand', 'red-3d-printed-ps5-controller-stand']], ['For LEGO fans', ['lego-speed-champions-stand-print', 'lego-speed-champions-wall-mount']], ['For your desk', ['phone-stand', '7-worry-stones', 'rainbow-benchy']], ['For fidgeters', ['star-piece', 'flexible-shark-fidget', 'tomato-twist-fidget', 'grabber-fidget', 'articulated-dragon-fidget', 'lizard-print', 'mystery-maze-box']], ['For Christmas', ['christmas-tree-spiral-fidget', 'christmas-tree-fidget-spinner']], ['For a laugh', ['50-miniature-toilets', 'rocktopus-print', 'movable-skeleton-hand', 'collapsible-katana']]];
@@ -3485,11 +3494,11 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
       var im = document.createElement('img'); im.src = p.img; im.alt = p.alt || p.name; d.appendChild(im);
       var b = document.createElement('b'); b.textContent = p.name; d.appendChild(b);
       var dl = document.createElement('dl');
-      [['Price', p.price + (p.oldPrice ? ' (was ' + p.oldPrice + ')' : '')], ['Made to order', p.made ? 'Yes' : 'No'], ['Sizes', p.sizes ? 'Small and Large' : 'One size'], ['Pictures', String((p.images && p.images.length) || 1)]].forEach(function (r) {
+      [['Price', p.price + (p.oldPrice ? ' (was ' + p.oldPrice + ')' : '')], ['Made to order', p.made ? 'Yes' : 'No'], ['Sizes', p.sizes ? p.sizes.small.label + ' and ' + p.sizes.large.label : 'One size'], ['Pictures', String((p.images && p.images.length) || 1)]].forEach(function (r) {
         var dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = r[0]; dd.textContent = r[1]; dl.appendChild(dt); dl.appendChild(dd);
       });
       d.appendChild(dl);
-      var l = document.createElement('a'); l.className = 'btn ghost'; l.href = '#checkout-' + id; l.textContent = 'See this print'; d.appendChild(l); return d;
+      var l = document.createElement('a'); l.className = 'btn ghost'; l.href = '#checkout-' + id; l.textContent = 'See this product'; d.appendChild(l); return d;
     }
     function drawCmp() { var o = $('cmp-out'); o.textContent = ''; o.appendChild(cmpCard($('cmp-a').value)); o.appendChild(cmpCard($('cmp-b').value)); }
     renderCompare = function () {
@@ -3758,15 +3767,15 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
   /* Card payment also opens a ready-to-send email with the colours and details (a web page cannot send email by itself) */
   function openOrderMail(href, text, statusEl) {
     try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).catch(function () {}); } } catch (e) {}
-    if (statusEl) { statusEl.textContent = 'Your order details are in a new email to VEXO. Please press Send in it, then pay by card.'; }
+    if (statusEl) { statusEl.textContent = 'Your order details are in a new email to Pixo. Please press Send in it, then pay by card.'; }
     setTimeout(function () { location.href = href; }, 400);
   }
   function payMail(it) {
-    var t = ['Hello VEXO,', '', 'I am paying by card for: ' + it.name + ' - ' + it.price].concat(it.lines, ['', 'Thank you.']).join('\n');
-    openOrderMail('mailto:' + EMAIL + '?subject=' + encodeURIComponent('VEXO order: ' + it.name) + '&body=' + encodeURIComponent(t), t, null);
+    var t = ['Hello Pixo,', '', 'I am paying by card for: ' + it.name + ' - ' + it.price].concat(it.lines, ['', 'Thank you.']).join('\n');
+    openOrderMail('mailto:' + EMAIL + '?subject=' + encodeURIComponent('Pixo order: ' + it.name) + '&body=' + encodeURIComponent(t), t, null);
   }
   $('co-pay').addEventListener('click', function () { if (SERVER.ok) { return; } if (!this.classList.contains('off')) { coRefresh(); openOrderMail($('co-mail').getAttribute('href'), $('co-msg').textContent, $('co-status')); } });
-  $('co-pay').addEventListener('click', function (e) { if (SERVER.ok) { e.preventDefault(); $('co-addcart').click(); return; } if (this.classList.contains('off')) { e.preventDefault(); $('co-status').textContent = 'Card payment is not available for this print yet. Please send your order by email.'; } });
+  $('co-pay').addEventListener('click', function (e) { if (SERVER.ok) { e.preventDefault(); $('co-addcart').click(); return; } if (this.classList.contains('off')) { e.preventDefault(); $('co-status').textContent = 'Card payment is not available for this product yet. Please send your order by email.'; } });
   $('co-buy').addEventListener('click', function () { $('co-cart-msg').textContent = ''; coMode(true); });
   $('co-addcart').addEventListener('click', function () {
     var p = eff(PRODUCTS[current]), msg = $('co-cart-msg');
@@ -3779,6 +3788,11 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
       return;
     }
     var lines = p.parts ? p.parts.map(function (pt) { return pt[1] + ': ' + pick('co-' + pt[0]); }) : ['Colour: ' + pick('co-colour')];
+    if (p.engrave) {
+      var on = $('co-orn').value.trim();
+      if (!on) { msg.textContent = 'Please type the name for your ornament.'; msg.style.color = 'var(--danger)'; $('co-orn').focus(); return; }
+      lines.push('Name on ornament: ' + on);
+    }
     var nm = $('co-note').value.trim();
     if (nm) { lines.push('Note: ' + nm); }
     CART.push({ id: current, size: PRODUCTS[current].sizes ? coSize : '', name: p.name, price: p.price + (p.note ? ' (' + p.note + ')' : ''), value: typeof p.value === 'number' ? p.value : null, lines: lines });
@@ -3789,7 +3803,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
     location.hash = '#home';
   });
   function caText() {
-    var lines = ['Hello VEXO,', '', 'I would like to order:'];
+    var lines = ['Hello Pixo,', '', 'I would like to order:'];
     CART.forEach(function (it, i) {
       lines.push((i + 1) + ') ' + it.name + ' - ' + it.price);
       it.lines.forEach(function (l) { lines.push('    ' + l); });
@@ -3818,7 +3832,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
     var has = CART.length > 0;
     $('ca-empty').hidden = has; $('caForm').hidden = !has; $('ca-out').hidden = !has;
     var t = cartTotal();
-    wcSet('ca', (has && t !== null) ? money(t) : (has ? '' : '0 €'), CART.length + (CART.length === 1 ? ' print' : ' prints'));
+    wcSet('ca', (has && t !== null) ? money(t) : (has ? '' : '0 €'), CART.length + (CART.length === 1 ? ' product' : ' products'));
     $('ca-total').hidden = !has || t === null;
     if (has && t !== null) { $('ca-total').textContent = 'Total: ' + money(t); }
     $('ca-page').classList.toggle('one', !has);
@@ -3828,8 +3842,8 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
     if (!CART.length) { return; }
     var t = caText();
     $('ca-msg').textContent = t;
-    setMail($('ca-mail'), 'VEXO order (' + CART.length + (CART.length === 1 ? ' item)' : ' items)'), t);
-    setMail($('ca-addr'), 'VEXO order (' + CART.length + (CART.length === 1 ? ' item)' : ' items)'), t);
+    setMail($('ca-mail'), 'Pixo order (' + CART.length + (CART.length === 1 ? ' item)' : ' items)'), t);
+    setMail($('ca-addr'), 'Pixo order (' + CART.length + (CART.length === 1 ? ' item)' : ' items)'), t);
   }
   ['ca-yourname', 'ca-gift', 'ca-note', 'ca-tip-amt'].forEach(function (id) { $(id).addEventListener('input', caRefresh); });
   ['ca-class', 'ca-play', 'ca-when', 'ca-gate', 'ca-tip'].forEach(function (n) {
@@ -3892,7 +3906,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
     }
     if (view === 'start' && !SET.welcome) { view = 'home'; }
     ['start', 'home', 'checkout', 'custom', 'reviews', 'ideas', 'cart', 'settings', 'hearts', 'compare', 'gifts', 'orders', 'xmas'].forEach(function (v) { $('view-' + v).hidden = (v !== view); });
-    document.title = 'VEXO';
+    document.title = 'Pixo';
     $('village').classList.toggle('nowalk', view === 'start');
     $('fisher').hidden = (view !== 'home');
     placeFisher();
@@ -3907,7 +3921,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
   window.addEventListener('hashchange', route);
   checkSales();
   renderGrid();
-  (function () { var n = document.querySelectorAll('#grid a.card').length; $('shop-intro').textContent = n + ' prints, made to order or ready in stock. 15% off for Christmas (except the 50¢ prints). Delivery and VAT depend on your country, you see them in your cart.'; })();
+  (function () { var n = document.querySelectorAll('#grid a.card').length; $('shop-intro').textContent = n + ' products, made to order or ready in stock. 15% off for Christmas (except the 50¢ products). Delivery and VAT depend on your country, you see them in your cart.'; })();
   route();
   tick();
   setInterval(tick, 1000);
