@@ -1,6 +1,4 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>
-<title>Pixo</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body><title>Pixo</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%3E%3Crect%20width=%2232%22%20height=%2232%22%20rx=%227%22%20fill=%22%232F5F57%22/%3E%3Cpath%20d=%22M6.5%205.5h19%22%20stroke=%22%23fff%22%20stroke-width=%222.6%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M7.5%205.5v19M24.5%205.5v19%22%20stroke=%22%23fff%22%20stroke-width=%222.4%22%20stroke-linecap=%22round%22/%3E%3Crect%20x=%2210.5%22%20y=%228.5%22%20width=%2211%22%20height=%223.4%22%20rx=%221.2%22%20fill=%22%23E8A317%22/%3E%3Cpath%20d=%22M14.2%2012h3.6L16%2015z%22%20fill=%22%23E8A317%22/%3E%3Crect%20x=%2213.5%22%20y=%2217%22%20width=%225%22%20height=%222.2%22%20rx=%22.6%22%20fill=%22%23fff%22/%3E%3Crect%20x=%2212%22%20y=%2219.4%22%20width=%228%22%20height=%222.2%22%20rx=%22.6%22%20fill=%22%23fff%22/%3E%3Crect%20x=%2210.5%22%20y=%2221.8%22%20width=%2211%22%20height=%222%22%20rx=%22.6%22%20fill=%22%23fff%22/%3E%3Crect%20x=%225%22%20y=%2224.6%22%20width=%2222%22%20height=%223%22%20rx=%221.2%22%20fill=%22%23fff%22/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700;800;900&family=Nunito+Sans:wght@400;500;600;700&display=swap">
@@ -25,12 +23,12 @@
 }
 * { box-sizing: border-box; }
 body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55;
-  padding-block: 20px 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  padding-block: 20px 40px; padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); }
 @keyframes bgshift { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body { background: linear-gradient(115deg, #0A0C0D 0%, #14181A 22%, #1D2224 45%, #16222A 62%, #1A2120 80%, #0A0C0D 100%) 0 50% / 300% 100% fixed; animation: bgshift 60s ease-in-out infinite alternate; } }
 :root[data-theme="dark"] body { background: linear-gradient(115deg, #0A0C0D 0%, #14181A 22%, #1D2224 45%, #16222A 62%, #1A2120 80%, #0A0C0D 100%) 0 50% / 300% 100% fixed; animation: bgshift 60s ease-in-out infinite alternate; }
 @media (prefers-reduced-motion: reduce) { :root body { animation: none !important; } }
-.wrap { max-width: 1020px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+.wrap { max-width: none; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
 .bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 .theme-btn { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; padding: 0; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, .4); background: rgba(0, 0, 0, .6); color: #FFFFFF; cursor: pointer; display: grid; place-items: center; }
 .theme-btn:hover { border-color: #FFFFFF; }
@@ -42,7 +40,7 @@ header { position: relative; }
 .brand.live { transition: none; }
 .brand::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: var(--sh, 0); transition: opacity .3s; background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .3), transparent 55%); }
 .brand { display: block; background: var(--brand-bg); border-radius: 20px; overflow: hidden; }
-.brand img { display: block; width: 100%; height: auto; aspect-ratio: 21 / 8; object-fit: cover; }
+.brand img { display: block; width: 100%; height: auto; aspect-ratio: 21 / 8; object-fit: contain; background: #000; }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .btn { font: inherit; font-weight: 600; background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 12px; padding: 12px 20px; cursor: pointer; text-decoration: none; display: inline-block; text-align: center; }
 .actions .hint { color: var(--muted); font-size: 14px; align-self: center; }
@@ -150,7 +148,7 @@ a.card:focus-visible { transform: scale(1.04); z-index: 3; }
 .dialog p { margin: 0; color: var(--muted); }
 .dialog .btn { align-self: flex-start; }
 .find { margin-bottom: 16px; }
-.page.one { grid-template-columns: minmax(0, 1fr); max-width: 640px; margin-inline: auto; gap: 20px; }
+.page.one { grid-template-columns: minmax(0, 1fr); max-width: 900px; margin-inline: auto; gap: 20px; }
 .tower { margin: 28px auto 0; max-width: 260px; text-align: center; }
 .tw-t { margin: 0 0 8px; font-weight: 700; }
 .tw-box { height: 190px; display: flex; flex-direction: column-reverse; align-items: center; border-bottom: 4px solid var(--line); overflow: hidden; }
@@ -167,6 +165,8 @@ a.card:focus-visible { transform: scale(1.04); z-index: 3; }
 .cu-ctitle { flex: 1 1 100%; width: 100%; }
 .buyrow { display: flex; flex-wrap: wrap; gap: 10px; }
 #view-checkout.cfg .h2-row, #view-checkout.cfg #co-acts, #view-checkout.cfg #co-view, #view-checkout.cfg #h2-saved { display: none !important; }
+#view-checkout.buy .h2-row, #view-checkout.buy #co-view, #view-checkout.buy #h2-saved, #view-checkout.buy #co-tip-add, #view-checkout.buy #co-copy, #view-checkout.buy #co-mail, #view-checkout.buy #co-out h3, #view-checkout.buy #co-msg, #view-checkout.buy #co-out .hint, #view-checkout.buy #co-out .mail { display: none !important; }
+#co-viewrow { display: none !important; }
 #co-final { min-width: 200px; }
 #co-final[disabled] { background: var(--line); color: var(--muted); border-color: var(--line); opacity: .7; cursor: not-allowed; }
 .rest { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
@@ -188,8 +188,9 @@ a.card:focus-visible { transform: scale(1.04); z-index: 3; }
 .toast { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 60; background: var(--ink); color: var(--bg); padding: 12px 18px; border-radius: 999px; font-weight: 600; font-size: 14px; box-shadow: 0 8px 24px rgba(0, 0, 0, .3); white-space: nowrap; }
 .toast a { color: inherit; text-decoration: underline; margin-left: 4px; }
 .cdrawer-bg { position: fixed; inset: 0; background: rgba(0, 0, 0, .45); z-index: 70; opacity: 0; transition: opacity .25s; }
-.cdrawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(400px, 92vw); z-index: 71; background: var(--surface); color: var(--ink); border-left: 1px solid var(--line); box-shadow: -12px 0 32px rgba(0, 0, 0, .35); display: flex; flex-direction: column; transform: translateX(105%); transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+.cdrawer { position: fixed; top: 0; right: 0; bottom: 0; width: 94vw; z-index: 71; background: var(--surface); color: var(--ink); border-left: 1px solid var(--line); box-shadow: -12px 0 32px rgba(0, 0, 0, .35); display: flex; flex-direction: column; transform: translateX(105%); transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
 .cdrawer.on { transform: none; }
+#cd-body, #cd-foot { width: 100%; max-width: 980px; margin-left: auto; margin-right: auto; box-sizing: border-box; }
 .cdrawer-bg.on { opacity: 1; }
 .cd-head { display: flex; justify-content: space-between; align-items: center; padding: 16px 18px; border-bottom: 1px solid var(--line); }
 .cd-head h2 { font-size: 20px; }
@@ -678,7 +679,7 @@ h1, h2, h3 { text-wrap: balance; }
 @media (prefers-reduced-motion: reduce) { .ld-head, .ld-rise, .ly, .ld-bar i { animation: none; } .ly { opacity: 1; } .ld-bar i { transform: none; } }
 /* ---- Fancy polish layer ---- */
 /* Smaller product cards */
-@media (min-width: 761px) { .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px 12px; } }
+@media (min-width:761px){.grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}}
 #grid .card .img { aspect-ratio: 1 / 1; }
 #grid .card .body { padding: 10px 12px 12px; }
 #grid .card .name { font-size: 14.5px; line-height: 1.25; }
@@ -701,6 +702,9 @@ h1, h2, h3 { text-wrap: balance; }
 @media (max-width: 900px) { .xmas-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .xmas-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .xbox { animation: none; transition: none; } .xbox:hover { transform: none; } }
+.cd-step { display: flex; align-items: center; gap: 8px; margin: 10px 0 4px; font-size: 15px; font-weight: 700; }
+.cd-step span { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 13px; }
+.cd-hint { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
 .cd-name { display: grid; gap: 3px; font-size: 13px; margin-bottom: 12px; }
 .cd-name input { padding: 8px 10px; }
 .cd-addr { display: grid; grid-template-columns: minmax(0, 1fr) 110px; gap: 8px; margin-bottom: 6px; }
@@ -1035,7 +1039,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
 
   <!-- CHECKOUT -->
   <main id="view-checkout" hidden>
-    <a class="back" href="#home">&larr; Back to products</a>
+    <a class="back" id="co-back" href="#home">&larr; Back to products</a>
     <section class="page one" id="co-page">
       <div>
         <h2 style="margin-bottom:44px">Checkout</h2>
@@ -1567,7 +1571,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
   <a class="back" href="#start">&larr; Back to home</a>
   <section>
     <h2 style="margin-bottom:6px">&#127876; Christmas decor</h2>
-    <p class="lead">Ten festive pieces on their way to the shop. Check back soon.</p>
+    <p class="lead">Order a name ornament now. Ten more festive pieces are on their way, check back soon.</p>
     <div class="xmas-grid" id="xmas-grid"></div>
   </section>
 </main>
@@ -1756,10 +1760,10 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
     'tomato-twist-fidget': { name: 'Tomato twist fidget', price: '4.50 €', value: 4.5, note: '', made: false, img: 'tomato.png', alt: 'Red tomato-shaped 3D print next to a green twisted stem piece', parts: [['tomato', 'Tomato'], ['stem', 'Stem']] },
     'grabber-fidget': { name: 'Grabber fidget', price: '4.50 €', value: 4.5, note: '', made: false, img: 'grabber.png', alt: 'Black 3D printed grabber fidget with two hexagon handles', neon: true },
     'lego-speed-champions-stand-print': { name: 'LEGO speed champions stand print', price: '4 €', value: 4, note: '', made: false, img: 'stand.png', alt: 'Black stand with a small studded brick plate on the front' },
-    'name-ornament': { name: 'Name ornament', price: '4 €', value: 4, note: '', made: true, engrave: true, img: 'ornament.png', alt: 'Blue round forest Christmas tree ornament with a bell, pine branches and little trees, next to a paw ornament', sizes: { large: { label: 'Forest', price: '4 €', value: 4, img: 'ornament.png', alt: 'Blue round forest Christmas tree ornament with a bell, pine branches and little trees' }, small: { label: 'Paw', price: '4 €', value: 4, img: 'ornament.png', alt: 'Blue paw-shaped Christmas tree ornament with a small tree and star' } } },
+    'name-ornament': { region: 'christmas', name: 'Name ornament', price: '4 €', value: 4, note: '', made: true, engrave: true, img: 'ornament.png', alt: 'Blue round forest Christmas tree ornament with a bell, pine branches and little trees, next to a paw ornament', sizes: { large: { label: 'Forest', price: '4 €', value: 4, img: 'ornament.png', alt: 'Blue round forest Christmas tree ornament with a bell, pine branches and little trees' }, small: { label: 'Paw', price: '4 €', value: 4, img: 'ornament.png', alt: 'Blue paw-shaped Christmas tree ornament with a small tree and star' } } },
     'cat-phone-stand': { name: 'Cat phone stand', price: '3 €', value: 3, note: '', made: true, img: 'cat1.jpg', images: ['cat1.jpg', 'cat2.jpg', 'cat3.jpg', 'cat4.jpg', 'cat5.jpg'], alts: ['Front view of a green 3D printed cat shaped phone stand with a round button on the base', 'Front view of the green cat phone stand on a printer plate', 'Side view of the green cat phone stand showing the slot for the phone', 'Other side view of the green cat phone stand', 'View from above of the green cat phone stand'], alt: 'Green 3D printed cat shaped phone stand with big eyes and long whiskers' },
-    'five-keys-clicker': { name: 'Five keys clicker', price: '5 €', value: 5, note: '', made: true, img: 'clicker5.jpg', alt: 'Side view of a blue and green 3D printed clicker with five keys and see-through switches, sitting on a printer plate' },
-    'single-clicker': { name: 'Single clicker', price: '1 €', value: 1, note: '', made: true, img: 'clicker1.jpg', alt: 'Red 3D printed single key clicker with a clear switch, sitting on a printer plate' }
+    'five-keys-clicker': { region: 'clickers', name: 'Five keys clicker', price: '5 €', value: 5, note: '', made: true, img: 'clicker5.jpg', alt: 'Side view of a blue and green 3D printed clicker with five keys and see-through switches, sitting on a printer plate' },
+    'single-clicker': { region: 'clickers', name: 'Single clicker', price: '1 €', value: 1, note: '', made: true, img: 'clicker1.jpg', alt: 'Red 3D printed single key clicker with a clear switch, sitting on a printer plate' }
   };
   /* Christmas sale: everything is 15% off (vault items keep their secret prices) */
   (function () {
@@ -1848,7 +1852,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
   /* Home grid: products on sale first, then everything sorted from most to least expensive */
   /* The product of the day changes every day, the same for everyone */
   function pickOfDay() {
-    var ids = Object.keys(PRODUCTS).filter(function (id) { return !PRODUCTS[id].secret; }).sort();
+    var ids = Object.keys(PRODUCTS).filter(function (id) { return !PRODUCTS[id].secret && !PRODUCTS[id].region; }).sort();
     var d = new Date();
     var day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
     return ids[day % ids.length];
@@ -1869,7 +1873,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
     var grid = $('grid');
     var slot = grid.querySelector('.card.empty');
     var todays = pickOfDay();
-    Object.keys(PRODUCTS).filter(function (id) { return !PRODUCTS[id].secret; }).sort(function (a, b) {
+    Object.keys(PRODUCTS).filter(function (id) { return !PRODUCTS[id].secret && !PRODUCTS[id].region; }).sort(function (a, b) {
       var sa = PRODUCTS[a].oldPrice ? 1 : 0;
       var sb = PRODUCTS[b].oldPrice ? 1 : 0;
       if (sa !== sb) { return sb - sa; }
@@ -2417,7 +2421,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
 
   /* Surprise me: shuffles through the products, slows down and lands on one */
   var spinTimer = null;
-  function spinIds() { return Object.keys(PRODUCTS).filter(function (id) { return !PRODUCTS[id].secret; }); }
+  function spinIds() { return Object.keys(PRODUCTS).filter(function (id) { return !PRODUCTS[id].secret && !PRODUCTS[id].region; }); }
   function showPick(id) {
     var p = PRODUCTS[id];
     $('sp-img').setAttribute('src', p.img);
@@ -2673,7 +2677,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
     function st(t) { if (t0 === null) { t0 = t; } var k = Math.min(1, (t - t0) / 1200); k = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(to * k); if (k < 1) { requestAnimationFrame(st); } }
     requestAnimationFrame(st);
   }
-  statCount($('st-prints-n'), Object.keys(PRODUCTS).filter(function (id) { return !PRODUCTS[id].secret; }).length);
+  statCount($('st-prints-n'), Object.keys(PRODUCTS).filter(function (id) { return !PRODUCTS[id].secret && !PRODUCTS[id].region; }).length);
   function secretRender() {
     var ds = $('secret-card').querySelectorAll('.digit');
     for (var i = 0; i < 4; i++) { ds[i].textContent = secretDigits[i]; }
@@ -2782,8 +2786,10 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
     if (!$('viewer').hidden) { $('viewer').hidden = true; }
     if (!$('surprise').hidden) { clearTimeout(spinTimer); $('surprise').hidden = true; }
   }
+  function regionHash(id) { var r = PRODUCTS[id] && PRODUCTS[id].region; return r === 'clickers' ? '#clickers' : (r === 'christmas' ? '#christmas' : '#home'); }
   function showCheckout() {
     var p = eff(PRODUCTS[current]);
+    (function () { var bk = $('co-back'), r = PRODUCTS[current].region; bk.href = regionHash(current); bk.textContent = r === 'clickers' ? '\u2190 Back to Clickers' : (r === 'christmas' ? '\u2190 Back to Christmas decor' : '\u2190 Back to products'); })();
     $('co-name').textContent = p.name;
     $('co-price').textContent = p.price + (p.note ? ' (' + p.note + ')' : '');
     wcSet('co', p.price, p.name);
@@ -3373,7 +3379,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
 
   /* Spanish version + share */
   (function () {
-    var X = {"D": {"Full name": "Nombre completo", "Your full name": "Tu nombre completo", "Random": "Aleatorio", "Back to home": "Volver al inicio", "Clickers": "Clickers", "Five keys clicker": "Clicker de cinco teclas", "Single clicker": "Clicker de una tecla", "Pick a clicker to see it up close and order it.": "Elige un clicker para verlo de cerca y pedirlo.", "Forest": "Bosque", "Paw": "Pata", "(all products are 3D printed)": "(todos los productos están impresos en 3D)", "My hearts": "Mis favoritos", "Compare": "Comparar", "Gift ideas": "Ideas de regalo", "My orders": "Mis pedidos", "Under 3 €": "Menos de 3 €", "Sort": "Ordenar", "Price: high to low": "Precio: de mayor a menor", "Price: low to high": "Precio: de menor a mayor", "A to Z": "De la A a la Z", "Filter and sort": "Filtrar y ordenar", "Sort products": "Ordenar piezas", "Product of the week": "Pieza de la semana", "The products you hearted on this device.": "Las piezas que marcaste con corazón en este dispositivo.", "You have not hearted any product yet. Tap the heart on a product's page to save it here.": "Aún no has marcado ninguna pieza. Toca el corazón en la página de una pieza para guardarla aquí.", "Pick two products to see them side by side.": "Elige dos piezas para verlas lado a lado.", "First product": "Primera pieza", "Second product": "Segunda pieza", "Products grouped by who they could be for.": "Piezas agrupadas según para quién podrían ser.", "For gamers": "Para jugadores", "For LEGO fans": "Para fans de LEGO", "For your desk": "Para tu escritorio", "For fidgeters": "Para inquietos", "For Christmas": "Para Navidad", "For a laugh": "Para reír", "Price": "Precio", "Yes": "Sí", "No": "No", "Sizes": "Tamaños", "Small and Large": "Pequeño y grande", "One size": "Un solo tamaño", "Pictures": "Fotos", "See this product": "Ver esta pieza", "The order messages you prepared on this device. Nothing is stored anywhere else.": "Los mensajes de pedido que preparaste en este dispositivo. No se guarda nada en ningún otro sitio.", "Clear history": "Borrar historial", "No orders yet.": "Aún no hay pedidos.", "Thank you!": "¡Gracias!", "Your message is ready. Send it from your email app and we will see it. Thank you for choosing Pixo.": "Tu mensaje está listo. Envíalo desde tu app de correo y lo veremos. Gracias por elegir Pixo.", "Follow us on TikTok": "Síguenos en TikTok", "Close": "Cerrar", "Skip to the products": "Saltar a las piezas", "Is it a gift?": "¿Es un regalo?", "A short note for the card": "Una nota corta para la tarjeta", "Larger text": "Texto más grande", "Makes the text bigger and easier to read. Off by default.": "Hace el texto más grande y fácil de leer. Desactivado por defecto.", "Sounds": "Sonidos", "A soft chime when you add to cart or heart a product. Off by default.": "Un sonido suave al añadir al carrito o marcar una pieza. Desactivado por defecto.", "Warming up the printer…": "Calentando la impresora…", "View cart": "Ver carrito", "Custom 3D prints": "Impresiones 3D personalizadas", "From digital to physical": "De lo digital a lo físico", "Pick a product, or ask for your own.": "Elige una pieza o pide la tuya.", "Open from 9AM to 8PM": "Abierto de 9:00 a 20:00", "Explore products →": "Ver las piezas →", "Make it yours": "Hazlo tuyo", "Disable snowing": "Quitar la nieve", "Enable snowing": "Activar la nieve", "Your first name": "Tu nombre", "(optional)": "(opcional)", "Forest green": "Verde bosque", "Ocean blue": "Azul océano", "Sunset orange": "Naranja atardecer", "Violet": "Violeta", "Ruby red": "Rojo rubí", "Gold": "Dorado", "Save": "Guardar", "Reset": "Restablecer", "Saved on this device only.": "Guardado solo en este dispositivo.", "Pick a colour to preview": "Elige un color para verlo", "Custom product products": "Pieza personalizada", "← Home": "← Inicio", "Products": "Piezas", "Surprise me": "Sorpréndeme", "No products match that. Try another word, or ask for a custom print.": "Ninguna pieza coincide. Prueba otra palabra o pide una pieza personalizada.", "Made to order": "Hecho por encargo", "Add to cart": "Añadir al carrito", "Buy now": "Comprar ya", "Today's pick": "Elección de hoy", "Next product": "Próxima pieza", "Coming soon": "Muy pronto", "Reviews": "Reseñas", "What should we add?": "¿Qué deberíamos añadir?", "Print your own tower": "Imprime tu propia torre", "Print a layer": "Imprimir una capa", "Start again": "Empezar de nuevo", "Secret": "Secreto", "Gubby figure": "Figura Gubby", "Order it": "Pedirlo", "← Back to products": "← Volver a las piezas", "Checkout": "Pedido", "Tap the product to see every picture": "Toca la pieza para ver todas las fotos", "YOUR ORDER": "TU PEDIDO", "View picture": "Ver foto", "Small": "Pequeño", "Large": "Grande", "Colours done. Add to cart or buy now.": "Colores listos. Añade al carrito o compra ya.", "Surprise colours": "Colores sorpresa", "Colour": "Color", "Purple": "Morado", "Dark green": "Verde oscuro", "Peach": "Melocotón", "Tan": "Beige", "Yellow": "Amarillo", "Honey yellow": "Amarillo miel", "Transparent": "Transparente", "White": "Blanco", "Bone white": "Blanco hueso", "Green": "Verde", "Brown": "Marrón", "Blue": "Azul", "Gray": "Gris", "Red": "Rojo", "Orange": "Naranja", "Black": "Negro", "Rainbow": "Arcoíris", "Neon green": "Verde neón", "(only one available)": "(solo uno disponible)", "Belly colour": "Color de la barriga", "Inside colour": "Color del interior", "Outside colour": "Color del exterior", "Tomato colour": "Color del tomate", "Stem colour": "Color del tallo", "Base colour": "Color de la base", "Bow colour": "Color del lazo", "Pupil colour": "Color de la pupila", "Body colour": "Color del cuerpo", "Your name": "Tu nombre", "What year and class are you in": "¿En qué curso y clase estás?", "Other": "Otro", "Which playground": "¿Qué patio?", "Basketball court": "Pista de baloncesto", "Volleyball court": "Pista de voleibol", "Lower playground": "Patio de abajo", "Shaded playground": "Patio con sombra", "When": "¿Cuándo?", "Start of day": "Inicio del día", "First break": "Primer recreo", "Lunch break": "Hora de comer", "End of day": "Fin del día", "Which gate": "¿Qué puerta?", "Lower gate": "Puerta de abajo", "Main gate": "Puerta principal", "Shaded playground gate": "Puerta del patio con sombra", "Anything else": "¿Algo más?", "Add tip": "Añadir propina", "No tip": "Sin propina", "Type your own": "Escribe la tuya", "Your order message": "Tu mensaje de pedido", "Copy message": "Copiar mensaje", "Open in email app": "Abrir en la app de correo", "(opening in Gmail works best)": "(abrir en Gmail funciona mejor)", "Send your message to": "Envía tu mensaje a", "Copy": "Copiar", "Doesn't go to Sunnyview?": "¿No vas a Sunnyview?", "my vinted": "mi Vinted", "Your cart": "Tu carrito", "Your cart is empty. Add a product and it will show up here.": "Tu carrito está vacío. Añade una pieza y aparecerá aquí.", "Almost done. Tell us where and when to meet.": "Casi listo. Dinos dónde y cuándo quedar.", "Tell us what you need. The largest size is 22 x 22 x 22 cm.": "Cuéntanos qué necesitas. El tamaño máximo es 22 x 22 x 22 cm.", "How many colours": "Cuántos colores", "Colour 1": "Color 1", "Colour 2": "Color 2", "Colour 3": "Color 3", "Colour 4": "Color 4", "Size in cm": "Tamaño en cm", "Maximum 22 x 22 x 22 (leave blank for default)": "Máximo 22 x 22 x 22 (déjalo en blanco para el tamaño por defecto)", "Width": "Ancho", "Depth": "Fondo", "Height": "Alto", "Your file": "Tu archivo", "STL or 3MF. Attach the same file to your email.": "STL o 3MF. Adjunta el mismo archivo a tu correo.", "I will pay (€)": "Pagaré (€)", "The final price can be discussed after you send your order.": "El precio final se puede hablar después de enviar tu pedido.", "This page cannot send your file. Attach your file to the email and send it to": "Esta página no puede enviar tu archivo. Adjúntalo al correo y envíalo a", "Settings": "Ajustes", "Switch things on or off. Your logo, dark mode, the products, Add to cart and Buy now always stay.": "Activa o desactiva cosas. El logo, el modo oscuro, las piezas, Añadir al carrito y Comprar ya siempre se quedan.", "Strip it all": "Quitarlo todo", "Bring it all back": "Devolverlo todo", "Welcome page": "Página de bienvenida", "The start page with the printer, the tree and the Explore button. Off: the site opens straight on the products.": "La página de inicio con la impresora, el árbol y el botón de explorar. Desactivada: la web abre directamente en las piezas.", "String lights": "Luces de Navidad", "The twinkling lights over the logo.": "Las luces parpadeantes sobre el logo.", "Christmas ribbon": "Cinta de Navidad", "The moving red banner with the countdown.": "La cinta roja en movimiento con la cuenta atrás.", "Christmas discount badge": "Insignia de descuento navideño", "The spinning 15% badge on the logo.": "La insignia giratoria del 15% en el logo.", "Snowflake badges": "Copos de nieve", "The little snowflakes on the products. The 15% off prices stay.": "Los copitos de las piezas. Los precios con 15% de descuento se mantienen.", "Santas": "Papás Noel", "The peeking Santas and the fishing Santa.": "Los Papás Noel asomados y el Papá Noel pescador.", "Winter village": "Pueblo de invierno", "The snowy village at the bottom of the page.": "El pueblo nevado al final de la página.", "Flying sleigh": "Trineo volador", "Santa and his reindeer flying around the page.": "Papá Noel y sus renos volando por la página.", "Falling snow": "Nieve cayendo", "The snow over the page.": "La nieve sobre la página.", "Product showcase": "Escaparate de la pieza", "The big floating product with pictures, size, heart and buttons at the top of checkout.": "La pieza grande flotante con fotos, tamaño, corazón y botones arriba del pedido.", "Water card": "Tarjeta de agua", "The decorative liquid-glass card on checkout and cart.": "La tarjeta decorativa de cristal líquido en el pedido y el carrito.", "Sparkles": "Destellos", "The snowflake trail and the burst when you add to cart.": "La estela de copos y la explosión al añadir al carrito.", "Card and logo effects": "Efectos de tarjetas y logo", "Hover lift, picture zoom, button shine, logo glint and the fade-in of the products.": "Elevación al pasar el ratón, zoom de la foto, brillo de botones, destello del logo y aparición de las piezas.", "Moving background": "Fondo en movimiento", "The slow dark background slide.": "El fondo oscuro que se desliza despacio.", "Search and Surprise me": "Buscar y Sorpréndeme", "The search box and the Surprise me button.": "El buscador y el botón Sorpréndeme.", "Extras on the products page": "Extras en la página de piezas", "The reviews and ideas buttons, the tower and the secret.": "Los botones de reseñas e ideas, la torre y el secreto.", "About us": "Sobre nosotros", "The About us box at the bottom.": "La caja Sobre nosotros al final.", "Footer": "Pie de página", "Contact, social links and the footer line.": "Contacto, redes sociales y la línea del pie.", "Back to top button": "Botón de volver arriba", "The snowflake button that scrolls you up.": "El botón de copo que te sube.", "No reviews yet. Be the first to write one.": "Aún no hay reseñas. Sé el primero en escribir una.", "Your rating": "Tu valoración", "1 star": "1 estrella", "2 stars": "2 estrellas", "3 stars": "3 estrellas", "4 stars": "4 estrellas", "5 stars": "5 estrellas", "Your review": "Tu reseña", "Post review": "Publicar reseña", "What people say": "Lo que dice la gente", "Tell us a product, a colour or anything else you would like to see.": "Cuéntanos una pieza, un color o cualquier otra cosa que te gustaría ver.", "Your idea": "Tu idea", "Your message": "Tu mensaje", "Pixo was founded in Málaga, Spain, and is run by two young entrepreneurs who love turning digital designs into real things you can hold. We make custom 3D prints, and we work in two ways. Some pieces are made to order, so you can ask for something that is just yours and we print it for you. Other pieces are ready-made and waiting in stock, so you can pick one and get it right away. Our products are for everyone, all ages and all genders, from fun fidgets and little gadgets to stands and figures. We add new pieces all the time, and you can follow every new product and see how it is made on TikTok, Instagram, Facebook and YouTube. Thank you for being here, and if you have an idea, we would love to bring it to life.": "Pixo se fundó en Málaga, España, y lo llevan dos jóvenes emprendedores a quienes les encanta convertir diseños digitales en cosas reales que puedes tocar. Hacemos impresiones 3D personalizadas y trabajamos de dos maneras. Algunas piezas se hacen por encargo, así que puedes pedir algo que sea solo tuyo y lo imprimimos para ti. Otras piezas ya están hechas y esperan en stock, así que puedes elegir una y tenerla enseguida. Nuestras piezas son para todo el mundo, de todas las edades y géneros, desde divertidos fidgets y pequeños gadgets hasta soportes y figuras. Añadimos piezas nuevas todo el tiempo, y puedes seguir cada pieza nueva y ver cómo se hace en TikTok, Instagram, Facebook y YouTube. Gracias por estar aquí, y si tienes una idea, nos encantaría hacerla realidad.", "📍 Where we are": "📍 Dónde estamos", "Pixo was founded in Málaga, Spain, by two young entrepreneurs.": "Pixo fue fundado en Málaga, España, por dos jóvenes emprendedores.", "🖨 What we make": "🖨 Qué hacemos", "Custom 3D prints for all ages and all genders: fidgets, gadgets, stands, figures and new pieces as we make them.": "Impresiones 3D personalizadas para todas las edades y géneros: fidgets, gadgets, soportes, figuras y piezas nuevas según las vamos haciendo.", "🎁 Two ways to get a product": "🎁 Dos formas de conseguir una pieza", "Made to order, designed around what you ask for, or ready-made in stock and ready to go.": "Por encargo, hecha según lo que pidas, o ya hecha en stock y lista para llevar.", "✨ From digital to physical": "✨ De lo digital a lo físico", "Every Pixo piece starts as a digital design and ends up as something real you can hold.": "Cada pieza de Pixo empieza como un diseño digital y acaba como algo real que puedes sostener.", "🎄 New pieces": "🎄 Piezas nuevas", "We keep adding new pieces, and you can watch them come to life on TikTok, our main place, and on our other pages.": "Seguimos añadiendo piezas nuevas, y puedes verlas cobrar vida en TikTok, nuestro sitio principal, y en nuestras otras páginas.", "💬 Say hello": "💬 Di hola", "Write to": "Escribe a", "or find us on TikTok, Instagram, Facebook and YouTube.": "o búscanos en TikTok, Instagram, Facebook y YouTube.", "Want something made? Send us your idea and we will print it.": "¿Quieres que hagamos algo? Envíanos tu idea y la imprimiremos.", "Pixo. From digital to physical.": "Pixo. De lo digital a lo físico.", "Contact:": "Contacto:", "Pause festive motion": "Pausar el movimiento navideño", "Your surprise product": "Tu pieza sorpresa", "Spin again": "Girar otra vez", "Close": "Cerrar", "Remember your file": "Recuerda tu archivo", "Please attach your STL or 3MF file to your email before you send it.": "Adjunta tu archivo STL o 3MF al correo antes de enviarlo.", "OK": "Vale", "Share": "Compartir", "Watch on TikTok": "Ver en TikTok", "Link copied.": "Enlace copiado.", "Saved on this device.": "Guardado en este dispositivo.", "Removed.": "Quitado.", "Pick your colours, then tap Add to cart.": "Elige tus colores y toca Añadir al carrito.", "3D print": "Impresión 3D", "Made to order · 3D print": "Hecho por encargo · impresión 3D", "Everything is switched off. Only the logo, dark mode and the products are left.": "Todo está desactivado. Solo quedan el logo, el modo oscuro y las piezas.", "Everything is back on.": "Todo está activado de nuevo.", "(only one)": "(solo uno)", "Loading Pixo": "Cargando Pixo", "Pixo home": "Inicio de Pixo", "Christmas discount: 15% off everything": "Descuento de Navidad: 15% en todo", "Switch to dark mode": "Cambiar a modo oscuro", "Switch to light mode": "Cambiar a modo claro", "Dark mode": "Modo oscuro", "Accent colour": "Color de acento", "Preview colour for the printer": "Color de vista previa de la impresora", "Search products": "Buscar piezas", "Previous image": "Imagen anterior", "Next image": "Imagen siguiente", "Previous picture": "Foto anterior", "Next picture": "Foto siguiente", "Reviews and ideas": "Reseñas e ideas", "Print a tower": "Imprimir una torre", "Close the secret and reset": "Cerrar el secreto y restablecer", "Open the pictures": "Abrir las fotos", "Pictures": "Fotos", "Size": "Tamaño", "Save this product": "Guardar esta pieza", "Back to top": "Volver arriba", "Rating from 1 to 5 stars": "Valoración de 1 a 5 estrellas", "Your tip in cents": "Tu propina en céntimos", "Feel free to tell us your year and class": "Cuéntanos tu curso y clase", "Feel free to tell us which playground": "Cuéntanos qué patio", "Tell us more": "Cuéntanos más", "What is this colour for? (e.g. body, base, eyes)": "¿Para qué es este color? (p. ej. cuerpo, base, ojos)", "Amount in euros": "Cantidad en euros", "Tell us more about your idea": "Cuéntanos más sobre tu idea", "What did you think of your product?": "¿Qué te pareció tu pieza?", "I would love to see...": "Me encantaría ver...", "e.g. Sam": "p. ej. Sam"}, "P": [["^(\\d+) products, made to order or ready in stock\\. Everything is 15% off for Christmas\\.$", "{1} piezas, por encargo o listas en stock. Todo tiene un 15% de descuento por Navidad."], ["^(\\d+) days until Christmas$", "{1} días hasta Navidad"], ["^1 day until Christmas$", "1 día hasta Navidad"], ["^Merry Christmas!$", "¡Feliz Navidad!"], ["^Christmas sale: 15% off every product$", "Rebajas de Navidad: 15% de descuento en todas las piezas"], ["^(\\d+) layers?$", "{1} capas"], ["^(\\d+) of (\\d+) done$", "{1} de {2} hechos"], ["^(\\d+) products?$", "{1} piezas"], ["^Add to cart: (.+)$", "Añadir al carrito: {1}"], ["^Buy now: (.+)$", "Comprar ya: {1}"], ["^View cart, (\\d+) items?$", "Ver carrito, {1} artículos"], ["^Small \\((.+)\\)$", "Pequeño ({1})"], ["^Image (\\d+) of (\\d+)$", "Imagen {1} de {2}"], ["^(.+) \\(only one\\)$", "{1} (solo uno)"], ["^Show picture (\\d+) of (\\d+)$", "Mostrar foto {1} de {2}"]], "S": [["❄ Christmas sale: 15% off (not the 50¢ products) ❄", "❄ Rebajas de Navidad: 15% en todas las piezas ❄"], ["days until Christmas", "días hasta Navidad"], ["Christmas sale: 15% off every product", "Rebajas de Navidad: 15% en todas las piezas"]]};
+    var X = {"D": {"Your name": "Tu nombre", "Your order": "Tu pedido", "Delivery": "Env\u00edo", "Pay": "Pagar", "Who is the order for? (as it should appear on the parcel)": "\u00bfPara qui\u00e9n es el pedido? (como debe aparecer en el paquete)", "Postcode (for the delivery price)": "C\u00f3digo postal (para el precio del env\u00edo)", "Customs fees": "Tasas de aduana", "Full name": "Nombre completo", "Your full name": "Tu nombre completo", "Random": "Aleatorio", "Back to home": "Volver al inicio", "Clickers": "Clickers", "Five keys clicker": "Clicker de cinco teclas", "Single clicker": "Clicker de una tecla", "Order a name ornament now. Ten more festive pieces are on their way, check back soon.": "Pide ya tu adorno con nombre. Diez piezas festivas m\u00e1s est\u00e1n en camino, vuelve pronto.", "Back to Clickers": "Volver a Clickers", "Back to Christmas decor": "Volver a decoraci\u00f3n navide\u00f1a", "Pick a clicker to see it up close and order it.": "Elige un clicker para verlo de cerca y pedirlo.", "Forest": "Bosque", "Paw": "Pata", "(all products are 3D printed)": "(todos los productos están impresos en 3D)", "My hearts": "Mis favoritos", "Compare": "Comparar", "Gift ideas": "Ideas de regalo", "My orders": "Mis pedidos", "Under 3 €": "Menos de 3 €", "Sort": "Ordenar", "Price: high to low": "Precio: de mayor a menor", "Price: low to high": "Precio: de menor a mayor", "A to Z": "De la A a la Z", "Filter and sort": "Filtrar y ordenar", "Sort products": "Ordenar piezas", "Product of the week": "Pieza de la semana", "The products you hearted on this device.": "Las piezas que marcaste con corazón en este dispositivo.", "You have not hearted any product yet. Tap the heart on a product's page to save it here.": "Aún no has marcado ninguna pieza. Toca el corazón en la página de una pieza para guardarla aquí.", "Pick two products to see them side by side.": "Elige dos piezas para verlas lado a lado.", "First product": "Primera pieza", "Second product": "Segunda pieza", "Products grouped by who they could be for.": "Piezas agrupadas según para quién podrían ser.", "For gamers": "Para jugadores", "For LEGO fans": "Para fans de LEGO", "For your desk": "Para tu escritorio", "For fidgeters": "Para inquietos", "For Christmas": "Para Navidad", "For a laugh": "Para reír", "Price": "Precio", "Yes": "Sí", "No": "No", "Sizes": "Tamaños", "Small and Large": "Pequeño y grande", "One size": "Un solo tamaño", "Pictures": "Fotos", "See this product": "Ver esta pieza", "The order messages you prepared on this device. Nothing is stored anywhere else.": "Los mensajes de pedido que preparaste en este dispositivo. No se guarda nada en ningún otro sitio.", "Clear history": "Borrar historial", "No orders yet.": "Aún no hay pedidos.", "Thank you!": "¡Gracias!", "Your message is ready. Send it from your email app and we will see it. Thank you for choosing Pixo.": "Tu mensaje está listo. Envíalo desde tu app de correo y lo veremos. Gracias por elegir Pixo.", "Follow us on TikTok": "Síguenos en TikTok", "Close": "Cerrar", "Skip to the products": "Saltar a las piezas", "Is it a gift?": "¿Es un regalo?", "A short note for the card": "Una nota corta para la tarjeta", "Larger text": "Texto más grande", "Makes the text bigger and easier to read. Off by default.": "Hace el texto más grande y fácil de leer. Desactivado por defecto.", "Sounds": "Sonidos", "A soft chime when you add to cart or heart a product. Off by default.": "Un sonido suave al añadir al carrito o marcar una pieza. Desactivado por defecto.", "Warming up the printer…": "Calentando la impresora…", "View cart": "Ver carrito", "Custom 3D prints": "Impresiones 3D personalizadas", "From digital to physical": "De lo digital a lo físico", "Pick a product, or ask for your own.": "Elige una pieza o pide la tuya.", "Open from 9AM to 8PM": "Abierto de 9:00 a 20:00", "Explore products →": "Ver las piezas →", "Make it yours": "Hazlo tuyo", "Disable snowing": "Quitar la nieve", "Enable snowing": "Activar la nieve", "Your first name": "Tu nombre", "(optional)": "(opcional)", "Forest green": "Verde bosque", "Ocean blue": "Azul océano", "Sunset orange": "Naranja atardecer", "Violet": "Violeta", "Ruby red": "Rojo rubí", "Gold": "Dorado", "Save": "Guardar", "Reset": "Restablecer", "Saved on this device only.": "Guardado solo en este dispositivo.", "Pick a colour to preview": "Elige un color para verlo", "Custom product products": "Pieza personalizada", "← Home": "← Inicio", "Products": "Piezas", "Surprise me": "Sorpréndeme", "No products match that. Try another word, or ask for a custom print.": "Ninguna pieza coincide. Prueba otra palabra o pide una pieza personalizada.", "Made to order": "Hecho por encargo", "Add to cart": "Añadir al carrito", "Buy now": "Comprar ya", "Today's pick": "Elección de hoy", "Next product": "Próxima pieza", "Coming soon": "Muy pronto", "Reviews": "Reseñas", "What should we add?": "¿Qué deberíamos añadir?", "Print your own tower": "Imprime tu propia torre", "Print a layer": "Imprimir una capa", "Start again": "Empezar de nuevo", "Secret": "Secreto", "Gubby figure": "Figura Gubby", "Order it": "Pedirlo", "← Back to products": "← Volver a las piezas", "Checkout": "Pedido", "Tap the product to see every picture": "Toca la pieza para ver todas las fotos", "YOUR ORDER": "TU PEDIDO", "View picture": "Ver foto", "Small": "Pequeño", "Large": "Grande", "Colours done. Add to cart or buy now.": "Colores listos. Añade al carrito o compra ya.", "Surprise colours": "Colores sorpresa", "Colour": "Color", "Purple": "Morado", "Dark green": "Verde oscuro", "Peach": "Melocotón", "Tan": "Beige", "Yellow": "Amarillo", "Honey yellow": "Amarillo miel", "Transparent": "Transparente", "White": "Blanco", "Bone white": "Blanco hueso", "Green": "Verde", "Brown": "Marrón", "Blue": "Azul", "Gray": "Gris", "Red": "Rojo", "Orange": "Naranja", "Black": "Negro", "Rainbow": "Arcoíris", "Neon green": "Verde neón", "(only one available)": "(solo uno disponible)", "Belly colour": "Color de la barriga", "Inside colour": "Color del interior", "Outside colour": "Color del exterior", "Tomato colour": "Color del tomate", "Stem colour": "Color del tallo", "Base colour": "Color de la base", "Bow colour": "Color del lazo", "Pupil colour": "Color de la pupila", "Body colour": "Color del cuerpo", "Your name": "Tu nombre", "What year and class are you in": "¿En qué curso y clase estás?", "Other": "Otro", "Which playground": "¿Qué patio?", "Basketball court": "Pista de baloncesto", "Volleyball court": "Pista de voleibol", "Lower playground": "Patio de abajo", "Shaded playground": "Patio con sombra", "When": "¿Cuándo?", "Start of day": "Inicio del día", "First break": "Primer recreo", "Lunch break": "Hora de comer", "End of day": "Fin del día", "Which gate": "¿Qué puerta?", "Lower gate": "Puerta de abajo", "Main gate": "Puerta principal", "Shaded playground gate": "Puerta del patio con sombra", "Anything else": "¿Algo más?", "Add tip": "Añadir propina", "No tip": "Sin propina", "Type your own": "Escribe la tuya", "Your order message": "Tu mensaje de pedido", "Copy message": "Copiar mensaje", "Open in email app": "Abrir en la app de correo", "(opening in Gmail works best)": "(abrir en Gmail funciona mejor)", "Send your message to": "Envía tu mensaje a", "Copy": "Copiar", "Doesn't go to Sunnyview?": "¿No vas a Sunnyview?", "my vinted": "mi Vinted", "Your cart": "Tu carrito", "Your cart is empty. Add a product and it will show up here.": "Tu carrito está vacío. Añade una pieza y aparecerá aquí.", "Almost done. Tell us where and when to meet.": "Casi listo. Dinos dónde y cuándo quedar.", "Tell us what you need. The largest size is 22 x 22 x 22 cm.": "Cuéntanos qué necesitas. El tamaño máximo es 22 x 22 x 22 cm.", "How many colours": "Cuántos colores", "Colour 1": "Color 1", "Colour 2": "Color 2", "Colour 3": "Color 3", "Colour 4": "Color 4", "Size in cm": "Tamaño en cm", "Maximum 22 x 22 x 22 (leave blank for default)": "Máximo 22 x 22 x 22 (déjalo en blanco para el tamaño por defecto)", "Width": "Ancho", "Depth": "Fondo", "Height": "Alto", "Your file": "Tu archivo", "STL or 3MF. Attach the same file to your email.": "STL o 3MF. Adjunta el mismo archivo a tu correo.", "I will pay (€)": "Pagaré (€)", "The final price can be discussed after you send your order.": "El precio final se puede hablar después de enviar tu pedido.", "This page cannot send your file. Attach your file to the email and send it to": "Esta página no puede enviar tu archivo. Adjúntalo al correo y envíalo a", "Settings": "Ajustes", "Switch things on or off. Your logo, dark mode, the products, Add to cart and Buy now always stay.": "Activa o desactiva cosas. El logo, el modo oscuro, las piezas, Añadir al carrito y Comprar ya siempre se quedan.", "Strip it all": "Quitarlo todo", "Bring it all back": "Devolverlo todo", "Welcome page": "Página de bienvenida", "The start page with the printer, the tree and the Explore button. Off: the site opens straight on the products.": "La página de inicio con la impresora, el árbol y el botón de explorar. Desactivada: la web abre directamente en las piezas.", "String lights": "Luces de Navidad", "The twinkling lights over the logo.": "Las luces parpadeantes sobre el logo.", "Christmas ribbon": "Cinta de Navidad", "The moving red banner with the countdown.": "La cinta roja en movimiento con la cuenta atrás.", "Christmas discount badge": "Insignia de descuento navideño", "The spinning 15% badge on the logo.": "La insignia giratoria del 15% en el logo.", "Snowflake badges": "Copos de nieve", "The little snowflakes on the products. The 15% off prices stay.": "Los copitos de las piezas. Los precios con 15% de descuento se mantienen.", "Santas": "Papás Noel", "The peeking Santas and the fishing Santa.": "Los Papás Noel asomados y el Papá Noel pescador.", "Winter village": "Pueblo de invierno", "The snowy village at the bottom of the page.": "El pueblo nevado al final de la página.", "Flying sleigh": "Trineo volador", "Santa and his reindeer flying around the page.": "Papá Noel y sus renos volando por la página.", "Falling snow": "Nieve cayendo", "The snow over the page.": "La nieve sobre la página.", "Product showcase": "Escaparate de la pieza", "The big floating product with pictures, size, heart and buttons at the top of checkout.": "La pieza grande flotante con fotos, tamaño, corazón y botones arriba del pedido.", "Water card": "Tarjeta de agua", "The decorative liquid-glass card on checkout and cart.": "La tarjeta decorativa de cristal líquido en el pedido y el carrito.", "Sparkles": "Destellos", "The snowflake trail and the burst when you add to cart.": "La estela de copos y la explosión al añadir al carrito.", "Card and logo effects": "Efectos de tarjetas y logo", "Hover lift, picture zoom, button shine, logo glint and the fade-in of the products.": "Elevación al pasar el ratón, zoom de la foto, brillo de botones, destello del logo y aparición de las piezas.", "Moving background": "Fondo en movimiento", "The slow dark background slide.": "El fondo oscuro que se desliza despacio.", "Search and Surprise me": "Buscar y Sorpréndeme", "The search box and the Surprise me button.": "El buscador y el botón Sorpréndeme.", "Extras on the products page": "Extras en la página de piezas", "The reviews and ideas buttons, the tower and the secret.": "Los botones de reseñas e ideas, la torre y el secreto.", "About us": "Sobre nosotros", "The About us box at the bottom.": "La caja Sobre nosotros al final.", "Footer": "Pie de página", "Contact, social links and the footer line.": "Contacto, redes sociales y la línea del pie.", "Back to top button": "Botón de volver arriba", "The snowflake button that scrolls you up.": "El botón de copo que te sube.", "No reviews yet. Be the first to write one.": "Aún no hay reseñas. Sé el primero en escribir una.", "Your rating": "Tu valoración", "1 star": "1 estrella", "2 stars": "2 estrellas", "3 stars": "3 estrellas", "4 stars": "4 estrellas", "5 stars": "5 estrellas", "Your review": "Tu reseña", "Post review": "Publicar reseña", "What people say": "Lo que dice la gente", "Tell us a product, a colour or anything else you would like to see.": "Cuéntanos una pieza, un color o cualquier otra cosa que te gustaría ver.", "Your idea": "Tu idea", "Your message": "Tu mensaje", "Pixo was founded in Málaga, Spain, and is run by two young entrepreneurs who love turning digital designs into real things you can hold. We make custom 3D prints, and we work in two ways. Some pieces are made to order, so you can ask for something that is just yours and we print it for you. Other pieces are ready-made and waiting in stock, so you can pick one and get it right away. Our products are for everyone, all ages and all genders, from fun fidgets and little gadgets to stands and figures. We add new pieces all the time, and you can follow every new product and see how it is made on TikTok, Instagram, Facebook and YouTube. Thank you for being here, and if you have an idea, we would love to bring it to life.": "Pixo se fundó en Málaga, España, y lo llevan dos jóvenes emprendedores a quienes les encanta convertir diseños digitales en cosas reales que puedes tocar. Hacemos impresiones 3D personalizadas y trabajamos de dos maneras. Algunas piezas se hacen por encargo, así que puedes pedir algo que sea solo tuyo y lo imprimimos para ti. Otras piezas ya están hechas y esperan en stock, así que puedes elegir una y tenerla enseguida. Nuestras piezas son para todo el mundo, de todas las edades y géneros, desde divertidos fidgets y pequeños gadgets hasta soportes y figuras. Añadimos piezas nuevas todo el tiempo, y puedes seguir cada pieza nueva y ver cómo se hace en TikTok, Instagram, Facebook y YouTube. Gracias por estar aquí, y si tienes una idea, nos encantaría hacerla realidad.", "📍 Where we are": "📍 Dónde estamos", "Pixo was founded in Málaga, Spain, by two young entrepreneurs.": "Pixo fue fundado en Málaga, España, por dos jóvenes emprendedores.", "🖨 What we make": "🖨 Qué hacemos", "Custom 3D prints for all ages and all genders: fidgets, gadgets, stands, figures and new pieces as we make them.": "Impresiones 3D personalizadas para todas las edades y géneros: fidgets, gadgets, soportes, figuras y piezas nuevas según las vamos haciendo.", "🎁 Two ways to get a product": "🎁 Dos formas de conseguir una pieza", "Made to order, designed around what you ask for, or ready-made in stock and ready to go.": "Por encargo, hecha según lo que pidas, o ya hecha en stock y lista para llevar.", "✨ From digital to physical": "✨ De lo digital a lo físico", "Every Pixo piece starts as a digital design and ends up as something real you can hold.": "Cada pieza de Pixo empieza como un diseño digital y acaba como algo real que puedes sostener.", "🎄 New pieces": "🎄 Piezas nuevas", "We keep adding new pieces, and you can watch them come to life on TikTok, our main place, and on our other pages.": "Seguimos añadiendo piezas nuevas, y puedes verlas cobrar vida en TikTok, nuestro sitio principal, y en nuestras otras páginas.", "💬 Say hello": "💬 Di hola", "Write to": "Escribe a", "or find us on TikTok, Instagram, Facebook and YouTube.": "o búscanos en TikTok, Instagram, Facebook y YouTube.", "Want something made? Send us your idea and we will print it.": "¿Quieres que hagamos algo? Envíanos tu idea y la imprimiremos.", "Pixo. From digital to physical.": "Pixo. De lo digital a lo físico.", "Contact:": "Contacto:", "Pause festive motion": "Pausar el movimiento navideño", "Your surprise product": "Tu pieza sorpresa", "Spin again": "Girar otra vez", "Close": "Cerrar", "Remember your file": "Recuerda tu archivo", "Please attach your STL or 3MF file to your email before you send it.": "Adjunta tu archivo STL o 3MF al correo antes de enviarlo.", "OK": "Vale", "Share": "Compartir", "Watch on TikTok": "Ver en TikTok", "Link copied.": "Enlace copiado.", "Saved on this device.": "Guardado en este dispositivo.", "Removed.": "Quitado.", "Pick your colours, then tap Add to cart.": "Elige tus colores y toca Añadir al carrito.", "3D print": "Impresión 3D", "Made to order · 3D print": "Hecho por encargo · impresión 3D", "Everything is switched off. Only the logo, dark mode and the products are left.": "Todo está desactivado. Solo quedan el logo, el modo oscuro y las piezas.", "Everything is back on.": "Todo está activado de nuevo.", "(only one)": "(solo uno)", "Loading Pixo": "Cargando Pixo", "Pixo home": "Inicio de Pixo", "Christmas discount: 15% off everything": "Descuento de Navidad: 15% en todo", "Switch to dark mode": "Cambiar a modo oscuro", "Switch to light mode": "Cambiar a modo claro", "Dark mode": "Modo oscuro", "Accent colour": "Color de acento", "Preview colour for the printer": "Color de vista previa de la impresora", "Search products": "Buscar piezas", "Previous image": "Imagen anterior", "Next image": "Imagen siguiente", "Previous picture": "Foto anterior", "Next picture": "Foto siguiente", "Reviews and ideas": "Reseñas e ideas", "Print a tower": "Imprimir una torre", "Close the secret and reset": "Cerrar el secreto y restablecer", "Open the pictures": "Abrir las fotos", "Pictures": "Fotos", "Size": "Tamaño", "Save this product": "Guardar esta pieza", "Back to top": "Volver arriba", "Rating from 1 to 5 stars": "Valoración de 1 a 5 estrellas", "Your tip in cents": "Tu propina en céntimos", "Feel free to tell us your year and class": "Cuéntanos tu curso y clase", "Feel free to tell us which playground": "Cuéntanos qué patio", "Tell us more": "Cuéntanos más", "What is this colour for? (e.g. body, base, eyes)": "¿Para qué es este color? (p. ej. cuerpo, base, ojos)", "Amount in euros": "Cantidad en euros", "Tell us more about your idea": "Cuéntanos más sobre tu idea", "What did you think of your product?": "¿Qué te pareció tu pieza?", "I would love to see...": "Me encantaría ver...", "e.g. Sam": "p. ej. Sam"}, "P": [["^(\\d+) products, made to order or ready in stock\\. Everything is 15% off for Christmas\\.$", "{1} piezas, por encargo o listas en stock. Todo tiene un 15% de descuento por Navidad."], ["^(\\d+) days until Christmas$", "{1} días hasta Navidad"], ["^1 day until Christmas$", "1 día hasta Navidad"], ["^Merry Christmas!$", "¡Feliz Navidad!"], ["^Christmas sale: 15% off every product$", "Rebajas de Navidad: 15% de descuento en todas las piezas"], ["^(\\d+) layers?$", "{1} capas"], ["^(\\d+) of (\\d+) done$", "{1} de {2} hechos"], ["^(\\d+) products?$", "{1} piezas"], ["^Add to cart: (.+)$", "Añadir al carrito: {1}"], ["^Buy now: (.+)$", "Comprar ya: {1}"], ["^View cart, (\\d+) items?$", "Ver carrito, {1} artículos"], ["^Small \\((.+)\\)$", "Pequeño ({1})"], ["^Image (\\d+) of (\\d+)$", "Imagen {1} de {2}"], ["^(.+) \\(only one\\)$", "{1} (solo uno)"], ["^Show picture (\\d+) of (\\d+)$", "Mostrar foto {1} de {2}"]], "S": [["❄ Christmas sale: 15% off (not the 50¢ products) ❄", "❄ Rebajas de Navidad: 15% en todas las piezas ❄"], ["days until Christmas", "días hasta Navidad"], ["Christmas sale: 15% off every product", "Rebajas de Navidad: 15% en todas las piezas"]]};
     var D = X.D, P = X.P.map(function (p) { return [new RegExp(p[0]), p[1]]; }), SU = X.S;
     var lang = 'en';
     try { lang = localStorage.getItem('vexo-lang') || (((navigator.language || '').toLowerCase().indexOf('es') === 0) ? 'es' : 'en'); } catch (e) { lang = 'en'; }
@@ -3448,7 +3454,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
   /* More pages and helpers: filters and sort, product of the week, hearts, compare, gifts, orders, thank you, sounds */
   var renderHearts = function () {}, renderCompare = function () {}, renderGifts = function () {}, renderOrders = function () {};
   (function () {
-    function shown() { return Object.keys(PRODUCTS).filter(function (id) { return !PRODUCTS[id].secret; }); }
+    function shown() { return Object.keys(PRODUCTS).filter(function (id) { return !PRODUCTS[id].secret && !PRODUCTS[id].region; }); }
     function mcard(id) {
       var p = PRODUCTS[id], a = document.createElement('a'); a.className = 'mc'; a.href = '#checkout-' + id;
       var im = document.createElement('img'); im.src = p.img; im.alt = p.alt || p.name; im.loading = 'lazy'; a.appendChild(im);
@@ -3629,13 +3635,23 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
         .catch(function () { if (seq !== quoteSeq) { return; } quoteBusy = false; QUOTE = null; quoteErr = 'Could not reach the price service. Please try again.'; quoteRender(); });
     }, wait ? 450 : 0);
   }
+  function cdStep(n, t) { var h = document.createElement('h4'); h.className = 'cd-step'; var sp = document.createElement('span'); sp.textContent = n; h.appendChild(sp); h.appendChild(document.createTextNode(t)); return h; }
+  function payLabel() { return QUOTE ? 'Pay ' + money(QUOTE.totalCents / 100) + ' by card' : 'Pay by card'; }
+  function custName() { var el = $('cd-fullname'); return String((el ? el.value : CNAME) || CNAME || '').trim(); }
   function quoteRender() {
     var box = $('cd-quote'), pb = $('cd-paybtn');
     if (!box) { return; }
     box.textContent = '';
     function row(a, b2, cls) { var r = document.createElement('div'); r.className = 'cd-row' + (cls ? ' ' + cls : ''); var x = document.createElement('span'); x.textContent = a; var y = document.createElement('span'); y.textContent = b2; r.appendChild(x); r.appendChild(y); box.appendChild(r); }
     function note(t, cls) { var n = document.createElement('p'); n.className = cls || 'cd-note'; n.textContent = t; box.appendChild(n); }
-    if (pb) { pb.disabled = !QUOTE || quoteBusy || !CNAME.trim(); }
+    if (pb) { pb.disabled = !QUOTE || quoteBusy || !custName(); if (!pb.dataset.busy) { pb.textContent = payLabel(); } }
+    var hint = $('cd-hint');
+    if (hint) {
+      var miss = [];
+      if (!custName()) { miss.push('type your full name (step 1)'); }
+      if (!ADDR.country) { miss.push('choose your country (step 3)'); }
+      hint.textContent = miss.length ? 'To pay, please ' + miss.join(' and ') + '.' : (quoteBusy ? 'One moment, working out your total...' : 'Check the total, then press Pay. You will leave this page for the secure Stripe payment page.');
+    }
     if (!ADDR.country) { note('Choose your country to see delivery, VAT and your total.'); return; }
     if (quoteBusy) { note('Working out your prices...'); return; }
     if (quoteErr) { note(quoteErr, 'err'); return; }
@@ -3653,32 +3669,33 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
       });
       box.appendChild(fs);
     }
-    row(q.exportNoVat ? 'Product subtotal (no Spanish VAT on exports)' : 'Product subtotal (VAT included)', money(q.subtotalCents / 100));
+    row(q.exportNoVat ? 'Items (no Spanish VAT on exports)' : 'Items (VAT included)', money(q.subtotalCents / 100));
     row('Delivery', money(q.shippingCents / 100));
     row(q.vatArea ? 'VAT included in the total' : 'VAT', money(q.taxCents / 100));
     (q.taxBreakdown || []).forEach(function (b) { if (q.taxBreakdown.length > 1) { row('   ' + b.jurisdiction, money(b.cents / 100)); } });
-    row('Import duties', q.duties.status === 'none' ? 'None (stays in the EU)' : 'Not included, paid on delivery');
+    row('Customs fees', q.duties.status === 'none' ? 'None (stays in the EU)' : 'Not included, you pay on delivery');
     row('Total to pay now', money(q.totalCents / 100), 'tot');
     if (q.duties.status !== 'none') { note(q.duties.message); }
     (q.notes || []).forEach(function (n) { note(n); });
   }
   function serverPay(btn, note) {
     if (!QUOTE) { return; }
-    btn.disabled = true; btn.textContent = 'Opening the secure payment page...'; note.textContent = '';
-    fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: cartItemsForServer(), country: ADDR.country, postcode: ADDR.postcode, option: ADDR.option, name: CNAME.trim().slice(0, 100) }) })
+    btn.disabled = true; btn.dataset.busy = '1'; btn.textContent = 'Opening the secure payment page...'; note.textContent = '';
+    fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: cartItemsForServer(), country: ADDR.country, postcode: ADDR.postcode, option: ADDR.option, name: custName().slice(0, 100) }) })
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (x) { if (x.ok && x.d && x.d.url) { location.href = x.d.url; } else { throw new Error((x.d && x.d.error) || 'Could not start the payment.'); } })
-      .catch(function (e) { btn.disabled = false; btn.textContent = 'Pay by card'; note.textContent = e.message || 'Could not start the payment.'; });
+      .catch(function (e) { btn.disabled = false; delete btn.dataset.busy; btn.textContent = payLabel(); note.textContent = e.message || 'Could not start the payment.'; });
   }
   function drawerRender() {
     var body = $('cd-body'), foot = $('cd-foot');
     if (!body) { return; }
     body.textContent = ''; foot.textContent = '';
     if (!CART.length) { var em = document.createElement('p'); em.className = 'cd-empty'; em.textContent = 'Your cart is empty.'; body.appendChild(em); return; }
-    var nl = document.createElement('label'); nl.className = 'cd-name'; nl.appendChild(document.createTextNode('Full name'));
+    var nl = document.createElement('label'); nl.className = 'cd-name'; nl.appendChild(document.createTextNode('Who is the order for? (as it should appear on the parcel)'));
     var ni = document.createElement('input'); ni.type = 'text'; ni.id = 'cd-fullname'; ni.maxLength = 100; ni.autocomplete = 'name'; ni.placeholder = 'Your full name'; ni.value = CNAME; ni.setAttribute('aria-label', 'Full name');
-    ni.addEventListener('input', function () { CNAME = ni.value; if (SERVER.ok) { quoteRender(); } });
-    nl.appendChild(ni); body.appendChild(nl);
+    ['input', 'change', 'keyup', 'blur', 'paste'].forEach(function (ev) { ni.addEventListener(ev, function () { setTimeout(function () { CNAME = ni.value; if (SERVER.ok) { quoteRender(); } }, 0); }); });
+    body.appendChild(cdStep(1, 'Your name')); nl.appendChild(ni); body.appendChild(nl);
+    body.appendChild(cdStep(2, CART.length === 1 ? 'Your order' : 'Your order (' + CART.length + ' items)'));
     CART.forEach(function (it, i) {
       var d = document.createElement('div'); d.className = 'cd-item';
       var b = document.createElement('div');
@@ -3698,6 +3715,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
     function row(a, b2, cls) { var r = document.createElement('div'); r.className = 'cd-row' + (cls ? ' ' + cls : ''); var x = document.createElement('span'); x.textContent = a; var y = document.createElement('span'); y.textContent = b2; r.appendChild(x); r.appendChild(y); foot.appendChild(r); }
     var t = cartTotal();
     if (t !== null && SERVER.ok) {
+      foot.appendChild(cdStep(3, 'Delivery'));
       var af = document.createElement('div'); af.className = 'cd-addr';
       var cl = document.createElement('label'); cl.appendChild(document.createTextNode('Deliver to (country)'));
       var cs = document.createElement('select'); cs.setAttribute('aria-label', 'Delivery country');
@@ -3706,7 +3724,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
       SERVER.countries.map(function (c) { var nm = c; try { nm = dn ? dn.of(c) : c; } catch (e) {} return [c, nm]; }).sort(function (a, b) { return a[1] < b[1] ? -1 : 1; }).forEach(function (c) { var o = document.createElement('option'); o.value = c[0]; o.textContent = c[1]; if (c[0] === ADDR.country) { o.selected = true; } cs.appendChild(o); });
       cs.addEventListener('change', function () { ADDR.country = cs.value; ADDR.option = ''; addrSave(); quoteFetch(false); });
       cl.appendChild(cs);
-      var pl = document.createElement('label'); pl.appendChild(document.createTextNode('Postcode'));
+      var pl = document.createElement('label'); pl.appendChild(document.createTextNode('Postcode (for the delivery price)'));
       var pi = document.createElement('input'); pi.type = 'text'; pi.maxLength = 12; pi.autocomplete = 'postal-code'; pi.value = ADDR.postcode; pi.setAttribute('aria-label', 'Postcode');
       pi.addEventListener('input', function () { ADDR.postcode = pi.value.trim(); ADDR.option = ''; addrSave(); quoteFetch(true); });
       pl.appendChild(pi);
@@ -3721,7 +3739,8 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
       var pb = document.createElement('button'); pb.type = 'button'; pb.className = 'btn'; pb.id = 'cd-paybtn'; pb.textContent = 'Pay by card'; pb.disabled = true;
       var pn = document.createElement('p'); pn.className = 'err'; pn.setAttribute('role', 'alert');
       pb.addEventListener('click', function () { serverPay(pb, pn); });
-      foot.appendChild(pb); foot.appendChild(pn);
+      var ph4 = cdStep(4, 'Pay'); var hn = document.createElement('p'); hn.className = 'cd-hint'; hn.id = 'cd-hint';
+      foot.appendChild(ph4); foot.appendChild(hn); foot.appendChild(pb); foot.appendChild(pn);
       quoteFetch(false);
     }
     var go = document.createElement('a'); go.className = 'btn' + (SERVER.ok ? ' ghost' : ''); go.href = '#cart'; go.textContent = 'View cart'; go.addEventListener('click', drawerClose); foot.appendChild(go);
@@ -3776,6 +3795,8 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
     $('co-viewrow').hidden = !buy;
     $('co-page').classList.toggle('one', !buy);
     $('co-acts').hidden = buy;
+    $('view-checkout').classList.toggle('buy', !!buy);
+    if (buy) { $('co-pay').textContent = 'Checkout'; }
     coProg(true);
     var pu = payUrl(current, coSize), cp = $('co-pay'); cp.classList.toggle('off', !pu); cp.setAttribute('aria-disabled', pu ? 'false' : 'true'); cp.href = pu || '#'; srvPayUi();
     if (buy) { coRefresh(); }
@@ -3796,7 +3817,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
     openOrderMail('mailto:' + EMAIL + '?subject=' + encodeURIComponent('Pixo order: ' + it.name) + '&body=' + encodeURIComponent(t), t, null);
   }
   $('co-pay').addEventListener('click', function () { if (SERVER.ok) { return; } if (!this.classList.contains('off')) { coRefresh(); openOrderMail($('co-mail').getAttribute('href'), $('co-msg').textContent, $('co-status')); } });
-  $('co-pay').addEventListener('click', function (e) { if (SERVER.ok) { e.preventDefault(); $('co-addcart').click(); return; } if (this.classList.contains('off')) { e.preventDefault(); $('co-status').textContent = 'Card payment is not available for this product yet. Please send your order by email.'; } });
+  $('co-pay').addEventListener('click', function (e) { if (SERVER.ok) { e.preventDefault(); coCfg = true; $('co-addcart').click(); if (location.hash.indexOf('#checkout-') === 0) { coCfg = false; } return; } if (this.classList.contains('off')) { e.preventDefault(); $('co-status').textContent = 'Card payment is not available for this product yet. Please send your order by email.'; } });
   $('co-buy').addEventListener('click', function () { $('co-cart-msg').textContent = ''; coMode(true); });
   /* A Random chip in every colour group: it counts as a choice and never shows which colour */
   Array.prototype.forEach.call($('coForm').querySelectorAll('fieldset.colours'), function (f) {
@@ -3851,7 +3872,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
     msg.style.color = '';
     msg.textContent = '';
     cartToast('Added to cart (' + CART.length + ')');
-    location.hash = '#home';
+    location.hash = regionHash(current);
   });
   function caText() {
     var lines = ['Hello Pixo,', '', 'I would like to order:'];
@@ -3914,6 +3935,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
   var XMAS = ['Christmas Tree', 'Spiral Christmas Balls', 'Snowflake', 'Pixel Tree Topper Star', 'Santa Sleigh and Reindeer', 'Lockable Present Ornament', 'Christmas Gift Box', 'Articulated Christmas Toys', 'Christmas Reindeer Kit Card', 'Christmas Sock Cookie Cutter'];
   function renderXmas() {
     var g = $('xmas-grid'); if (g.children.length) { return; }
+    g.appendChild(prodBox('name-ornament', 0));
     XMAS.forEach(function (n, i) {
       var d = document.createElement('div'); d.className = 'xbox'; d.style.setProperty('--i', i);
       var ic = document.createElement('div'); ic.className = 'xbox-ic'; ic.setAttribute('aria-hidden', 'true'); ic.textContent = ['\uD83C\uDF84', '\uD83D\uDD2E', '\u2744\uFE0F', '\u2B50', '\uD83D\uDEF7', '\uD83C\uDF81', '\uD83C\uDF81', '\uD83E\uDDF8', '\uD83E\uDD8C', '\uD83E\uDDE6'][i];
@@ -3924,31 +3946,31 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
       d.appendChild(ic); d.appendChild(nm); d.appendChild(cs); d.appendChild(ac); g.appendChild(d);
     });
   }
-  /* Clickers page: boxes with the photo, old price, sale badge and cart buttons that use the same cart as everything else */
+  /* A real product box for the Clickers and Christmas pages: photo, name, old price, sale badge and cart buttons (same cart as the rest of the shop) */
+  function prodBox(id, i) {
+    var p = PRODUCTS[id];
+    var d = document.createElement('div'); d.className = 'xbox'; d.style.setProperty('--i', i);
+    if (p.badge) { var bg = document.createElement('div'); bg.className = 'badge left'; bg.setAttribute('aria-label', p.badge.join(' ')); bg.innerHTML = starSvg(p.badge[0], p.badge[1]); d.appendChild(bg); }
+    var lk = document.createElement('a'); lk.href = '#checkout-' + id; lk.style.cssText = 'display:block;width:100%;text-decoration:none;color:inherit';
+    var im = document.createElement('img'); im.src = p.img; im.alt = p.alt; im.loading = 'lazy'; im.style.cssText = 'width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px';
+    var nm = document.createElement('b'); nm.textContent = p.name; nm.style.display = 'block'; nm.style.marginTop = '8px';
+    lk.appendChild(im); lk.appendChild(nm); d.appendChild(lk);
+    var pr = document.createElement('div'); pr.className = 'xb-pr';
+    var np = document.createElement('b'); np.textContent = p.price; np.style.color = 'var(--accent)'; pr.appendChild(np);
+    if (p.oldPrice) { var op = document.createElement('s'); op.className = 'old'; op.style.marginLeft = '0'; op.textContent = p.oldPrice; pr.appendChild(op); }
+    d.appendChild(pr);
+    var ac = document.createElement('div'); ac.className = 'xb-act';
+    [['Add to cart', 'add', 'btn'], ['Buy now', 'buy', 'btn ghost']].forEach(function (x) {
+      var bt = document.createElement('button'); bt.type = 'button'; bt.className = x[2]; bt.textContent = x[0];
+      bt.addEventListener('click', function () { pendingAct = x[1]; location.hash = '#checkout-' + id; });
+      ac.appendChild(bt);
+    });
+    d.appendChild(ac); return d;
+  }
   function renderClickers() {
     var g = $('click-grid'); if (g.children.length) { return; }
-    ['five-keys-clicker', 'single-clicker'].forEach(function (id, i) {
-      var p = PRODUCTS[id];
-      var d = document.createElement('div'); d.className = 'xbox'; d.style.setProperty('--i', i);
-      if (p.badge) { var bg = document.createElement('div'); bg.className = 'badge left'; bg.setAttribute('aria-label', p.badge.join(' ')); bg.innerHTML = starSvg(p.badge[0], p.badge[1]); d.appendChild(bg); }
-      var lk = document.createElement('a'); lk.href = '#checkout-' + id; lk.style.cssText = 'display:block;width:100%;text-decoration:none;color:inherit';
-      var im = document.createElement('img'); im.src = p.img; im.alt = p.alt; im.loading = 'lazy'; im.style.cssText = 'width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px';
-      var nm = document.createElement('b'); nm.textContent = p.name; nm.style.display = 'block'; nm.style.marginTop = '8px';
-      lk.appendChild(im); lk.appendChild(nm); d.appendChild(lk);
-      var pr = document.createElement('div'); pr.className = 'xb-pr';
-      var np = document.createElement('b'); np.textContent = p.price; np.style.color = 'var(--accent)'; pr.appendChild(np);
-      if (p.oldPrice) { var op = document.createElement('s'); op.className = 'old'; op.style.marginLeft = '0'; op.textContent = p.oldPrice; pr.appendChild(op); }
-      d.appendChild(pr);
-      var ac = document.createElement('div'); ac.className = 'xb-act';
-      [['Add to cart', 'add', 'btn'], ['Buy now', 'buy', 'btn ghost']].forEach(function (x) {
-        var bt = document.createElement('button'); bt.type = 'button'; bt.className = x[2]; bt.textContent = x[0];
-        bt.addEventListener('click', function () { pendingAct = x[1]; location.hash = '#checkout-' + id; });
-        ac.appendChild(bt);
-      });
-      d.appendChild(ac); g.appendChild(d);
-    });
+    ['five-keys-clicker', 'single-clicker'].forEach(function (id, i) { g.appendChild(prodBox(id, i)); });
   }
-  var pendingAct = '';
   function route() {
     var h = (location.hash || '').replace(/^#/, '');
     var view = 'start';
@@ -3959,7 +3981,6 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
       current = h.slice(9);
       view = 'checkout';
       showCheckout();
-      if (pendingAct) { var pa0 = pendingAct; pendingAct = ''; setTimeout(function () { $(pa0 === 'buy' ? 'h2-buy' : 'h2-add').click(); }, 0); }
     } else if (h === 'home') {
       view = 'home';
     } else if (h === 'custom-print') {
@@ -3995,7 +4016,7 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
     relayout(); setTimeout(layoutLanes, 700);
     if (view === 'checkout' && pendingAct) {
       if (pendingAct === 'buy') { coMode(true); }
-      else { $('co-cart-msg').style.color = ''; $('co-cart-msg').textContent = 'Pick your colours, then tap Add to cart.'; }
+      else { coCfgSet(true); }
     }
     pendingAct = null;
   }
@@ -4033,6 +4054,5 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
 })();
 
 </script>
-
 
 </body></html>
