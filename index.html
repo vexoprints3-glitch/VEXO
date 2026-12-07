@@ -167,6 +167,9 @@ a.card:focus-visible { transform: scale(1.04); z-index: 3; }
 #view-checkout.cfg .h2-row, #view-checkout.cfg #co-acts, #view-checkout.cfg #co-view, #view-checkout.cfg #h2-saved { display: none !important; }
 #view-checkout.buy .h2-row, #view-checkout.buy #co-view, #view-checkout.buy #h2-saved, #view-checkout.buy #co-tip-add, #view-checkout.buy #co-copy, #view-checkout.buy #co-mail, #view-checkout.buy #co-out h3, #view-checkout.buy #co-msg, #view-checkout.buy #co-out .hint, #view-checkout.buy #co-out .mail { display: none !important; }
 #co-viewrow { display: none !important; }
+#view-checkout.buy label[for="co-yourname"] { display: none !important; }
+body:has(#view-checkout:not([hidden])) #about { display: none !important; }
+.card.empty, #view-home .tower, #view-home .secret, #snow-btn { display: none !important; }
 #co-final { min-width: 200px; }
 #co-final[disabled] { background: var(--line); color: var(--muted); border-color: var(--line); opacity: .7; cursor: not-allowed; }
 .rest { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
@@ -2820,12 +2823,12 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
   var coDone = false;
   function coProg(quiet) {
     var buy = !$('co-rest').hidden;
-    var fs = Array.prototype.filter.call($('coForm').querySelectorAll('fieldset.colours'), function (f) { return !f.hidden && !f.closest('[hidden]') && f.querySelector('input[type=radio]'); });
-    var total = fs.length + (buy ? 1 : 0), done = buy && $('co-yourname').value.trim() ? 1 : 0;
+    var fs = Array.prototype.filter.call($('coForm').querySelectorAll('fieldset.colours'), function (f) { return !f.hidden && !f.closest('[hidden]') && f.querySelector('input[type=radio]') && !f.querySelector('input[name=co-tip]'); });
+    var total = fs.length, done = 0;
     fs.forEach(function (f) { if (f.querySelector('input[type=radio]:checked')) done++; });
     $('co-pfill').style.width = Math.round(100 * done / Math.max(total, 1)) + '%';
     var all = done >= total;
-    $('co-ptxt').textContent = all ? (buy ? 'All set! Ready to send.' : 'Colours done. Add to cart or buy now.') : done + ' of ' + total + ' done';
+    $('co-ptxt').textContent = all ? (buy ? 'All set! Press Checkout. Next you add your name, delivery and pay.' : 'Colours done. Add to cart or buy now.') : 'Choose your options: ' + done + ' of ' + total + ' done';
     if (all && buy && !coDone && !quiet) { try { confetti(); } catch (e) {} }
     coDone = all && buy;
     if (typeof cfgUpdate === 'function') { cfgUpdate(); }
@@ -3213,7 +3216,8 @@ html.still .hero::before, html.still .hero::after, html.still .explore::after { 
     var rows = document.querySelectorAll('#setlist input[data-set]'), i, saved = {};
     try { saved = JSON.parse(localStorage.getItem('vexo-set') || '{}') || {}; } catch (e) { saved = {}; }
     var OFFDEF = ['big', 'sound'];
-    for (i = 0; i < rows.length; i++) { var k = rows[i].getAttribute('data-set'); SETKEYS.push(k); SET[k] = OFFDEF.indexOf(k) >= 0 ? saved[k] === true : saved[k] !== false; }
+    var QUIET = ['lights', 'ribbon', 'badge', 'village', 'santas', 'sleigh', 'snow', 'sparkle', 'fx', 'bg', 'watercard'];
+    for (i = 0; i < rows.length; i++) { var k = rows[i].getAttribute('data-set'); SETKEYS.push(k); SET[k] = (OFFDEF.indexOf(k) >= 0 || QUIET.indexOf(k) >= 0) ? saved[k] === true : saved[k] !== false; }
     window.applySettings = function (save) {
       SETKEYS.forEach(function (k) { if (OFFDEF.indexOf(k) >= 0) { document.documentElement.classList.toggle(k, !!SET[k]); } else { document.documentElement.classList.toggle('x-' + k, !SET[k]); } });
       var r = document.querySelectorAll('#setlist input[data-set]');
