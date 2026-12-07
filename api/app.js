@@ -410,7 +410,7 @@ async function handler(req, res) {
     const q = await buildQuote(body, env, { strict: true });
     const taxOn = String(env.STRIPE_TAX_ENABLED) === 'true';
     /* Same basket + address + delivery choice within the same minute = same order number = Stripe returns the same session (no double charge) */
-    const fp = crypto.createHash('sha256').update(JSON.stringify([q.lines.map((l) => [l.id, l.name, l.qty, l.options]), q.country, q.postcode, q.selected.code, Math.floor(Date.now() / 60000)])).digest('hex');
+    const fp = crypto.createHash('sha256').update(JSON.stringify([q.lines.map((l) => [l.id, l.name, l.qty, l.options]), q.country, q.postcode, q.selected.code, String(body.name || '').trim().slice(0, 100), Math.floor(Date.now() / 60000)])).digest('hex');
     const number = 'VX-' + fp.slice(0, 10).toUpperCase();
     const origin = env.BASE_URL || ('https://' + req.headers.host);
     const summary = q.lines.map((l) => l.qty + 'x ' + l.name + (l.options ? ' [' + l.options + ']' : '')).join(' ; ');
@@ -446,7 +446,7 @@ async function handler(req, res) {
   } catch (e) {
     if (e instanceof UserError) { return res.status(400).json({ error: e.message }); }
     console.error('checkout error:', e.message);
-    return res.status(500).json({ error: 'The payment page could not start. You have not been charged. Please try again.' });
+    return res.status(500).json({ error: 'The payment page could not start. You have not been charged. Please try again. (Reason: ' + String(e && e.message || 'unknown').replace(/sk_[A-Za-z0-9_*]+/g, '***').slice(0, 160) + ')' });
   }
 }
 handler.setStripe = (s) => sc.set(s);
