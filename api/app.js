@@ -43,6 +43,12 @@ const CATALOG = {
   'grabber-fidget': { name: 'Grabber fidget', cents: 450 },
   'lego-speed-champions-stand-print': { name: 'LEGO speed champions stand print', cents: 400 },
   'cat-phone-stand': { name: 'Cat phone stand', cents: 300 },
+  'christmas-line-art-ornament': { name: 'Christmas line art ornament', cents: 300 },
+  'simple-christmas-ornament': { name: 'Simple Christmas ornament', cents: 200 },
+  'tree-bauble': { name: 'Tree bauble', cents: 200 },
+  'snowman-ball': { name: 'Snowman ball', cents: 200 },
+  'snowflake-deer': { name: 'Snowflake Deer', cents: 200 },
+  'vase-mode-bell': { name: 'Vase Mode Bell', cents: 200 },
   'five-keys-clicker': { name: 'Five keys clicker', cents: 500 },
   'single-clicker': { name: 'Single clicker', cents: 100 },
   'name-ornament': { name: 'Name ornament', cents: 400, sizes: { large: { label: 'Forest', cents: 400 }, small: { label: 'Paw', cents: 400 } } },
@@ -93,11 +99,17 @@ __m["api/_lib/pricing.js"] = function (module, exports, require) {
 'use strict';
 const CATALOG = require('./catalog');
 /* Prices come from the catalogue on the server, never from the browser. Prices include VAT. */
-function unitCents(p, size, discount) {
+/* The 15% sale runs to the end of 26 Dec 2026 (Madrid time). Afterwards every price ends in .99 (rounded down). Prices under 1 euro stay as they are. */
+const SALE_END = Date.parse('2026-12-26T22:59:59Z');
+function saleOver(env, now) { const end = env && env.SALE_END ? Date.parse(env.SALE_END) : SALE_END; return (now == null ? Date.now() : now) > end; }
+function price99(base) { return base < 100 ? base : Math.floor(base / 100) * 100 - 1; }
+function unitCents(p, size, discount, over) {
   const base = size ? size.cents : p.cents;
-  return (p.secret || p.nosale) ? base : Math.round(base * (100 - discount) / 100);
+  if (p.secret) { return base; }
+  if (over) { return price99(base); }
+  return p.nosale ? base : Math.round(base * (100 - discount) / 100);
 }
-function computeItems(items, discount, removeVatRate) {
+function computeItems(items, discount, removeVatRate, over) {
   if (!Array.isArray(items) || items.length === 0) { throw new Error('Your cart is empty.'); }
   if (items.length > 30) { throw new Error('Too many different items.'); }
   return items.map((raw) => {
@@ -108,18 +120,18 @@ function computeItems(items, discount, removeVatRate) {
     let size = null, name = p.name;
     if (p.sizes) { size = p.sizes[raw.size || 'large']; if (!size) { throw new Error('Unknown size.'); } name += ' (' + size.label + ')'; }
     const options = (typeof raw.options === 'string' ? raw.options : '').replace(/[^\p{L}\p{N} ,.:()'\n|-]/gu, '').replace(/\n/g, ' | ').slice(0, 400);
-    let unit = unitCents(p, size, discount);
+    let unit = unitCents(p, size, discount, over);
     if (removeVatRate > 0) { unit = Math.round(unit / (1 + removeVatRate / 100)); } /* export outside the EU VAT area: Spanish VAT does not apply */
     return { id: raw.id, name, options, qty, unitCents: unit };
   });
 }
-module.exports = { computeItems, unitCents };
+module.exports = { computeItems, unitCents, saleOver, price99 };
 
 };
 
 __m["api/_lib/quote.js"] = function (module, exports, require) {
 'use strict';
-const { computeItems } = require('./pricing');
+const { computeItems, saleOver } = require('./pricing');
 const { zones } = require('./shipping');
 const { inVatArea, customs } = require('./duties');
 const COUNTRIES = require('./countries.json');
@@ -151,7 +163,7 @@ async function buildQuote(body, env, opts) {
   const vatArea = inVatArea(country, postcode);
   const exportNet = !vatArea && env.EXPORT_REMOVE_VAT !== 'false';
   let lines;
-  try { lines = computeItems(body.items, discount, exportNet ? vatRate : 0); } catch (e) { throw new UserError(e.message); }
+  try { lines = computeItems(body.items, discount, exportNet ? vatRate : 0, saleOver(env)); } catch (e) { throw new UserError(e.message); }
   const subtotalCents = lines.reduce((t, l) => t + l.unitCents * l.qty, 0);
   const settings = opts.settings || await settingsLib.load(env, opts.fetch);
   const notes = [];
