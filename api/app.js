@@ -29,16 +29,16 @@ const CATALOG = {
   'flexible-shark-fidget': { name: 'Flexible shark fidget', cents: 500 },
   '3d-crystal-ps5-controller-stand': { name: '3D crystal PS5 controller stand', cents: 500 },
   'red-3d-printed-ps5-controller-stand': { name: 'Red 3D printed PS5 controller stand', cents: 500 },
-  'articulated-dragon-fidget': { name: 'Articulated dragon fidget', cents: 300, nosale: true },
+  'articulated-dragon-fidget': { name: 'Articulated dragon fidget', cents: 300 },
   'christmas-tree-spiral-fidget': { name: 'Christmas tree spiral fidget', cents: 100 },
   'lizard-print': { name: 'Lizard fidget print', cents: 100 },
   'rainbow-benchy': { name: 'Rainbow benchy', cents: 100 },
-  'rocktopus-print': { name: 'Rocktopus print', cents: 150 },
-  '50-miniature-toilets': { name: '50 miniature toilets', cents: 150 },
-  'phone-stand': { name: 'Phone stand', cents: 150 },
-  'christmas-tree-fidget-spinner': { name: 'Christmas tree fidget spinner', cents: 50, nosale: true },
-  '7-worry-stones': { name: '7 worry stones', cents: 150 },
-  'lego-speed-champions-wall-mount': { name: 'LEGO speed champions wall mount', cents: 50, nosale: true },
+  'rocktopus-print': { name: 'Rocktopus print', cents: 200 },
+  '50-miniature-toilets': { name: '50 miniature toilets', cents: 200 },
+  'phone-stand': { name: 'Phone stand', cents: 200 },
+  'christmas-tree-fidget-spinner': { name: 'Christmas tree fidget spinner', cents: 99 },
+  '7-worry-stones': { name: '7 worry stones', cents: 200 },
+  'lego-speed-champions-wall-mount': { name: 'LEGO speed champions wall mount', cents: 99 },
   'tomato-twist-fidget': { name: 'Tomato twist fidget', cents: 450 },
   'grabber-fidget': { name: 'Grabber fidget', cents: 450 },
   'lego-speed-champions-stand-print': { name: 'LEGO speed champions stand print', cents: 400 },
@@ -107,7 +107,7 @@ function unitCents(p, size, discount, over) {
   const base = size ? size.cents : p.cents;
   if (p.secret) { return base; }
   if (over) { return price99(base); }
-  return p.nosale ? base : Math.round(base * (100 - discount) / 100);
+  return p.nosale ? base : Math.round(price99(base) * (100 - discount) / 100 + 1e-9); /* discount % off the regular (.99) price */
 }
 function computeItems(items, discount, removeVatRate, over) {
   if (!Array.isArray(items) || items.length === 0) { throw new Error('Your cart is empty.'); }
@@ -159,7 +159,7 @@ async function buildQuote(body, env, opts) {
   const postcode = String(body.postcode || '').replace(/[^A-Za-z0-9 -]/g, '').trim().slice(0, 12);
   if (COUNTRIES.indexOf(country) < 0) { throw new UserError('Please choose a country we can deliver to.'); }
   const vatRate = Number(env.VAT_RATE) > 0 ? Number(env.VAT_RATE) : 21;
-  const discount = Math.min(90, Math.max(0, Number(env.DISCOUNT_PERCENT == null ? 15 : env.DISCOUNT_PERCENT)));
+  const discount = Math.min(90, Math.max(0, Number(env.DISCOUNT_PERCENT == null ? 14.9 : env.DISCOUNT_PERCENT)));
   const vatArea = inVatArea(country, postcode);
   const exportNet = !vatArea && env.EXPORT_REMOVE_VAT !== 'false';
   let lines;
